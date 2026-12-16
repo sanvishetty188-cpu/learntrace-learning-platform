@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student account | LearnTrace</title>
+    <link rel="stylesheet" href="platform.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">L</span>LearnTrace</a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="subjects.html">Subjects</a>
+        </nav>
+    </header>
+
+    <main class="page-shell auth-layout">
+        <section class="auth-intro">
+            <p class="eyebrow">Your learning journey starts here</p>
+            <h1>Make a little progress every day.</h1>
+            <p class="lead">Create your own login ID and password, save your grade, and keep your learning progress together in one place.</p>
+            <p>LearnTrace is designed to be welcoming, simple and self-paced. Ask a trusted adult or NGO educator for help if you need it.</p>
+        </section>
+
+        <section class="auth-card" aria-label="Student account">
+            <div class="auth-tabs" role="tablist" aria-label="Choose account action">
+                <button type="button" id="login-tab" role="tab" aria-selected="true" aria-controls="login-panel">Log in</button>
+                <button type="button" id="register-tab" role="tab" aria-selected="false" aria-controls="register-panel">Create account</button>
+            </div>
+            <p class="notice" id="local-file-warning" hidden>This page is opened as a local file, so it cannot connect to student accounts. Start the LearnTrace Spring Boot backend, then open <strong>http://localhost:8080/login.html</strong>.</p>
+
+            <div id="login-panel" role="tabpanel" aria-labelledby="login-tab">
+                <h2>Welcome back!</h2>
+                <p>Continue where you left off.</p>
+                <form id="login-form">
+                    <div class="field">
+                        <label for="login-id">Your login ID</label>
+                        <input id="login-id" name="studentCode" autocomplete="username" minlength="4" maxlength="24" required>
+                    </div>
+                    <div class="field">
+                        <label for="login-password">Password</label>
+                        <input id="login-password" name="password" type="password" autocomplete="current-password" minlength="6" maxlength="72" required>
+                    </div>
+                    <button class="button" type="submit" id="login-button">Continue learning</button>
+                    <p class="form-message" id="login-message" aria-live="polite"></p>
+                </form>
+            </div>
+
+            <div id="register-panel" role="tabpanel" aria-labelledby="register-tab" hidden>
+                <h2>Create your account</h2>
+                <p>Choose an ID you will remember. Keep your password private.</p>
+                <form id="register-form">
+                    <div class="field">
+                        <label for="student-name">Your name</label>
+                        <input id="student-name" name="displayName" autocomplete="name" maxlength="80" required>
+                    </div>
+                    <div class="field">
+                        <label for="register-id">Choose a login ID</label>
+                        <input id="register-id" name="studentCode" autocomplete="username" minlength="4" maxlength="24" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{3,23}" aria-describedby="id-help" required>
+                        <small id="id-help">Use 4-24 letters or numbers. Dots, hyphens and underscores are okay.</small>
+                    </div>
+                    <div class="field">
+                        <label for="grade-level">Your school grade</label>
+                        <select id="grade-level" name="gradeLevel" required></select>
+                    </div>
+                    <div class="field">
+                        <label for="register-password">Create a password</label>
+                        <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" aria-describedby="password-help" required>
+                        <small id="password-help">Use at least 8 characters. Do not share it with other students.</small>
+                    </div>
+                    <button class="button" type="submit" id="register-button">Create my account</button>
+                    <p class="form-message" id="register-message" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="curriculum.js"></script>
+    <script>
+        const loginTab = document.getElementById("login-tab");
+        const registerTab = document.getElementById("register-tab");
+        const loginPanel = document.getElementById("login-panel");
+        const registerPanel = document.getElementById("register-panel");
+        const gradeSelect = document.getElementById("grade-level");
+        const openedAsFile = window.location.protocol === "file:";
+
+        if (openedAsFile) {
+            document.getElementById("local-file-warning").hidden = false;
+        }
+
+        Object.keys(window.LEARNTRACE_CURRICULUM.grades).forEach(function (grade) {
+            const option = document.createElement("option");
+            option.value = grade;
+            option.textContent = "Grade " + grade;
+            gradeSelect.appendChild(option);
+        });
+
+        function setMode(mode) {
+            const registering = mode === "register";
+            loginPanel.hidden = registering;
+            registerPanel.hidden = !registering;
+            loginTab.setAttribute("aria-selected", String(!registering));
+            registerTab.setAttribute("aria-selected", String(registering));
+            const url = new URL(window.location.href);
+            if (registering) {
+                url.searchParams.set("mode", "register");
+            } else {
+                url.searchParams.delete("mode");
+            }
+            window.history.replaceState({}, "", url);
+        }
+
+        loginTab.addEventListener("click", function () { setMode("login"); });
+        registerTab.addEventListener("click", function () { setMode("register"); });
+        setMode(new URLSearchParams(window.location.search).get("mode"));
+
+        async function readError(response, fallback) {
+            const text = await response.text();
+            if (!text.trim()) {
+                return fallback;
+            }
+            try {
+                const body = JSON.parse(text);
+                return body.message || text;
+            } catch (error) {
+                return text;
+            }
+        }
+
+        function continueAfterLogin() {
+            const next = new URLSearchParams(window.location.search).get("next");
+            if (next && next.startsWith("/") && !next.startsWith("//")) {
+                window.location.href = next;
+                return;
+            }
+            window.location.href = "/dashboard.html";
+        }
+
+        document.getElementById("login-form").addEventListener("submit", async function (event) {
+            event.preventDefault();
+            const button = document.getElementById("login-button");
+            const message = document.getElementById("login-message");
+            if (openedAsFile) {
+                message.textContent = "Open LearnTrace through the running Spring Boot server at http://localhost:8080/login.html.";
+                return;
+            }
+            button.disabled = true;
+            message.textContent = "Checking your account...";
+
+            try {
+                const response = await fetch("/api/students/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "same-origin",
+                    body: JSON.stringify({
+                        studentCode: document.getElementById("login-id").value.trim(),
+                        password: document.getElementById("login-password").value
+                    })
+                });
+                if (!response.ok) {
+                    message.textContent = await readError(response, "Could not log in. Check your ID and password.");
+                    return;
+                }
+                continueAfterLogin();
+            } catch (error) {
+                console.error(error);
+                message.textContent = "Unable to connect. Please check that LearnTrace is running and try again.";
+            } finally {
+                button.disabled = false;
+            }
+        });
+
+        document.getElementById("register-form").addEventListener("submit", async function (event) {
+            event.preventDefault();
+            const button = document.getElementById("register-button");
+            const message = document.getElementById("register-message");
+            if (openedAsFile) {
+                message.textContent = "Open LearnTrace through the running Spring Boot server at http://localhost:8080/login.html.";
+                return;
+            }
+            const studentCode = document.getElementById("register-id").value.trim();
+            const password = document.getElementById("register-password").value;
+            button.disabled = true;
+            message.classList.remove("success");
+            message.textContent = "Creating your account...";
+
+            try {
+                const response = await fetch("/api/students", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "same-origin",
+                    body: JSON.stringify({
+                        studentCode: studentCode,
+                        displayName: document.getElementById("student-name").value.trim(),
+                        gradeLevel: Number(gradeSelect.value),
+                        password: password
+                    })
+                });
+                if (!response.ok) {
+                    message.textContent = await readError(response, "Unable to create the account. Please check your details.");
+                    return;
+                }
+
+                const loginResponse = await fetch("/api/students/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "same-origin",
+                    body: JSON.stringify({ studentCode: studentCode, password: password })
+                });
+                if (!loginResponse.ok) {
+                    const loginMessage = document.getElementById("login-message");
+                    document.getElementById("login-id").value = studentCode;
+                    loginMessage.classList.add("success");
+                    loginMessage.textContent = "Account created. Please enter your password to log in.";
+                    setMode("login");
+                    return;
+                }
+                continueAfterLogin();
+            } catch (error) {
+                console.error(error);
+                message.textContent = "Unable to connect. Please check that LearnTrace is running and try again.";
+            } finally {
+                button.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

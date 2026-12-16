@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My learning dashboard | LearnTrace</title>
+    <link rel="stylesheet" href="platform.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">L</span>LearnTrace</a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="subjects.html">Subjects</a>
+            <a href="dashboard.html" aria-current="page">Dashboard</a>
+            <button type="button" class="secondary" id="logout-button">Log out</button>
+        </nav>
+    </header>
+
+    <main class="page-shell">
+        <section class="dashboard-hero">
+            <div>
+                <p class="eyebrow">Your learning space</p>
+                <h1 id="welcome-heading">Welcome back!</h1>
+                <p id="student-details">Loading your learning profile...</p>
+            </div>
+            <a class="button" href="subjects.html">Find something to learn</a>
+        </section>
+
+        <p id="dashboard-message" class="form-message" aria-live="polite"></p>
+
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Your learning at a glance</p>
+                    <h2>Progress by subject</h2>
+                    <p>Based on your latest result for each topic.</p>
+                </div>
+            </div>
+            <div class="card-grid" id="subject-progress"></div>
+        </section>
+
+        <section class="section">
+            <div class="dashboard-grid">
+                <article class="panel-card">
+                    <h2>Progress over time</h2>
+                    <div class="chart-wrap"><canvas id="progress-chart" aria-label="Assessment scores over time" role="img"></canvas></div>
+                    <p class="progress-note">Scores show how each saved assessment went.</p>
+                </article>
+                <article class="panel-card">
+                    <h2>Topics to practise next</h2>
+                    <ul class="tip-list" id="learning-tips"><li>Loading your learning tips...</li></ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="section">
+            <article class="panel-card">
+                <h2>Recent assessment results</h2>
+                <ul class="score-list" id="assessment-history"><li class="empty-state">Loading your results...</li></ul>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer"><div class="page-shell"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">L</span>LearnTrace</a><p>Your effort matters. Keep taking small steps.</p></div></footer>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

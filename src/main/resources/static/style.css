@@ -1,0 +1,404 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f7ff;
+    text-align: center;
+    padding: 50px;
+}
+
+h1 {
+    color: #2457a7;
+    font-size: 36px;
+}
+
+p {
+    color: #555555;
+    font-size: 18px;
+}
+
+nav {
+    background-color: #2457a7;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+nav h2 {
+    color: white;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+nav button {
+    background: transparent;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.hero {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    color: #2457a7;
+    font-size: 40px;
+}
+
+.hero p {
+    color: #555;
+    font-size: 18px;
+    margin: 15px;
+}
+
+.hero button {
+    background-color: #2457a7;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.subjects {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.subject-card {
+    background-color: white;
+    width: 250px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.subject-card h2 {
+    color: #2457a7;
+}
+
+.subject-card p {
+    font-size: 16px;
+}
+
+.subject-card button {
+    background-color: #2457a7;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    .subjects {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .subject-card {
+        width: 80%;
+    }
+}
+
+/* Grammar lesson styling */
+
+.lesson-section {
+    background-color: white;
+    margin: 30px auto;
+    padding: 30px;
+    max-width: 900px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.lesson-section h2 {
+    color: #2457a7;
+}
+
+.animation-area {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.word-friend {
+    width: 220px;
+    padding: 20px;
+    border-radius: 15px;
+    animation: float 2s ease-in-out infinite;
+}
+
+.word-friend span {
+    font-size: 45px;
+}
+
+.word-friend h3 {
+    color: #2457a7;
+}
+
+.noun {
+    background-color: #e3f2fd;
+}
+
+.verb {
+    background-color: #e8f5e9;
+    animation-delay: 0.3s;
+}
+
+.adjective {
+    background-color: #fff3e0;
+    animation-delay: 0.6s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.activity-options {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.answer-option {
+    background-color: #2457a7;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.answer-option:hover {
+    background-color: #163d7a;
+}
+
+/* STORY LEARNING PAGE */
+
+.story-container {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.story-scene {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin: 30px 0;
+}
+
+.character {
+    font-size: 75px;
+    animation: characterBounce 2s infinite ease-in-out;
+}
+
+.character:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+@keyframes characterBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.story-text {
+    background: #f0f7ff;
+    padding: 20px;
+    border-radius: 15px;
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.story-container button {
+    background: #5271ff;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.story-container button:hover {
+    background: #3454d1;
+}
+
+/* Student Dashboard */
+
+.progress-track {
+    width: 85%;
+    height: 25px;
+    background-color: #e0e0e0;
+    border-radius: 20px;
+    margin: 15px auto 25px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    color: white;
+    font-size: 14px;
+    line-height: 25px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.english-progress {
+    width: 0%;
+    background-color: #4caf50;
+}
+
+.maths-progress {
+    width: 0%;
+    background-color: #ff9800;
+}
+
+.progress-note {
+    font-size: 14px;
+    color: #777;
+}
+
+/* Student Login Page */
+
+.login-section {
+    min-height: 65vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-card {
+    background-color: white;
+    width: 350px;
+    max-width: 90%;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.login-card h1 {
+    font-size: 28px;
+}
+
+.login-card label {
+    display: block;
+    text-align: left;
+    margin: 20px 0 8px;
+    color: #2457a7;
+    font-weight: bold;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+.login-card button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background-color: #2457a7;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+@media (max-width: 600px) {
+    nav {
+        padding: 12px 8px;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    nav h2,
+    nav a,
+    nav button {
+        font-size: 14px;
+    }
+
+    .hero {
+        padding: 30px 10px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .lesson-section {
+        margin: 20px 8px;
+        padding: 20px 12px;
+    }
+
+    .subject-card {
+        width: min(80%, 300px);
+    }
+
+    .word-friend {
+        width: min(220px, 80%);
+    }
+
+    .activity-options {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .answer-option {
+        width: 100%;
+    }
+
+    .story-scene {
+        gap: 20px;
+    }
+
+    .character {
+        font-size: 60px;
+    }
+
+    .progress-track {
+        width: 95%;
+    }
+}

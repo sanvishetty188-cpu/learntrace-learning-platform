@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnTrace - English Grammar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <h2>LearnTrace</h2>
+        <a href="index.html">Home</a>
+        <a href="subjects.html">Subjects</a>
+        <a href="english.html">English</a>
+    </nav>
+
+    <section class="hero">
+
+        <h1>Let's Learn Grammar!</h1>
+        <p>Discover how words make sentences.</p>
+
+        <!-- Word Friends -->
+
+        <div class="lesson-section">
+
+            <h2>Meet the Three Word Friends!</h2>
+            <p>Every word has a special job. Let's meet them!</p>
+
+            <div class="animation-area">
+
+                <div class="word-friend noun">
+                    <span>📚</span>
+                    <h3>NOUN</h3>
+                    <p>A naming word</p>
+                    <p>Examples: Cat, Book, Riya</p>
+                </div>
+
+                <div class="word-friend verb">
+                    <span>🏃</span>
+                    <h3>VERB</h3>
+                    <p>An action word</p>
+                    <p>Examples: Run, Eat, Play</p>
+                </div>
+
+                <div class="word-friend adjective">
+                    <span>🌈</span>
+                    <h3>ADJECTIVE</h3>
+                    <p>A describing word</p>
+                    <p>Examples: Happy, Big, Beautiful</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Sentence Example -->
+
+        <div class="lesson-section">
+
+            <h2>See Them in a Sentence!</h2>
+
+            <h3>
+                The
+                <span style="color:orange;">happy</span>
+                <span style="color:blue;">girl</span>
+                <span style="color:green;">runs</span>
+                to school.
+            </h3>
+
+            <p>Happy = Adjective</p>
+            <p>Girl = Noun</p>
+            <p>Runs = Verb</p>
+
+        </div>
+
+        <!-- Practice Activity -->
+
+        <div class="lesson-section">
+
+            <h2>Now It's Your Turn!</h2>
+
+            <p>Identify the noun in this sentence:</p>
+
+            <h3>The dog is playing.</h3>
+
+            <div class="activity-options">
+
+                <button class="answer-option" data-answer="wrong">
+                    Playing
+                </button>
+
+                <button class="answer-option" data-answer="correct">
+                    Dog
+                </button>
+
+                <button class="answer-option" data-answer="wrong">
+                    The
+                </button>
+
+            </div>
+
+            <p id="activity-feedback" aria-live="polite"></p>
+
+        </div>
+
+        <!-- Grammar Quiz -->
+
+        <div class="lesson-section">
+
+            <h2>Grammar Challenge! 🧠</h2>
+
+            <p>Answer these five questions and test what you learned.</p>
+
+            <div id="quiz-container">
+
+                <p id="question-number">Question 1 of 5</p>
+
+                <h3 id="question">Question will appear here</h3>
+
+                <div id="quiz-options" class="activity-options"></div>
+
+                <p id="quiz-feedback" aria-live="polite"></p>
+
+                <button id="next-question" style="display:none;">
+                    Next Question
+                </button>
+
+                <h3 id="quiz-score"></h3>
+
+                <p id="save-status" aria-live="polite"></p>
+
+                <button id="restart-quiz" style="display:none;">
+                    Try Again
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <script>
+
+        // Practice Activity
+
+        const practiceButtons =
+            document.querySelectorAll(".answer-option");
+
+        const activityFeedback =
+            document.getElementById("activity-feedback");
+
+        practiceButtons.forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                if (this.dataset.answer === "correct") {
+
+                    activityFeedback.textContent =
+                        "🎉 Excellent! Dog is a noun because it names an animal.";
+
+                    activityFeedback.style.color = "green";
+
+                } else {
+
+                    activityFeedback.textContent =
+                        "Good try! Think about which word names an animal. Try again!";
+
+                    activityFeedback.style.color = "red";
+
+                }
+
+            });
+
+        });
+
+        // Quiz Questions
+
+        const questions = [
+
+            {
+                question: "Which of these is a noun?",
+                options: ["Run", "Apple", "Beautiful"],
+                answer: "Apple"
+            },
+
+            {
+                question: "Which of these is a verb?",
+                options: ["Jump", "School", "Happy"],
+                answer: "Jump"
+            },
+
+            {
+                question: "Which word describes a flower?",
+                options: ["Dance", "Garden", "Beautiful"],
+                answer: "Beautiful"
+            },
+
+            {
+                question: "Identify the noun in this sentence: The boy plays.",
+                options: ["Plays", "Boy", "The"],
+                answer: "Boy"
+            },
+
+            {
+                question: "Which of these is an adjective?",
+                options: ["Eat", "Book", "Clever"],
+                answer: "Clever"
+            }
+
+        ];
+
+        // Quiz Variables
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        const questionNumber =
+            document.getElementById("question-number");
+
+        const questionElement =
+            document.getElementById("question");
+
+        const optionsContainer =
+            document.getElementById("quiz-options");
+
+        const quizFeedback =
+            document.getElementById("quiz-feedback");
+
+        const nextButton =
+            document.getElementById("next-question");
+
+        const scoreElement =
+            document.getElementById("quiz-score");
+
+        const restartButton =
+            document.getElementById("restart-quiz");
+
+        const saveStatus =
+            document.getElementById("save-status");
+
+        // Display Question
+
+        function showQuestion() {
+
+            answered = false;
+
+            const current = questions[currentQuestion];
+
+            questionNumber.textContent =
+                "Question " + (currentQuestion + 1) +
+                " of " + questions.length;
+
+            questionElement.textContent = current.question;
+
+            optionsContainer.innerHTML = "";
+
+            quizFeedback.textContent = "";
+
+            nextButton.style.display = "none";
+
+            current.options.forEach(function(option) {
+
+                const button = document.createElement("button");
+
+                button.textContent = option;
+
+                button.classList.add("answer-option");
+
+                button.addEventListener("click", function() {
+
+                    checkAnswer(option);
+
+                });
+
+                optionsContainer.appendChild(button);
+
+            });
+
+        }
+
+        // Check Answer
+
+        function checkAnswer(selectedAnswer) {
+
+            if (answered) {
+                return;
+            }
+
+            answered = true;
+
+            if (selectedAnswer === questions[currentQuestion].answer) {
+
+                score++;
+
+                quizFeedback.textContent =
+                    "🎉 Correct! Well done!";
+
+                quizFeedback.style.color = "green";
+
+            } else {
+
+                quizFeedback.textContent =
+                    "Good try! The correct answer is " +
+                    questions[currentQuestion].answer + ".";
+
+                quizFeedback.style.color = "red";
+
+            }
+
+            const allButtons =
+                optionsContainer.querySelectorAll("button");
+
+            allButtons.forEach(function(button) {
+
+                button.disabled = true;
+
+            });
+
+            nextButton.style.display = "inline-block";
+
+            if (currentQuestion === questions.length - 1) {
+
+                nextButton.textContent = "See My Score";
+
+            }
+
+        }
+
+        // Next Question
+
+        nextButton.addEventListener("click", function() {
+
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+
+                showQuestion();
+
+            } else {
+
+                showResult();
+
+            }
+
+        });
+
+        // Save Assessment
+
+        async function saveAssessment() {
+
+            saveStatus.textContent = "Saving your result...";
+
+            saveStatus.style.color = "blue";
+
+            try {
+
+                const response = await fetch("/api/assessments", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    credentials: "same-origin",
+
+                    body: JSON.stringify({
+
+                        subject: "English",
+
+                        topic: "Grammar",
+
+                        score: score,
+
+                        totalQuestions: questions.length
+
+                    })
+
+                });
+
+                const result = await response.text();
+
+                if (!response.ok) {
+
+                    throw new Error(result || "Unable to save your result.");
+
+                }
+
+                saveStatus.textContent =
+                    "✅ Your result has been saved successfully!";
+
+                saveStatus.style.color = "green";
+
+            } catch (error) {
+
+                console.error(error);
+
+                saveStatus.textContent =
+                    "⚠️ Your score is displayed, but could not be saved. " +
+                    error.message;
+
+                saveStatus.style.color = "red";
+
+            }
+
+        }
+
+        // Final Result
+
+        function showResult() {
+
+            questionNumber.textContent = "Quiz Completed!";
+
+            questionElement.textContent =
+                "You have completed the Grammar Challenge!";
+
+            optionsContainer.innerHTML = "";
+
+            quizFeedback.textContent = "";
+
+            nextButton.style.display = "none";
+
+            scoreElement.textContent =
+                "Your Score: " + score + " / " + questions.length;
+
+            restartButton.style.display = "inline-block";
+
+            saveAssessment();
+
+        }
+
+        // Restart Quiz
+
+        restartButton.addEventListener("click", function() {
+
+            currentQuestion = 0;
+            score = 0;
+
+            scoreElement.textContent = "";
+
+            saveStatus.textContent = "";
+
+            restartButton.style.display = "none";
+
+            nextButton.textContent = "Next Question";
+
+            showQuestion();
+
+        });
+
+        // Start Quiz
+
+        showQuestion();
+
+    </script>
+
+</body>
+</html>

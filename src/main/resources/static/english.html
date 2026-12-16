@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnTrace - English Grammar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <h2>LearnTrace</h2>
+        <a href="index.html">Home</a>
+        <a href="subjects.html">Subjects</a>
+        <a href="english.html">English</a>
+    </nav>
+
+    <section class="hero">
+        <h1>Let's Learn Grammar!</h1>
+        <p>Discover how words make sentences.</p>
+
+        <div class="lesson-section">
+            <h2>Ready to test what you learned?</h2>
+            <p>Answer five questions in the Grammar Challenge.</p>
+            <a href="grammar.html">
+                <button>Take the Grammar Quiz</button>
+            </a>
+        </div>
+
+        <!-- STORY LEARNING SECTION -->
+        <div class="lesson-section">
+            <h2>📖 Learn Through Stories!</h2>
+            <p>Enjoy interesting stories and learn English in a fun way.</p>
+
+            <a href="story.html">
+                <button>Start Story Learning 🚀</button>
+            </a>
+        </div>
+
+        <div class="lesson-section">
+            <h2>Meet the Three Word Friends!</h2>
+            <p>Every word has a special job. Let's meet three of them!</p>
+
+            <div class="animation-area">
+
+                <div class="word-friend noun">
+                    <span>📚</span>
+                    <h3>NOUN</h3>
+                    <p>A naming word</p>
+                    <p>Examples: Cat, Book, Riya</p>
+                </div>
+
+                <div class="word-friend verb">
+                    <span>🏃</span>
+                    <h3>VERB</h3>
+                    <p>An action word</p>
+                    <p>Examples: Run, Eat, Play</p>
+                </div>
+
+                <div class="word-friend adjective">
+                    <span>🌈</span>
+                    <h3>ADJECTIVE</h3>
+                    <p>A describing word</p>
+                    <p>Examples: Happy, Big, Beautiful</p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="lesson-section">
+            <h2>See Them in a Sentence!</h2>
+            <p>The <b>happy</b> girl <b>runs</b> to school.</p>
+            <p>Happy = Adjective | Girl = Noun | Runs = Verb</p>
+        </div>
+
+        <div class="lesson-section">
+            <h2>Now It's Your Turn!</h2>
+            <p>Identify the noun in this sentence:</p>
+            <h3>The dog is playing.</h3>
+
+            <div class="activity-options">
+                <button class="answer-option">Playing</button>
+                <button class="answer-option">Dog</button>
+                <button class="answer-option">The</button>
+            </div>
+
+            <p id="activity-feedback"></p>
+        </div>
+
+    </section>
+
+    <script>
+        const buttons = document.querySelectorAll(".answer-option");
+        const feedback = document.getElementById("activity-feedback");
+
+        buttons.forEach(button => {
+            button.addEventListener("click", function() {
+
+                if (this.textContent === "Dog") {
+                    feedback.textContent =
+                        "🎉 Correct! Dog is a noun because it names an animal.";
+                    feedback.style.color = "green";
+                } else {
+                    feedback.textContent =
+                        "Good try! Think about which word names an animal.";
+                    feedback.style.color = "red";
+                }
+
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnTrace - Mathematics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <h2>LearnTrace</h2>
+        <a href="index.html">Home</a>
+        <a href="subjects.html">Subjects</a>
+    </nav>
+
+    <section class="hero">
+
+        <h1>Welcome to Mathematics Learning!</h1>
+
+        <p>Understand numbers and improve your problem-solving skills.</p>
+
+        <div class="subjects">
+
+            <div class="subject-card">
+                <h2>Basic Arithmetic</h2>
+                <p>Learn addition, subtraction, multiplication and division.</p>
+                <button id="start-arithmetic-quiz">Start Learning</button>
+            </div>
+
+            <div class="subject-card">
+                <h2>Fractions</h2>
+                <p>Understand fractions and their basic operations.</p>
+                <button id="start-fractions-quiz">Start Learning</button>
+            </div>
+
+            <div class="subject-card">
+                <h2>Problem Solving</h2>
+                <p>Improve your logical thinking through simple problems.</p>
+                <button id="start-problem-solving-quiz">Start Learning</button>
+            </div>
+
+        </div>
+
+        <div class="lesson-section math-quiz" id="arithmetic-quiz" hidden>
+            <h2>Basic Arithmetic Challenge 🧮</h2>
+            <p class="question-number">Question 1 of 5</p>
+            <h3 class="question"></h3>
+            <div class="quiz-options activity-options"></div>
+            <p class="quiz-feedback" aria-live="polite"></p>
+            <button class="next-question" style="display:none;">Next Question</button>
+            <h3 class="quiz-score"></h3>
+            <p class="save-status" aria-live="polite"></p>
+            <button class="restart-quiz" style="display:none;">Try Again</button>
+        </div>
+
+        <div class="lesson-section math-quiz" id="fractions-quiz" hidden>
+            <h2>Fractions Challenge 🍕</h2>
+            <p class="question-number">Question 1 of 5</p>
+            <h3 class="question"></h3>
+            <div class="quiz-options activity-options"></div>
+            <p class="quiz-feedback" aria-live="polite"></p>
+            <button class="next-question" style="display:none;">Next Question</button>
+            <h3 class="quiz-score"></h3>
+            <p class="save-status" aria-live="polite"></p>
+            <button class="restart-quiz" style="display:none;">Try Again</button>
+        </div>
+
+        <div class="lesson-section math-quiz" id="problem-solving-quiz" hidden>
+            <h2>Problem Solving Challenge 🧠</h2>
+            <p class="question-number">Question 1 of 5</p>
+            <h3 class="question"></h3>
+            <div class="quiz-options activity-options"></div>
+            <p class="quiz-feedback" aria-live="polite"></p>
+            <button class="next-question" style="display:none;">Next Question</button>
+            <h3 class="quiz-score"></h3>
+            <p class="save-status" aria-live="polite"></p>
+            <button class="restart-quiz" style="display:none;">Try Again</button>
+        </div>
+
+    </section>
+
+    <script>
+
+        const quizzes = [
+            {
+                startButtonId: "start-arithmetic-quiz",
+                sectionId: "arithmetic-quiz",
+                topic: "Basic Arithmetic",
+                title: "Basic Arithmetic Challenge",
+                questions: [
+                    {
+                        question: "What is 7 + 5?",
+                        options: ["10", "12", "13"],
+                        answer: "12"
+                    },
+                    {
+                        question: "What is 15 - 8?",
+                        options: ["6", "7", "8"],
+                        answer: "7"
+                    },
+                    {
+                        question: "What is 4 × 3?",
+                        options: ["7", "12", "16"],
+                        answer: "12"
+                    },
+                    {
+                        question: "What is 20 ÷ 5?",
+                        options: ["2", "4", "5"],
+                        answer: "4"
+                    },
+                    {
+                        question: "Riya has 6 pencils and gets 3 more. How many does she have?",
+                        options: ["8", "9", "10"],
+                        answer: "9"
+                    }
+                ]
+            },
+            {
+                startButtonId: "start-fractions-quiz",
+                sectionId: "fractions-quiz",
+                topic: "Fractions",
+                title: "Fractions Challenge",
+                questions: [
+                    {
+                        question: "What is one-half of 8?",
+                        options: ["3", "4", "5"],
+                        answer: "4"
+                    },
+                    {
+                        question: "Which fraction is equal to one-half?",
+                        options: ["1/4", "2/4", "3/4"],
+                        answer: "2/4"
+                    },
+                    {
+                        question: "What is 1/4 + 2/4?",
+                        options: ["2/4", "3/4", "3/8"],
+                        answer: "3/4"
+                    },
+                    {
+                        question: "Which fraction is larger?",
+                        options: ["3/4", "1/2", "They are the same"],
+                        answer: "3/4"
+                    },
+                    {
+                        question: "A pizza has 8 equal slices. If 3 are eaten, what fraction is left?",
+                        options: ["3/8", "5/8", "1/8"],
+                        answer: "5/8"
+                    }
+                ]
+            },
+            {
+                startButtonId: "start-problem-solving-quiz",
+                sectionId: "problem-solving-quiz",
+                topic: "Problem Solving",
+                title: "Problem Solving Challenge",
+                questions: [
+                    {
+                        question: "There are 3 bags with 4 apples in each. How many apples are there?",
+                        options: ["7", "12", "16"],
+                        answer: "12"
+                    },
+                    {
+                        question: "A bus has 18 children. If 5 get off, how many remain?",
+                        options: ["12", "13", "14"],
+                        answer: "13"
+                    },
+                    {
+                        question: "10 stickers are shared equally between 2 children. How many does each child get?",
+                        options: ["4", "5", "8"],
+                        answer: "5"
+                    },
+                    {
+                        question: "A book has 24 pages. If you read 6 pages each day, how many days to finish?",
+                        options: ["3", "4", "6"],
+                        answer: "4"
+                    },
+                    {
+                        question: "Double a number is 14. What is the number?",
+                        options: ["6", "7", "8"],
+                        answer: "7"
+                    }
+                ]
+            }
+        ];
+
+        function initializeQuiz(quiz) {
+
+            const section = document.getElementById(quiz.sectionId);
+            const questionNumber = section.querySelector(".question-number");
+            const questionElement = section.querySelector(".question");
+            const optionsContainer = section.querySelector(".quiz-options");
+            const quizFeedback = section.querySelector(".quiz-feedback");
+            const nextButton = section.querySelector(".next-question");
+            const scoreElement = section.querySelector(".quiz-score");
+            const saveStatus = section.querySelector(".save-status");
+            const restartButton = section.querySelector(".restart-quiz");
+            let currentQuestion = 0;
+            let score = 0;
+            let answered = false;
+
+            function showQuestion() {
+
+                answered = false;
+                questionNumber.textContent =
+                    "Question " + (currentQuestion + 1) +
+                    " of " + quiz.questions.length;
+                questionElement.textContent =
+                    quiz.questions[currentQuestion].question;
+                quizFeedback.textContent = "";
+                nextButton.style.display = "none";
+                optionsContainer.innerHTML = "";
+
+                quiz.questions[currentQuestion].options
+                    .forEach(function(option) {
+
+                        const button = document.createElement("button");
+                        button.textContent = option;
+                        button.classList.add("answer-option");
+                        button.addEventListener("click", function() {
+                            checkAnswer(option);
+                        });
+                        optionsContainer.appendChild(button);
+
+                    });
+
+            }
+
+            function checkAnswer(selectedAnswer) {
+
+                if (answered) {
+                    return;
+                }
+
+                answered = true;
+
+                if (selectedAnswer ===
+                    quiz.questions[currentQuestion].answer) {
+                    score++;
+                    quizFeedback.textContent = "🎉 Correct! Well done!";
+                    quizFeedback.style.color = "green";
+                } else {
+                    quizFeedback.textContent =
+                        "Good try! The correct answer is " +
+                        quiz.questions[currentQuestion].answer + ".";
+                    quizFeedback.style.color = "red";
+                }
+
+                optionsContainer.querySelectorAll("button")
+                    .forEach(function(button) {
+                        button.disabled = true;
+                    });
+
+                nextButton.textContent =
+                    currentQuestion === quiz.questions.length - 1
+                        ? "See My Score"
+                        : "Next Question";
+                nextButton.style.display = "inline-block";
+
+            }
+
+            async function saveAssessment() {
+
+                saveStatus.textContent = "Saving your result...";
+                saveStatus.style.color = "blue";
+
+                try {
+
+                    const response = await fetch("/api/assessments", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        credentials: "same-origin",
+                        body: JSON.stringify({
+                            subject: "Mathematics",
+                            topic: quiz.topic,
+                            score: score,
+                            totalQuestions: quiz.questions.length
+                        })
+                    });
+
+                    const result = await response.text();
+
+                    if (!response.ok) {
+                        throw new Error(
+                            result || "Unable to save your result."
+                        );
+                    }
+
+                    saveStatus.textContent =
+                        "✅ Your result has been saved successfully!";
+                    saveStatus.style.color = "green";
+
+                } catch (error) {
+
+                    console.error(error);
+                    saveStatus.textContent =
+                        "⚠️ Your score is displayed, but could not be saved. " +
+                        error.message;
+                    saveStatus.style.color = "red";
+
+                }
+
+            }
+
+            function showResult() {
+
+                questionNumber.textContent = "Quiz Completed!";
+                questionElement.textContent =
+                    "You have completed the " + quiz.title + "!";
+                optionsContainer.innerHTML = "";
+                quizFeedback.textContent = "";
+                nextButton.style.display = "none";
+                scoreElement.textContent =
+                    "Your Score: " + score + " / " + quiz.questions.length;
+                restartButton.style.display = "inline-block";
+                saveAssessment();
+
+            }
+
+            document.getElementById(quiz.startButtonId)
+                .addEventListener("click", function() {
+                    currentQuestion = 0;
+                    score = 0;
+                    scoreElement.textContent = "";
+                    saveStatus.textContent = "";
+                    restartButton.style.display = "none";
+                    section.hidden = false;
+                    showQuestion();
+                    section.scrollIntoView({ behavior: "smooth" });
+                });
+
+            nextButton.addEventListener("click", function() {
+
+                currentQuestion++;
+
+                if (currentQuestion < quiz.questions.length) {
+                    showQuestion();
+                } else {
+                    showResult();
+                }
+
+            });
+
+            restartButton.addEventListener("click", function() {
+                currentQuestion = 0;
+                score = 0;
+                scoreElement.textContent = "";
+                saveStatus.textContent = "";
+                restartButton.style.display = "none";
+                showQuestion();
+            });
+
+        }
+
+        quizzes.forEach(initializeQuiz);
+
+    </script>
+
+</body>
+</html>

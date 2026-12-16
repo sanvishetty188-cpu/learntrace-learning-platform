@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnTrace - Story Learning</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Learn Through Stories 📖</h1>
+        <p>Learn English while enjoying wonderful stories!</p>
+    </header>
+
+    <main>
+        <section class="story-container">
+            <h2>The Clever Little Rabbit 🐰</h2>
+            <div class="story-scene">
+                <div class="character">🐰</div>
+                <div class="character">🦁</div>
+            </div>
+            <div class="story-text">
+                <p id="story-content">
+                    Once upon a time, a little rabbit lived in a beautiful forest.
+                </p>
+            </div>
+            <button onclick="showNext()">Next Scene ➜</button>
+            <p id="scene-number">Scene 1 of 3</p>
+        </section>
+    </main>
+
+    <script>
+        let currentScene = 0;
+
+        const scenes = [
+            "Once upon a time, a little rabbit lived in a beautiful forest.",
+            "One day, the rabbit met a big lion. The lion was hungry!",
+            "The clever rabbit thought of a smart idea."
+        ];
+
+        function showNext() {
+            currentScene++;
+
+            if (currentScene >= scenes.length) {
+                currentScene = 0;
+            }
+
+            document.getElementById("story-content").textContent =
+                scenes[currentScene];
+            document.getElementById("scene-number").textContent =
+                "Scene " + (currentScene + 1) + " of " + scenes.length;
+        }
+    </script>
+
+</body>
+</html>

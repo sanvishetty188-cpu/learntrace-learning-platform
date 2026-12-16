@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Choose your grade and subject | LearnTrace</title>
+    <link rel="stylesheet" href="platform.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">L</span>LearnTrace</a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="subjects.html" aria-current="page">Subjects</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a class="button" href="login.html">Log in</a>
+        </nav>
+    </header>
+
+    <main class="page-shell">
+        <section class="learn-heading">
+            <p class="eyebrow">Your learning path</p>
+            <h1>What would you like to learn?</h1>
+            <p class="lead">Pick your school grade and then choose a subject. You can change your grade at any time.</p>
+        </section>
+
+        <div class="grade-control">
+            <div class="field">
+                <label for="grade-select">School grade</label>
+                <select id="grade-select" name="grade"></select>
+            </div>
+            <p id="grade-description" aria-live="polite"></p>
+        </div>
+
+        <section class="subjects-layout" id="subject-list" aria-live="polite"></section>
+
+        <section class="section">
+            <p class="notice">This starter topic map follows broad Karnataka state-syllabus learning strands. For exact prescribed chapters and the current textbook edition, refer to <a href="https://kseab.karnataka.gov.in/" target="_blank" rel="noopener noreferrer">KSEAB</a> and the <a href="https://dsert.karnataka.gov.in/sitemap/en" target="_blank" rel="noopener noreferrer">DSERT syllabus and learning-materials index</a>.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer"><div class="page-shell"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">L</span>LearnTrace</a><p>One topic at a time. Every step counts.</p></div></footer>
+    <script src="curriculum.js"></script>
+    <script>
+        const curriculum = window.LEARNTRACE_CURRICULUM;
+        const gradeSelect = document.getElementById("grade-select");
+        const gradeDescription = document.getElementById("grade-description");
+        const subjectList = document.getElementById("subject-list");
+        const params = new URLSearchParams(window.location.search);
+        const gradeOptions = Object.keys(curriculum.grades);
+        let profileLoadFailed = false;
+        let gradeChanged = false;
+
+        gradeOptions.forEach(function (grade) {
+            const option = document.createElement("option");
+            option.value = grade;
+            option.textContent = "Grade " + grade;
+            gradeSelect.appendChild(option);
+        });
+
+        function renderGrade(grade) {
+            const gradeInfo = curriculum.grades[grade];
+            gradeDescription.textContent =
+                gradeInfo.band + " · Suggested age " + gradeInfo.age +
+                (profileLoadFailed
+                    ? " · Your saved grade could not be loaded; please choose it manually."
+                    : "");
+            subjectList.textContent = "";
+
+            Object.entries(curriculum.subjects).forEach(function ([subject, details]) {
+                const card = document.createElement("article");
+                card.className = "subject-card";
+                const topics = details.topics[Number(grade) - 1];
+                card.innerHTML =
+                    '<span class="subject-icon" aria-hidden="true">' + details.icon + "</span>" +
+                    "<h2></h2><p></p><ul></ul><a class=\"text-link\">View lessons and practice →</a>";
+                card.querySelector("h2").textContent = subject;
+                card.querySelector("p").textContent = details.description;
+                const list = card.querySelector("ul");
+                topics.forEach(function (topic) {
+                    const item = document.createElement("li");
+                    item.textContent = topic;
+                    list.appendChild(item);
+                });
+                card.querySelector("a").href =
+                    "learn.html?grade=" + encodeURIComponent(grade) +
+                    "&subject=" + encodeURIComponent(subject);
+                subjectList.appendChild(card);
+            });
+        }
+
+        gradeSelect.addEventListener("change", function () {
+            gradeChanged = true;
+            profileLoadFailed = false;
+            const url = new URL(window.location.href);
+            url.searchParams.set("grade", gradeSelect.value);
+            window.history.replaceState({}, "", url);
+            renderGrade(gradeSelect.value);
+        });
+
+        async function getInitialGrade() {
+            try {
+                const response = await fetch("/api/students/me", {
+                    credentials: "same-origin"
+                });
+                if (response.status === 401) {
+                    return "1";
+                }
+                if (!response.ok) {
+                    throw new Error("Unable to load the saved student grade.");
+                }
+                const student = await response.json();
+                return gradeOptions.includes(String(student.gradeLevel))
+                    ? String(student.gradeLevel)
+                    : "1";
+            } catch (error) {
+                console.error(error);
+                profileLoadFailed = true;
+                return "1";
+            }
+        }
+
+        const requestedGrade = params.get("grade");
+        if (gradeOptions.includes(requestedGrade)) {
+            gradeSelect.value = requestedGrade;
+            renderGrade(requestedGrade);
+        } else {
+            gradeSelect.value = "1";
+            renderGrade("1");
+            if (window.location.protocol !== "file:") {
+                getInitialGrade().then(function (grade) {
+                    if (gradeChanged) {
+                        return;
+                    }
+                    gradeSelect.value = grade;
+                    renderGrade(grade);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
