@@ -39,6 +39,21 @@ Local development uses the persistent H2 file database by default, so no MySQL p
 
 Railway is configured to start with the `mysql` profile. Set those database variables in the Railway service before deploying.
 
+## Free demo deployment with Render and Supabase
+
+This option keeps the application on Render's free web-service plan and stores accounts in Supabase's free PostgreSQL database. Free services can sleep when idle, and Supabase may pause a project after inactivity. Check both providers' current limits before starting.
+
+1. Create a Supabase project and open **Connect**. Choose **Session pooler** and note its host, port, database, and username. Keep the database password private.
+2. In Render, create a **Web Service** from this GitHub repository. The repository's `Dockerfile` builds the Java app. Select the **Free** instance type.
+3. In the Render service's **Environment** settings, add:
+   - `SPRING_PROFILES_ACTIVE` = `postgres`
+   - `DATABASE_URL` = `jdbc:postgresql://HOST:PORT/DATABASE?sslmode=require` (replace the uppercase parts with Supabase's Session pooler values)
+   - `DATABASE_USERNAME` = the pooler username
+   - `DATABASE_PASSWORD` = the Supabase database password
+4. Deploy and check the service's `/api/hello` health endpoint.
+
+Only enter the database password in Render's environment settings, never in GitHub or chat. Free-tier services may sleep or pause; this setup is intended for a demo, not guaranteed always-on hosting.
+
 ## Push to GitHub from the terminal
 
 Install Git for Windows if `git --version` is not recognized. Create a **new empty repository** at <https://github.com/new>; do not initialize it with a README, license, or `.gitignore`.
