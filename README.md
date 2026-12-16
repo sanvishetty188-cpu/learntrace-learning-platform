@@ -4,7 +4,7 @@ LearnTrace is a student learning web application built with Spring Boot. The log
 
 ## Run locally on Windows
 
-Requirements: Java 25 or later and PowerShell. Maven is included through the Maven Wrapper.
+Requirements: Java 17 or later and PowerShell. Maven is included through the Maven Wrapper.
 
 1. Extract the project ZIP into a folder.
 2. Open PowerShell in the extracted `LearnTrace` folder.
