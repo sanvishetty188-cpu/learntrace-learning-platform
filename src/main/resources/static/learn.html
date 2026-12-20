@@ -4,214 +4,203 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Learn new topics, practise activities and track your learning with LearnTrace.">
+    <meta name="description" content="Personalized learning and practice with LearnTrace.">
     <title>Learn and Practice | LearnTrace</title>
     <link rel="stylesheet" href="platform.css">
 </head>
 <body>
 
-    <header class="site-header">
-        <a class="brand" href="index.html">
-            <span class="brand-mark" aria-hidden="true">L</span>
-            LearnTrace
-        </a>
+<header class="site-header">
+    <a class="brand" href="index.html">
+        <span class="brand-mark">L</span>
+        LearnTrace
+    </a>
 
-        <nav class="site-nav" aria-label="Main navigation">
-            <a href="index.html">Home</a>
-            <a href="subjects.html">Subjects</a>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="login.html">Account</a>
-        </nav>
-    </header>
+    <nav class="site-nav">
+        <a href="index.html">Home</a>
+        <a href="subjects.html">Subjects</a>
+        <a href="dashboard.html">Dashboard</a>
+        <button type="button" class="secondary" id="logout-button" onclick="fetch('/api/students/logout',{method:'POST',credentials:'same-origin'}).then(()=>location.href='login.html')">Log out</button>
+    </nav>
+</header>
 
-    <main class="page-shell">
+<main class="page-shell">
 
-        <section class="page-intro">
-            <p class="eyebrow">Explore and learn</p>
-            <h1>Let's learn something new!</h1>
-            <p>Choose your grade, subject and preferred language to begin.</p>
-        </section>
+    <section class="page-intro">
+        <p class="eyebrow">Explore and learn</p>
+        <h1>Let's learn something new!</h1>
+        <p>Choose your grade, subject and preferred language.</p>
+    </section>
 
-        <section class="section">
-            <div class="learning-controls">
+    <section class="section">
 
-                <div class="form-group">
-                    <label for="grade-select">Choose your grade</label>
-                    <select id="grade-select">
-                        <option value="">Select grade</option>
-                        <option value="1">Grade 1</option>
-                        <option value="2">Grade 2</option>
-                        <option value="3">Grade 3</option>
-                        <option value="4">Grade 4</option>
-                        <option value="5">Grade 5</option>
-                        <option value="6">Grade 6</option>
-                        <option value="7">Grade 7</option>
-                        <option value="8">Grade 8</option>
-                        <option value="9">Grade 9</option>
-                        <option value="10">Grade 10</option>
-                    </select>
-                </div>
+        <div class="learning-controls">
 
-                <div class="form-group">
-                    <label for="subject-select">Choose your subject</label>
-                    <select id="subject-select">
-                        <option value="">Select subject</option>
-                        <option value="Mathematics">Mathematics</option>
-                        <option value="English">English</option>
-                        <option value="Science">Science</option>
-                        <option value="Social Science">Social Science</option>
-                        <option value="Kannada">Kannada</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="language-select">Learning language</label>
-                    <select id="language-select">
-                        <option value="en">English</option>
-                        <option value="kn">Kannada</option>
-                    </select>
-                </div>
-
-            </div>
-        </section>
-
-        <section class="section">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">Your learning path</p>
-                    <h2>Available topics</h2>
-                    <p>Select a topic to explore its lesson and activities.</p>
-                </div>
+            <div class="form-group">
+                <label for="grade-select">Choose your grade</label>
+                <select id="grade-select">
+                    <option value="">Select grade</option>
+                </select>
             </div>
 
-            <div class="card-grid" id="topic-list">
-                <p>Select your grade and subject to view topics.</p>
-            </div>
-        </section>
-
-        <!-- Learning rewards -->
-        <section class="learning-rewards" id="learning-rewards">
-            <h2>⭐ My Learning Rewards</h2>
-            <p>Complete activities to earn stars!</p>
-
-            <div class="reward-stars">
-                <span>⭐</span>
-                <strong id="total-stars">0</strong>
-                <span>stars earned</span>
+            <div class="form-group">
+                <label for="subject-select">Choose your subject</label>
+                <select id="subject-select">
+                    <option value="">Select subject</option>
+                </select>
             </div>
 
-            <p id="reward-message">
-                Your learning journey starts here!
-            </p>
-        </section>
-
-        <!-- Interactive lesson area -->
-        <section id="interactive-lesson" class="interactive-lesson" hidden>
-
-            <div class="lesson-welcome">
-                <div class="lesson-buddy" id="lesson-buddy">🦉</div>
-
-                <div>
-                    <p class="eyebrow">Your learning buddy</p>
-                    <h2 id="lesson-title">Welcome to your lesson!</h2>
-                    <p id="buddy-message">
-                        Let's explore and learn together.
-                    </p>
-                </div>
+            <div class="form-group">
+                <label for="language-select">Learning language</label>
+                <select id="language-select">
+                    <option value="English">English</option>
+                    <option value="Kannada">Kannada</option>
+                </select>
             </div>
 
-            <div class="lesson-toolbar">
-                <button type="button" class="button" id="listen-lesson">
-                    🔊 Listen to lesson
-                </button>
+        </div>
 
-                <button type="button" class="secondary" id="stop-listening">
-                    Stop audio
-                </button>
-            </div>
+    </section>
 
-            <article class="lesson-content">
-                <h3 id="lesson-heading">Today's lesson</h3>
-                <div id="lesson-explanation">
-                    Your lesson content will appear here.
-                </div>
-            </article>
+    <section class="section">
 
-            <article class="lesson-activity">
-                <p class="eyebrow">Try it yourself</p>
-                <h3 id="activity-heading">Quick activity</h3>
-
-                <p id="activity-question">
-                    Your activity will appear here.
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Your learning path</p>
+                <h1 id="page-title">Choose a subject</h1>
+                <p id="grade-summary">
+                    Select your grade and subject to begin.
                 </p>
+            </div>
+        </div>
 
-                <div id="activity-options" class="quiz-options"></div>
+        <div class="section-heading">
+            <h2 id="topics-heading">Available topics</h2>
+        </div>
 
-                <p id="activity-feedback" aria-live="polite"></p>
+        <div class="card-grid" id="topic-list">
+            <p>Select your grade and subject to view topics.</p>
+        </div>
 
-                <button type="button" class="button" id="next-activity" hidden>
-                    Next activity
-                </button>
-            </article>
+    </section>
 
-            <button type="button" class="button" id="start-assessment">
-                Start topic assessment
+    <!-- Learning rewards -->
+    <section class="learning-rewards" id="learning-rewards">
+        <h2>⭐ My Learning Rewards</h2>
+        <p>Complete activities to earn stars!</p>
+
+        <div class="reward-stars">
+            <span>⭐</span>
+            <strong id="total-stars">0</strong>
+            <span>stars earned</span>
+        </div>
+
+        <p id="reward-message">
+            Your learning journey starts here!
+        </p>
+    </section>
+
+    <!-- Interactive lesson -->
+    <section id="interactive-lesson"
+             class="interactive-lesson" hidden>
+
+        <div class="lesson-welcome">
+            <div class="lesson-buddy" id="lesson-buddy">🦉</div>
+
+            <div>
+                <p class="eyebrow">Your learning buddy</p>
+                <h2 id="lesson-title">Welcome!</h2>
+                <p id="buddy-message">
+                    Let's learn together.
+                </p>
+            </div>
+        </div>
+
+        <div class="lesson-toolbar">
+            <button type="button" class="button" id="listen-lesson">
+                🔊 Listen to lesson
             </button>
 
-        </section>
-
-        <!-- Existing assessment area -->
-        <section class="section" id="assessment" hidden>
-
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">Check your understanding</p>
-                    <h2 id="assessment-title">Topic assessment</h2>
-                    <p id="question-count"></p>
-                </div>
-            </div>
-
-            <article class="panel-card">
-                <h3 id="question-text">Question will appear here.</h3>
-
-                <div id="answer-options" class="quiz-options"></div>
-
-                <p id="quiz-feedback" aria-live="polite"></p>
-
-                <button type="button" class="button" id="next-question" hidden>
-                    Next question
-                </button>
-
-                <p id="save-status" aria-live="polite"></p>
-
-                <button type="button" class="secondary" id="restart-quiz" hidden>
-                    Try again
-                </button>
-            </article>
-
-        </section>
-
-        <section class="section">
-            <p class="form-message">
-                Learning takes time. Keep exploring, practising and improving!
-            </p>
-        </section>
-
-    </main>
-
-    <footer class="site-footer">
-        <div class="page-shell">
-            <a class="brand" href="index.html">
-                <span class="brand-mark" aria-hidden="true">L</span>
-                LearnTrace
-            </a>
-            <p>Every child deserves the opportunity to learn and grow.</p>
+            <button type="button" class="secondary" id="stop-listening">
+                Stop audio
+            </button>
         </div>
-    </footer>
 
-    <script src="curriculum.js"></script>
-    <script src="learn.js"></script>
-    <script src="interactive-lessons.js"></script>
+        <article class="lesson-content">
+            <h3 id="lesson-heading">Today's lesson</h3>
+            <div id="lesson-explanation"></div>
+        </article>
+
+        <article class="lesson-activity">
+            <p class="eyebrow">Try it yourself</p>
+            <h3 id="activity-heading">Quick activity</h3>
+
+            <p id="activity-question"></p>
+
+            <div id="activity-options" class="quiz-options"></div>
+
+            <p id="activity-feedback" aria-live="polite"></p>
+
+            <button type="button" class="button"
+                    id="next-activity" hidden>
+                Next activity
+            </button>
+        </article>
+
+        <button type="button" class="button" id="start-assessment">
+            Start topic assessment
+        </button>
+
+    </section>
+
+    <!-- Assessment -->
+    <section class="section" id="assessment" hidden>
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Check your understanding</p>
+                <h2 id="assessment-title">Topic assessment</h2>
+                <p id="question-count"></p>
+            </div>
+        </div>
+
+        <article class="panel-card">
+            <h3 id="question-text">Question will appear here.</h3>
+
+            <div id="answer-options" class="quiz-options"></div>
+
+            <p id="quiz-feedback" aria-live="polite"></p>
+
+            <button type="button" class="button"
+                    id="next-question" hidden>
+                Next question
+            </button>
+
+            <p id="save-status" aria-live="polite"></p>
+
+            <button type="button" class="secondary"
+                    id="restart-quiz" hidden>
+                Try again
+            </button>
+        </article>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="page-shell">
+        <a class="brand" href="index.html">
+            <span class="brand-mark">L</span>
+            LearnTrace
+        </a>
+        <p>Every child deserves the opportunity to learn and grow.</p>
+    </div>
+</footer>
+
+<script src="curriculum.js"></script>
+<script src="learn.js"></script>
+<script src="interactive-lessons.js"></script>
 
 </body>
 </html>
