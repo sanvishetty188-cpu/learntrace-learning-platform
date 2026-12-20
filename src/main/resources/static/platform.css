@@ -758,3 +758,208 @@ a:focus-visible {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* =================================
+   LEARNTRACE DASHBOARD IMPROVEMENTS
+================================= */
+
+/* Dashboard summary cards */
+.dashboard-summary {
+    margin: 24px 0;
+}
+
+.dashboard-summary .subject-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #ffffff, #f0f8f2);
+    border: 1px solid #dcebe0;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.dashboard-summary .subject-card:hover,
+#achievement-section .subject-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(23, 79, 66, 0.09);
+}
+
+.dashboard-summary .subject-card p {
+    color: var(--forest);
+    margin: 8px 0;
+}
+
+/* Achievement section */
+#achievement-section {
+    padding-top: 30px;
+}
+
+#achievement-section > h2 {
+    margin-bottom: 8px;
+}
+
+#achievement-section > p {
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+#achievement-section .subject-card {
+    position: relative;
+    background: #fffdf7;
+    border: 1px solid #eee5cc;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+#achievement-section .subject-card small {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 10px;
+    color: var(--forest);
+    background: var(--mint);
+    border-radius: 20px;
+}
+
+/* Subject progress cards */
+#subject-progress .subject-card {
+    transition: transform 180ms ease;
+}
+
+#subject-progress .subject-card:hover {
+    transform: translateY(-3px);
+}
+
+#subject-progress .progress-track {
+    height: 11px;
+    margin-top: 16px;
+    background: #e8eee8;
+}
+
+#subject-progress .progress-fill {
+    background: linear-gradient(90deg, #2b8068, #79b99a);
+    border-radius: 999px;
+}
+
+/* Recommendations */
+.tip-list {
+    padding-left: 0;
+    list-style: none;
+}
+
+.tip-list li {
+    padding: 13px 15px;
+    background: #f5f9f5;
+    border: 1px solid #e5eee6;
+    border-radius: 12px;
+}
+
+.tip-list li .button {
+    margin-top: 5px;
+}
+
+/* Assessment history */
+.score-list {
+    margin-top: 18px;
+}
+
+.score-item {
+    border: 1px solid #e8eee8;
+    transition: background 160ms ease;
+}
+
+.score-item:hover {
+    background: #eff7f0;
+}
+
+.score-item-top span:first-child {
+    color: var(--forest);
+}
+
+.score-item-top span:last-child {
+    color: var(--leaf);
+    white-space: nowrap;
+}
+
+.score-item small {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* Progress chart */
+.chart-wrap {
+    position: relative;
+    width: 100%;
+    min-height: 280px;
+    padding: 8px;
+}
+
+/* Dashboard panels */
+.dashboard-grid .panel-card {
+    height: 100%;
+    background: #fff;
+}
+
+.panel-card {
+    transition: box-shadow 180ms ease;
+}
+
+.panel-card:hover {
+    box-shadow: 0 10px 26px rgba(23, 79, 66, 0.07);
+}
+
+/* Dashboard welcome area */
+.dashboard-hero {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #e1ecdf;
+}
+
+.dashboard-hero .button {
+    flex-shrink: 0;
+}
+
+/* Keyboard accessibility */
+.button:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--sun);
+    outline-offset: 3px;
+}
+
+/* Mobile dashboard */
+@media (max-width: 560px) {
+    .dashboard-summary {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    .dashboard-summary .subject-card {
+        padding: 16px;
+    }
+
+    .dashboard-summary .subject-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .dashboard-hero {
+        padding: 22px;
+    }
+
+    .dashboard-hero .button {
+        width: 100%;
+    }
+
+    .chart-wrap {
+        min-height: 230px;
+    }
+
+    .score-item-top {
+        flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-summary .subject-card,
+    #achievement-section .subject-card,
+    #subject-progress .subject-card {
+        transition: none;
+    }
+}
