@@ -963,3 +963,148 @@ a:focus-visible {
         transition: none;
     }
 }
+
+/* =====================================
+   INTERACTIVE LEARNING EXPERIENCE
+===================================== */
+
+.interactive-lesson {
+    margin: 35px 0;
+    padding: 28px;
+    background: #f5f9ff;
+    border: 1px solid #dce8f5;
+    border-radius: 20px;
+}
+
+.lesson-welcome {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 16px;
+}
+
+.lesson-buddy {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 85px;
+    height: 85px;
+    background: #fff3d9;
+    border-radius: 50%;
+    font-size: 3rem;
+    animation: buddy-float 3s ease-in-out infinite;
+}
+
+@keyframes buddy-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+.lesson-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.lesson-content,
+.lesson-activity {
+    padding: 24px;
+    margin: 18px 0;
+    background: #ffffff;
+    border: 1px solid #e4eaf2;
+    border-radius: 16px;
+}
+
+.lesson-content h3,
+.lesson-activity h3 {
+    color: #2457a7;
+}
+
+#lesson-explanation {
+    line-height: 1.8;
+}
+
+#lesson-explanation li {
+    margin: 10px 0;
+}
+
+.lesson-activity {
+    background: #fffaf0;
+    border-color: #f1e5c9;
+}
+
+.lesson-activity .quiz-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.lesson-activity .quiz-options button {
+    padding: 14px;
+    border: 1px solid #d9e2ed;
+    border-radius: 12px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.lesson-activity .quiz-options button:hover:not(:disabled) {
+    background: #eaf2ff;
+    transform: translateY(-2px);
+}
+
+.lesson-activity .quiz-options button:disabled {
+    cursor: default;
+    opacity: 0.7;
+}
+
+#activity-feedback {
+    line-height: 1.7;
+    font-weight: 600;
+}
+
+#next-activity,
+#start-assessment {
+    margin-top: 15px;
+}
+
+#start-assessment {
+    display: inline-block;
+}
+
+@media (max-width: 600px) {
+    .interactive-lesson {
+        padding: 16px;
+    }
+
+    .lesson-welcome {
+        align-items: flex-start;
+        padding: 15px;
+    }
+
+    .lesson-buddy {
+        width: 60px;
+        height: 60px;
+        font-size: 2.2rem;
+    }
+
+    .lesson-content,
+    .lesson-activity {
+        padding: 17px;
+    }
+
+    .lesson-toolbar button {
+        flex: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lesson-buddy {
+        animation: none;
+    }
+}
