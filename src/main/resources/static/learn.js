@@ -7,6 +7,7 @@
     const topicList = document.getElementById("topic-list");
     const assessmentSection = document.getElementById("assessment");
     const params = new URLSearchParams(window.location.search);
+
     const gradeKeys = Object.keys(curriculum.grades);
     const subjectNames = Object.keys(curriculum.subjects);
 
@@ -255,12 +256,23 @@
         window.history.replaceState({}, "", url);
     }
 
-    function getQuestions(subject, topicIndex) {
-        if (activeLanguage === "Kannada" && kannadaQuestionBanks[subject]) {
-            return kannadaQuestionBanks[subject][topicIndex];
+    function shuffle(items) {
+        const result = items.slice();
+
+        for (let i = result.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [result[i], result[j]] = [result[j], result[i]];
         }
 
-        return questionBanks[subject][topicIndex];
+        return result;
+    }
+
+    function getQuestions(subject, topicIndex) {
+        const bank = activeLanguage === "Kannada" && kannadaQuestionBanks[subject]
+            ? kannadaQuestionBanks[subject]
+            : questionBanks[subject];
+
+        return bank && bank[topicIndex] ? bank[topicIndex].slice() : [];
     }
 
     function renderTopics() {
@@ -307,12 +319,6 @@
             const videoLinks = document.createElement("div");
             videoLinks.className = "video-links";
 
-            const videoLanguage = activeLanguage;
-            const videoOption = {
-                label: uiText("Find videos in English", "ಕನ್ನಡದಲ್ಲಿ ವೀಡಿಯೊಗಳನ್ನು ಹುಡುಕಿ"),
-                language: videoLanguage
-            };
-
             const link = document.createElement("a");
             const query = [
                 "Karnataka state syllabus",
@@ -320,16 +326,19 @@
                 subject,
                 topic,
                 "lesson",
-                videoOption.language
+                activeLanguage
             ].join(" ");
 
             link.className = "video-link";
-            link.href =
-                "https://www.youtube.com/results?search_query=" +
+            link.href = "https://www.youtube.com/results?search_query=" +
                 encodeURIComponent(query);
             link.target = "_blank";
             link.rel = "noopener noreferrer";
-            link.textContent = videoOption.label;
+            link.textContent = uiText(
+                "Find videos in English",
+                "ಕನ್ನಡದಲ್ಲಿ ವೀಡಿಯೊಗಳನ್ನು ಹುಡುಕಿ"
+            );
+
             videoLinks.appendChild(link);
 
             const button = document.createElement("button");
@@ -338,13 +347,7 @@
             button.textContent = uiText("Start practice", "ಅಭ್ಯಾಸ ಪ್ರಾರಂಭಿಸಿ");
 
             button.addEventListener("click", function () {
-                beginQuiz(
-                    subject,
-                    topic,
-                    index,
-                    grade,
-                    topicSelectionVersion
-                );
+                beginQuiz(subject, topic, index, grade, topicSelectionVersion);
             });
 
             card.append(heading, description, videoLinks, button);
@@ -367,9 +370,7 @@
                 credentials: "same-origin"
             });
 
-            if (selectionVersion !== topicSelectionVersion) {
-                return;
-            }
+            if (selectionVersion !== topicSelectionVersion) return;
 
             if (response.status === 401) {
                 const returnUrl = encodeURIComponent(
@@ -386,14 +387,14 @@
             const student = await response.json();
             const questions = getQuestions(subject, topicIndex);
 
-            if (!questions || questions.length === 0) {
+            if (!questions.length) {
                 throw new Error("Practice questions are not available for this topic yet.");
             }
 
             activeQuiz = {
                 subject: subject,
                 topic: topic,
-                questions: questions
+                questions: shuffle(questions)
             };
 
             currentQuestion = 0;
@@ -404,12 +405,14 @@
 
             document.getElementById("restart-quiz").hidden = true;
             assessmentSection.hidden = false;
+
             status.textContent = uiText(
                 "Good luck, " + student.displayName + "!",
                 "ಶುಭವಾಗಲಿ, " + student.displayName + "!"
             );
 
             showQuestion();
+
             assessmentSection.scrollIntoView({
                 behavior: "smooth",
                 block: "start"
@@ -442,7 +445,7 @@
         const options = document.getElementById("answer-options");
         options.textContent = "";
 
-        item.options.forEach(function (answer) {
+        shuffle(item.options).forEach(function (answer) {
             const button = document.createElement("button");
             button.type = "button";
             button.textContent = answer;
@@ -464,18 +467,14 @@
         const feedback = document.getElementById("quiz-feedback");
         const correct = answer === item.answer;
 
-        if (correct) {
-            score++;
-        }
+        if (correct) score++;
 
         feedback.textContent = correct
             ? uiText("That's right! Great work.", "ಸರಿಯಾಗಿದೆ! ಬಹಳ ಚೆನ್ನಾಗಿದೆ.")
             : uiText("Good try. The answer is ", "ಚೆನ್ನಾಗಿ ಪ್ರಯತ್ನಿಸಿದ್ದೀರಿ. ಸರಿಯಾದ ಉತ್ತರ: ") +
               item.answer + ".";
 
-        feedback.style.color = correct
-            ? "var(--leaf)"
-            : "var(--danger)";
+        feedback.style.color = correct ? "var(--leaf)" : "var(--danger)";
 
         document.querySelectorAll("#answer-options button").forEach(function (button) {
             button.disabled = true;
@@ -503,7 +502,10 @@
         };
 
         restartButton.disabled = true;
-        status.textContent = uiText("Saving your result...", "ನಿಮ್ಮ ಫಲಿತಾಂಶವನ್ನು ಉಳಿಸಲಾಗುತ್ತಿದೆ...");
+        status.textContent = uiText(
+            "Saving your result...",
+            "ನಿಮ್ಮ ಫಲಿತಾಂಶವನ್ನು ಉಳಿಸಲಾಗುತ್ತಿದೆ..."
+        );
 
         try {
             const response = await fetch("/api/assessments", {
@@ -526,21 +528,18 @@
         } catch (error) {
             console.error(error);
             status.textContent =
-                uiText(
-                    "Your score is ",
-                    "ನಿಮ್ಮ ಅಂಕಗಳು "
-                ) + result.score + "/" +
-                result.totalQuestions +
-                uiText(
-                    ", but it was not saved: ",
-                    ", ಆದರೆ ಉಳಿಸಲಾಗಲಿಲ್ಲ: "
-                ) + error.message;
+                uiText("Your score is ", "ನಿಮ್ಮ ಅಂಕಗಳು ") +
+                result.score + "/" + result.totalQuestions +
+                uiText(", but it was not saved: ", ", ಆದರೆ ಉಳಿಸಲಾಗಲಿಲ್ಲ: ") +
+                error.message;
         } finally {
             restartButton.disabled = false;
         }
     }
 
     document.getElementById("next-question").addEventListener("click", function () {
+        if (!activeQuiz) return;
+
         currentQuestion++;
 
         if (currentQuestion < activeQuiz.questions.length) {
@@ -553,8 +552,7 @@
 
         document.getElementById("question-text").textContent =
             uiText("You scored ", "ನಿಮ್ಮ ಅಂಕಗಳು ") +
-            score +
-            uiText(" out of ", " / ") +
+            score + uiText(" out of ", " / ") +
             activeQuiz.questions.length + ".";
 
         document.getElementById("answer-options").textContent = "";
@@ -574,6 +572,14 @@
     });
 
     document.getElementById("restart-quiz").addEventListener("click", function () {
+        if (!activeQuiz) return;
+
+        activeQuiz.questions = shuffle(
+            getQuestions(activeQuiz.subject,
+                curriculum.subjects[activeQuiz.subject].topics[currentGrade() - 1]
+                    .indexOf(activeQuiz.topic))
+        );
+
         currentQuestion = 0;
         score = 0;
         showQuestion();
