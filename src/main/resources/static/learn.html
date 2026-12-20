@@ -4,12 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Interactive lessons and practice for LearnTrace students.">
     <title>Lessons and practice | LearnTrace</title>
     <link rel="stylesheet" href="platform.css">
 </head>
 <body>
     <header class="site-header">
-        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">L</span>LearnTrace</a>
+        <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">L</span>LearnTrace
+        </a>
         <nav class="site-nav" aria-label="Main navigation">
             <a href="index.html">Home</a>
             <a href="subjects.html">Subjects</a>
@@ -22,7 +25,9 @@
         <section class="learn-heading">
             <p class="eyebrow">Learn, practise, grow</p>
             <h1 id="page-title">Your lessons</h1>
-            <p class="lead" id="grade-summary">Choose a topic to see what you can practise.</p>
+            <p class="lead" id="grade-summary">
+                Choose a topic to start learning.
+            </p>
         </section>
 
         <div class="grade-control">
@@ -48,45 +53,102 @@
         <section aria-labelledby="topics-heading">
             <div class="section-heading">
                 <div>
-                    <p class="eyebrow">Karnataka syllabus topic guide</p>
-                    <h2 id="topics-heading">Pick one topic to practise</h2>
-                    <p>Choose English or Kannada to learn in your preferred language. Video searches may also be available for each topic.</p>
+                    <p class="eyebrow">Explore and discover</p>
+                    <h2 id="topics-heading">Choose a topic</h2>
+                    <p>Select a topic to open its learning activities.</p>
                 </div>
             </div>
 
             <div class="topic-grid" id="topic-list"></div>
 
-            <p class="notice" style="margin-top: 20px">
-                These topic names are a starter learning guide, not a verbatim copy of official textbook chapters.
+            <p class="notice" style="margin-top:20px">
+                These topic names are a starter learning guide.
                 Check the latest
-                <a href="https://kseab.karnataka.gov.in/" target="_blank" rel="noopener noreferrer">KSEAB</a>
-                and the
-                <a href="https://dsert.karnataka.gov.in/sitemap/en" target="_blank" rel="noopener noreferrer">DSERT syllabus and learning-materials index</a>
-                for the prescribed textbook and chapter order.
+                <a href="https://kseab.karnataka.gov.in/"
+                   target="_blank" rel="noopener noreferrer">KSEAB</a>
+                and
+                <a href="https://dsert.karnataka.gov.in/sitemap/en"
+                   target="_blank" rel="noopener noreferrer">DSERT</a>
+                learning materials.
             </p>
         </section>
 
-        <section class="assessment-card" id="assessment" aria-live="polite" hidden>
+        <!-- Interactive lesson area -->
+        <section id="interactive-lesson" class="interactive-lesson" hidden>
+            <div class="lesson-welcome">
+                <div class="lesson-buddy" aria-hidden="true">🦉</div>
+                <div>
+                    <p class="eyebrow">Your learning buddy</p>
+                    <h2 id="lesson-title">Let's learn together!</h2>
+                    <p id="buddy-message">
+                        Welcome! Let's explore something new.
+                    </p>
+                </div>
+            </div>
+
+            <div class="lesson-toolbar">
+                <button type="button" class="secondary" id="listen-lesson">
+                    🔊 Listen to lesson
+                </button>
+                <button type="button" class="secondary" id="stop-listening">
+                    Stop audio
+                </button>
+            </div>
+
+            <article class="lesson-content">
+                <h3 id="lesson-heading">Discover the topic</h3>
+                <div id="lesson-explanation"></div>
+            </article>
+
+            <article class="lesson-activity">
+                <p class="eyebrow">Try it yourself</p>
+                <h3 id="activity-heading">Mini activity</h3>
+                <p id="activity-question"></p>
+                <div id="activity-options" class="quiz-options"></div>
+                <p id="activity-feedback" class="quiz-feedback"
+                   aria-live="polite"></p>
+                <button type="button" id="next-activity" hidden>
+                    Next activity
+                </button>
+            </article>
+
+            <button type="button" class="button" id="start-assessment">
+                Start topic assessment
+            </button>
+        </section>
+
+        <!-- Existing assessment -->
+        <section class="assessment-card" id="assessment"
+                 aria-live="polite" hidden>
             <p class="eyebrow">Quick assessment</p>
             <h2 id="assessment-title">Let's practise</h2>
             <p id="question-count"></p>
             <h3 id="question-text"></h3>
             <div class="quiz-options" id="answer-options"></div>
             <p class="quiz-feedback" id="quiz-feedback"></p>
-            <button type="button" id="next-question" hidden>Next question</button>
-            <p class="form-message" id="save-status" aria-live="polite"></p>
-            <button type="button" class="secondary" id="restart-quiz" hidden>Try again</button>
+            <button type="button" id="next-question" hidden>
+                Next question
+            </button>
+            <p class="form-message" id="save-status"
+               aria-live="polite"></p>
+            <button type="button" class="secondary"
+                    id="restart-quiz" hidden>
+                Try again
+            </button>
         </section>
     </main>
 
     <footer class="site-footer">
         <div class="page-shell">
-            <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">L</span>LearnTrace</a>
+            <a class="brand" href="index.html">
+                <span class="brand-mark" aria-hidden="true">L</span>LearnTrace
+            </a>
             <p>Keep asking questions. Keep learning.</p>
         </div>
     </footer>
 
     <script src="curriculum.js"></script>
     <script src="learn.js"></script>
+    <script src="interactive-lessons.js"></script>
 </body>
 </html>
