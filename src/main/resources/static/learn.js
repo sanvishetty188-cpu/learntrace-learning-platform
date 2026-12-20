@@ -1,3 +1,4 @@
+
 (function () {
     const curriculum = window.LEARNTRACE_CURRICULUM;
     const gradeSelect = document.getElementById("grade-select");
@@ -7,6 +8,7 @@
     const params = new URLSearchParams(window.location.search);
     const gradeKeys = Object.keys(curriculum.grades);
     const subjectNames = Object.keys(curriculum.subjects);
+
     let activeQuiz = null;
     let currentQuestion = 0;
     let score = 0;
@@ -33,6 +35,11 @@
             "Maps use symbols and directions to show places. Compare how people and land are connected in different regions.",
             "People learn about the past from stories, objects and records. Put events in order and ask what the evidence tells us.",
             "Communities work together through rules and shared responsibilities. Learn how rights, services and decisions affect people."
+        ],
+        Kannada: [
+            "ಕನ್ನಡ ಅಕ್ಷರಮಾಲೆಯನ್ನು ಕಲಿಯಿರಿ. ಸ್ವರಗಳು ಮತ್ತು ವ್ಯಂಜನಗಳನ್ನು ಗುರುತಿಸಿ, ಅವುಗಳ ಉಚ್ಚಾರಣೆಯನ್ನು ಅಭ್ಯಾಸ ಮಾಡಿ.",
+            "ನಾಮಪದಗಳು ವ್ಯಕ್ತಿ, ಸ್ಥಳ ಅಥವಾ ವಸ್ತುವಿನ ಹೆಸರನ್ನು ಸೂಚಿಸುತ್ತವೆ. ಕ್ರಿಯಾಪದಗಳು ಒಂದು ಕೆಲಸ ಅಥವಾ ಕ್ರಿಯೆಯನ್ನು ತಿಳಿಸುತ್ತವೆ.",
+            "ಕಥೆ ಮತ್ತು ಪದ್ಯಗಳನ್ನು ಗಮನವಿಟ್ಟು ಓದಿ. ಮುಖ್ಯ ವಿಚಾರಗಳನ್ನು ಗುರುತಿಸಿ, ನಿಮ್ಮದೇ ವಾಕ್ಯಗಳಲ್ಲಿ ಬರೆಯಲು ಪ್ರಯತ್ನಿಸಿ."
         ]
     };
 
@@ -54,6 +61,7 @@
                 { question: "A rectangle is 8 cm long and 5 cm wide. What is its area?", options: ["13 cm²", "26 cm²", "40 cm²"], answer: "40 cm²" }
             ]
         ],
+
         English: [
             [
                 { question: "Mina waters a small plant each morning. What does Mina care for?", options: ["A plant", "A bird", "A book"], answer: "A plant" },
@@ -71,6 +79,7 @@
                 { question: "In “The book that I borrowed is new,” which words form the extra describing clause?", options: ["The book", "that I borrowed", "is new"], answer: "that I borrowed" }
             ]
         ],
+
         Science: [
             [
                 { question: "Which part of a plant takes in water from the soil?", options: ["Root", "Flower", "Fruit"], answer: "Root" },
@@ -88,6 +97,7 @@
                 { question: "Which is a renewable source of energy?", options: ["Sunlight", "Coal", "Petrol"], answer: "Sunlight" }
             ]
         ],
+
         "Social Science": [
             [
                 { question: "Which direction does the Sun appear to rise from?", options: ["East", "West", "South"], answer: "East" },
@@ -104,6 +114,24 @@
                 { question: "Which institution makes laws at the national level?", options: ["Parliament", "Gram panchayat", "Police station"], answer: "Parliament" },
                 { question: "What does a population census mainly count?", options: ["People", "Rivers", "Mountains"], answer: "People" }
             ]
+        ],
+
+        Kannada: [
+            [
+                { question: "ಕನ್ನಡದಲ್ಲಿ ಎಷ್ಟು ಸ್ವರಗಳಿವೆ?", options: ["13", "10", "5"], answer: "13" },
+                { question: "ಇವುಗಳಲ್ಲಿ ಸ್ವರ ಯಾವುದು?", options: ["ಅ", "ಕ", "ಮ"], answer: "ಅ" },
+                { question: "‘ಅಮ್ಮ’ ಪದವು ಯಾವುದನ್ನು ಸೂಚಿಸುತ್ತದೆ?", options: ["ವ್ಯಕ್ತಿ", "ಸ್ಥಳ", "ಬಣ್ಣ"], answer: "ವ್ಯಕ್ತಿ" }
+            ],
+            [
+                { question: "ವ್ಯಕ್ತಿಯ, ಸ್ಥಳದ ಅಥವಾ ವಸ್ತುವಿನ ಹೆಸರನ್ನು ಸೂಚಿಸುವ ಪದ ಯಾವುದು?", options: ["ನಾಮಪದ", "ಕ್ರಿಯಾಪದ", "ವಿಶೇಷಣ"], answer: "ನಾಮಪದ" },
+                { question: "‘ಮಗು ಓಡುತ್ತದೆ’ ಎಂಬ ವಾಕ್ಯದಲ್ಲಿ ಕ್ರಿಯಾಪದ ಯಾವುದು?", options: ["ಮಗು", "ಓಡುತ್ತದೆ", "ಎಂಬ"], answer: "ಓಡುತ್ತದೆ" },
+                { question: "‘ಹೂವು ಸುಂದರವಾಗಿದೆ’ ಎಂಬ ವಾಕ್ಯದಲ್ಲಿ ವಿಶೇಷಣ ಯಾವುದು?", options: ["ಹೂವು", "ಸುಂದರವಾಗಿದೆ", "ಎಂಬ"], answer: "ಸುಂದರವಾಗಿದೆ" }
+            ],
+            [
+                { question: "ಪ್ರಶ್ನೆಯನ್ನು ಸೂಚಿಸಲು ಯಾವ ಚಿಹ್ನೆಯನ್ನು ಬಳಸುತ್ತೇವೆ?", options: ["ಪ್ರಶ್ನಾರ್ಥಕ ಚಿಹ್ನೆ (?)", "ಪೂರ್ಣವಿರಾಮ (.)", "ಅಲ್ಪವಿರಾಮ (,)"], answer: "ಪ್ರಶ್ನಾರ್ಥಕ ಚಿಹ್ನೆ (?)" },
+                { question: "‘ಮಕ್ಕಳು ಆಟವಾಡಿದರು’ ಎಂಬ ವಾಕ್ಯ ಯಾವ ಕಾಲದಲ್ಲಿದೆ?", options: ["ಭೂತಕಾಲ", "ವರ್ತಮಾನಕಾಲ", "ಭವಿಷ್ಯತ್ಕಾಲ"], answer: "ಭೂತಕಾಲ" },
+                { question: "‘ಮರಗಳು’ ಎಂಬ ಪದದ ಏಕವಚನ ಯಾವುದು?", options: ["ಮರ", "ಮರದ", "ಮರಕ್ಕೆ"], answer: "ಮರ" }
+            ]
         ]
     };
 
@@ -114,6 +142,7 @@
             option.textContent = "Grade " + grade;
             gradeSelect.appendChild(option);
         });
+
         subjectNames.forEach(function (subject) {
             const option = document.createElement("option");
             option.value = subject;
@@ -137,26 +166,34 @@
         topicSelectionVersion++;
         activeQuiz = null;
         assessmentSection.hidden = true;
+
         const grade = currentGrade();
         const subject = subjectSelect.value;
         const gradeInfo = curriculum.grades[grade];
         const topics = curriculum.subjects[subject].topics[grade - 1];
+
         document.getElementById("page-title").textContent =
             subject + " · Grade " + grade;
+
         document.getElementById("grade-summary").textContent =
             gradeInfo.band + " · Suggested age " + gradeInfo.age +
             ". Explore a topic and try a short assessment.";
+
         topicList.textContent = "";
 
         topics.forEach(function (topic, index) {
             const card = document.createElement("article");
             card.className = "topic-card";
+
             const heading = document.createElement("h3");
             heading.textContent = topic;
+
             const description = document.createElement("p");
             description.textContent = lessonNotes[subject][index];
+
             const videoLinks = document.createElement("div");
             videoLinks.className = "video-links";
+
             [
                 { label: "Find English videos", language: "English" },
                 { label: "Find Kannada videos", language: "Kannada" }
@@ -170,6 +207,7 @@
                     "lesson",
                     videoOption.language
                 ].join(" ");
+
                 link.className = "video-link";
                 link.href =
                     "https://www.youtube.com/results?search_query=" +
@@ -179,16 +217,26 @@
                 link.textContent = videoOption.label;
                 videoLinks.appendChild(link);
             });
+
             const button = document.createElement("button");
             button.type = "button";
             button.className = "button";
             button.textContent = "Start practice";
+
             button.addEventListener("click", function () {
-                beginQuiz(subject, topic, index, grade, topicSelectionVersion);
+                beginQuiz(
+                    subject,
+                    topic,
+                    index,
+                    grade,
+                    topicSelectionVersion
+                );
             });
+
             card.append(heading, description, videoLinks, button);
             topicList.appendChild(card);
         });
+
         updateUrl();
     }
 
@@ -196,95 +244,143 @@
         const status = document.getElementById("save-status");
         status.classList.remove("success");
         status.textContent = "Checking your student account...";
+
         try {
             const response = await fetch("/api/students/me", {
                 credentials: "same-origin"
             });
+
             if (selectionVersion !== topicSelectionVersion) {
                 return;
             }
+
             if (response.status === 401) {
-                const returnUrl = encodeURIComponent(window.location.pathname + window.location.search);
+                const returnUrl = encodeURIComponent(
+                    window.location.pathname + window.location.search
+                );
                 window.location.href = "/login.html?next=" + returnUrl;
                 return;
             }
+
             if (!response.ok) {
                 throw new Error("Unable to check your student account.");
             }
+
             const student = await response.json();
             const questions = questionBanks[subject][topicIndex];
-            activeQuiz = { subject: subject, topic: topic, questions: questions };
+
+            if (!questions || questions.length === 0) {
+                throw new Error("Practice questions are not available for this topic yet.");
+            }
+
+            activeQuiz = {
+                subject: subject,
+                topic: topic,
+                questions: questions
+            };
+
             currentQuestion = 0;
             score = 0;
+
             document.getElementById("assessment-title").textContent =
                 topic + " · Grade " + grade;
+
             document.getElementById("restart-quiz").hidden = true;
             assessmentSection.hidden = false;
             status.textContent = "Good luck, " + student.displayName + "!";
+
             showQuestion();
-            assessmentSection.scrollIntoView({ behavior: "smooth", block: "start" });
+            assessmentSection.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
         } catch (error) {
             console.error(error);
             status.textContent =
-                "Unable to start practice. Please check your connection and try again.";
+                "Unable to start practice. " + error.message;
         }
     }
 
     function showQuestion() {
         answered = false;
+
         const item = activeQuiz.questions[currentQuestion];
+
         document.getElementById("question-count").textContent =
-            "Question " + (currentQuestion + 1) + " of " + activeQuiz.questions.length;
+            "Question " + (currentQuestion + 1) +
+            " of " + activeQuiz.questions.length;
+
         document.getElementById("question-text").textContent = item.question;
         document.getElementById("quiz-feedback").textContent = "";
         document.getElementById("next-question").hidden = true;
         document.getElementById("save-status").textContent = "";
         document.getElementById("restart-quiz").hidden = true;
+
         const options = document.getElementById("answer-options");
         options.textContent = "";
+
         item.options.forEach(function (answer) {
             const button = document.createElement("button");
             button.type = "button";
             button.textContent = answer;
+
             button.addEventListener("click", function () {
                 checkAnswer(answer);
             });
+
             options.appendChild(button);
         });
     }
 
     function checkAnswer(answer) {
         if (answered) return;
+
         answered = true;
+
         const item = activeQuiz.questions[currentQuestion];
         const feedback = document.getElementById("quiz-feedback");
         const correct = answer === item.answer;
-        if (correct) score++;
+
+        if (correct) {
+            score++;
+        }
+
         feedback.textContent = correct
             ? "That's right! Great work."
             : "Good try. The answer is " + item.answer + ".";
-        feedback.style.color = correct ? "var(--leaf)" : "var(--danger)";
+
+        feedback.style.color = correct
+            ? "var(--leaf)"
+            : "var(--danger)";
+
         document.querySelectorAll("#answer-options button").forEach(function (button) {
             button.disabled = true;
         });
+
         const nextButton = document.getElementById("next-question");
-        nextButton.textContent = currentQuestion === activeQuiz.questions.length - 1
-            ? "See my score"
-            : "Next question";
+
+        nextButton.textContent =
+            currentQuestion === activeQuiz.questions.length - 1
+                ? "See my score"
+                : "Next question";
+
         nextButton.hidden = false;
     }
 
     async function saveResult() {
         const status = document.getElementById("save-status");
         const restartButton = document.getElementById("restart-quiz");
+
         const result = {
             subject: activeQuiz.subject,
             topic: activeQuiz.topic,
             score: score,
             totalQuestions: activeQuiz.questions.length
         };
+
         restartButton.disabled = true;
         status.textContent = "Saving your result...";
+
         try {
             const response = await fetch("/api/assessments", {
                 method: "POST",
@@ -292,16 +388,20 @@
                 credentials: "same-origin",
                 body: JSON.stringify(result)
             });
+
             if (!response.ok) {
                 const message = await response.text();
                 throw new Error(message || "Your result could not be saved.");
             }
+
             status.classList.add("success");
-            status.textContent = "Your score is saved. Visit your dashboard to see your progress.";
+            status.textContent =
+                "Your score is saved. Visit your dashboard to see your progress.";
         } catch (error) {
             console.error(error);
             status.textContent =
-                "Your score is " + result.score + "/" + result.totalQuestions +
+                "Your score is " + result.score + "/" +
+                result.totalQuestions +
                 ", but it was not saved: " + error.message;
         } finally {
             restartButton.disabled = false;
@@ -310,20 +410,29 @@
 
     document.getElementById("next-question").addEventListener("click", function () {
         currentQuestion++;
+
         if (currentQuestion < activeQuiz.questions.length) {
             showQuestion();
             return;
         }
-        document.getElementById("question-count").textContent = "Assessment complete!";
+
+        document.getElementById("question-count").textContent =
+            "Assessment complete!";
+
         document.getElementById("question-text").textContent =
-            "You scored " + score + " out of " + activeQuiz.questions.length + ".";
+            "You scored " + score + " out of " +
+            activeQuiz.questions.length + ".";
+
         document.getElementById("answer-options").textContent = "";
+
         document.getElementById("quiz-feedback").textContent =
             score === activeQuiz.questions.length
                 ? "Wonderful work. Keep learning!"
                 : "Every attempt helps you learn. Review the topic and try again.";
+
         document.getElementById("next-question").hidden = true;
         document.getElementById("restart-quiz").hidden = false;
+
         saveResult();
     });
 
@@ -337,12 +446,16 @@
     subjectSelect.addEventListener("change", renderTopics);
 
     fillSelectors();
+
     const requestedGrade = gradeKeys.includes(params.get("grade"))
         ? params.get("grade")
         : "1";
+
     gradeSelect.value = requestedGrade;
+
     subjectSelect.value = subjectNames.includes(params.get("subject"))
         ? params.get("subject")
         : "Mathematics";
+
     renderTopics();
 })();
