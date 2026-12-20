@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -29,9 +30,18 @@
                 <label for="grade-select">School grade</label>
                 <select id="grade-select"></select>
             </div>
+
             <div class="field">
                 <label for="subject-select">Subject</label>
                 <select id="subject-select"></select>
+            </div>
+
+            <div class="field">
+                <label for="language-select">Learning language</label>
+                <select id="language-select">
+                    <option value="English">English</option>
+                    <option value="Kannada">ಕನ್ನಡ</option>
+                </select>
             </div>
         </div>
 
@@ -40,11 +50,20 @@
                 <div>
                     <p class="eyebrow">Karnataka syllabus topic guide</p>
                     <h2 id="topics-heading">Pick one topic to practise</h2>
-                    <p>Each topic includes English and Kannada video searches. Results open on YouTube and have not been reviewed by LearnTrace.</p>
+                    <p>Choose English or Kannada to learn in your preferred language. Video searches may also be available for each topic.</p>
                 </div>
             </div>
+
             <div class="topic-grid" id="topic-list"></div>
-            <p class="notice" style="margin-top: 20px">These topic names are a starter learning guide, not a verbatim copy of official textbook chapters. Check the latest <a href="https://kseab.karnataka.gov.in/" target="_blank" rel="noopener noreferrer">KSEAB</a> and the <a href="https://dsert.karnataka.gov.in/sitemap/en" target="_blank" rel="noopener noreferrer">DSERT syllabus and learning-materials index</a> for the prescribed textbook and chapter order.</p>
+
+            <p class="notice" style="margin-top: 20px">
+                These topic names are a starter learning guide, not a verbatim copy of official textbook chapters.
+                Check the latest
+                <a href="https://kseab.karnataka.gov.in/" target="_blank" rel="noopener noreferrer">KSEAB</a>
+                and the
+                <a href="https://dsert.karnataka.gov.in/sitemap/en" target="_blank" rel="noopener noreferrer">DSERT syllabus and learning-materials index</a>
+                for the prescribed textbook and chapter order.
+            </p>
         </section>
 
         <section class="assessment-card" id="assessment" aria-live="polite" hidden>
@@ -60,7 +79,13 @@
         </section>
     </main>
 
-    <footer class="site-footer"><div class="page-shell"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">L</span>LearnTrace</a><p>Keep asking questions. Keep learning.</p></div></footer>
+    <footer class="site-footer">
+        <div class="page-shell">
+            <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">L</span>LearnTrace</a>
+            <p>Keep asking questions. Keep learning.</p>
+        </div>
+    </footer>
+
     <script src="curriculum.js"></script>
     <script src="learn.js"></script>
 </body>
