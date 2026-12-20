@@ -3,6 +3,7 @@
     const curriculum = window.LEARNTRACE_CURRICULUM;
     const gradeSelect = document.getElementById("grade-select");
     const subjectSelect = document.getElementById("subject-select");
+    const languageSelect = document.getElementById("language-select");
     const topicList = document.getElementById("topic-list");
     const assessmentSection = document.getElementById("assessment");
     const params = new URLSearchParams(window.location.search);
@@ -14,6 +15,7 @@
     let score = 0;
     let answered = false;
     let topicSelectionVersion = 0;
+    let activeLanguage = "English";
 
     const lessonNotes = {
         Mathematics: [
@@ -43,6 +45,24 @@
         ]
     };
 
+    const kannadaLessonNotes = {
+        Mathematics: [
+            "ಸಂಖ್ಯೆಗಳು ಎಷ್ಟು ಎಂಬುದನ್ನು ತಿಳಿಸುತ್ತವೆ. ಸಂಖ್ಯೆಗಳ ಕ್ರಮವನ್ನು ಗಮನಿಸಿ. ಒಂದು ಅಂಕೆಯ ಸ್ಥಾನ ಬದಲಾದಾಗ ಅದರ ಮೌಲ್ಯ ಹೇಗೆ ಬದಲಾಗುತ್ತದೆ ಎಂದು ತಿಳಿಯಿರಿ.",
+            "ಗಣಿತದ ಕ್ರಿಯೆಗಳು ಸಂಖ್ಯೆಯನ್ನು ಸೇರಿಸಲು, ಹಂಚಲು ಮತ್ತು ಹೋಲಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತವೆ. ಲೆಕ್ಕ ಮಾಡುವ ಮೊದಲು ಚಿತ್ರ ಅಥವಾ ಮಾದರಿಯನ್ನು ಬಿಡಿಸಿ ನೋಡಿ.",
+            "ಆಕಾರಗಳಿಗೆ ಬದಿಗಳು ಮತ್ತು ಮೂಲೆಗಳಿರುತ್ತವೆ. ಅಳತೆಯ ಮೂಲಕ ಉದ್ದ, ಅಗಲ ಮತ್ತು ವಿಸ್ತೀರ್ಣವನ್ನು ತಿಳಿಯಬಹುದು."
+        ],
+        Science: [
+            "ಜೀವಿಗಳು ಬೆಳೆಯುತ್ತವೆ. ಅವುಗಳಿಗೆ ಆಹಾರ, ನೀರು ಮತ್ತು ಬೆಳಕಿನಂತಹ ಸಂಪನ್ಮೂಲಗಳು ಬೇಕಾಗುತ್ತವೆ. ಜೀವಿಗಳು ತಮ್ಮ ಪರಿಸರವನ್ನು ಹೇಗೆ ಅವಲಂಬಿಸಿವೆ ಎಂದು ಗಮನಿಸಿ.",
+            "ವಸ್ತುಗಳಿಗೆ ಬೇರೆ ಬೇರೆ ಗುಣಗಳಿರುತ್ತವೆ. ಬಿಸಿ ಮಾಡುವುದು, ತಂಪು ಮಾಡುವುದು ಅಥವಾ ಬಲ ಪ್ರಯೋಗಿಸುವುದರಿಂದ ವಸ್ತುಗಳಲ್ಲಿ ಆಗುವ ಬದಲಾವಣೆಗಳನ್ನು ತಿಳಿಯಿರಿ.",
+            "ಭೂಮಿಯು ನಮಗೆ ಗಾಳಿ, ನೀರು ಮತ್ತು ಜೀವಿಗಳ ವಾಸಸ್ಥಾನಗಳನ್ನು ಒದಗಿಸುತ್ತದೆ. ನೈಸರ್ಗಿಕ ಸಂಪನ್ಮೂಲಗಳನ್ನು ಉಳಿಸಲು ಸಣ್ಣ ಪ್ರಯತ್ನಗಳೂ ಸಹಾಯ ಮಾಡುತ್ತವೆ."
+        ],
+        "Social Science": [
+            "ನಕ್ಷೆಗಳು ಸ್ಥಳಗಳನ್ನು ತೋರಿಸಲು ಚಿಹ್ನೆಗಳು ಮತ್ತು ದಿಕ್ಕುಗಳನ್ನು ಬಳಸುತ್ತವೆ. ವಿವಿಧ ಪ್ರದೇಶಗಳ ಭೂಮಿ ಮತ್ತು ಜನರ ಜೀವನದ ನಡುವಿನ ಸಂಬಂಧವನ್ನು ತಿಳಿಯಿರಿ.",
+            "ಹಳೆಯ ಕಾಲದ ಬಗ್ಗೆ ತಿಳಿಯಲು ಕಥೆಗಳು, ವಸ್ತುಗಳು ಮತ್ತು ದಾಖಲೆಗಳು ಸಹಾಯ ಮಾಡುತ್ತವೆ. ಘಟನೆಗಳ ಕ್ರಮವನ್ನು ತಿಳಿದು ಸಾಕ್ಷ್ಯಗಳನ್ನು ಗಮನಿಸಿ.",
+            "ಸಮುದಾಯದ ಜನರು ನಿಯಮಗಳು ಮತ್ತು ಜವಾಬ್ದಾರಿಗಳ ಮೂಲಕ ಒಟ್ಟಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತಾರೆ. ಹಕ್ಕುಗಳು, ಸಾರ್ವಜನಿಕ ಸೇವೆಗಳು ಮತ್ತು ನಿರ್ಧಾರಗಳು ಜನರ ಮೇಲೆ ಹೇಗೆ ಪರಿಣಾಮ ಬೀರುತ್ತವೆ ಎಂದು ತಿಳಿಯಿರಿ."
+        ]
+    };
+
     const questionBanks = {
         Mathematics: [
             [
@@ -61,7 +81,6 @@
                 { question: "A rectangle is 8 cm long and 5 cm wide. What is its area?", options: ["13 cm²", "26 cm²", "40 cm²"], answer: "40 cm²" }
             ]
         ],
-
         English: [
             [
                 { question: "Mina waters a small plant each morning. What does Mina care for?", options: ["A plant", "A bird", "A book"], answer: "A plant" },
@@ -79,7 +98,6 @@
                 { question: "In “The book that I borrowed is new,” which words form the extra describing clause?", options: ["The book", "that I borrowed", "is new"], answer: "that I borrowed" }
             ]
         ],
-
         Science: [
             [
                 { question: "Which part of a plant takes in water from the soil?", options: ["Root", "Flower", "Fruit"], answer: "Root" },
@@ -97,7 +115,6 @@
                 { question: "Which is a renewable source of energy?", options: ["Sunlight", "Coal", "Petrol"], answer: "Sunlight" }
             ]
         ],
-
         "Social Science": [
             [
                 { question: "Which direction does the Sun appear to rise from?", options: ["East", "West", "South"], answer: "East" },
@@ -115,7 +132,6 @@
                 { question: "What does a population census mainly count?", options: ["People", "Rivers", "Mountains"], answer: "People" }
             ]
         ],
-
         Kannada: [
             [
                 { question: "ಕನ್ನಡದಲ್ಲಿ ಎಷ್ಟು ಸ್ವರಗಳಿವೆ?", options: ["13", "10", "5"], answer: "13" },
@@ -134,6 +150,82 @@
             ]
         ]
     };
+
+    const kannadaQuestionBanks = {
+        Mathematics: [
+            [
+                { question: "ಯಾವ ಸಂಖ್ಯೆ ದೊಡ್ಡದು?", options: ["38", "83", "ಎರಡೂ ಸಮಾನ"], answer: "83" },
+                { question: "24 + 15 ಎಷ್ಟು?", options: ["39", "31", "41"], answer: "39" },
+                { question: "ಮುಂದಿನ ಸಂಖ್ಯೆ ಯಾವುದು: 5, 10, 15, ...?", options: ["18", "20", "25"], answer: "20" }
+            ],
+            [
+                { question: "6 × 7 ಎಷ್ಟು?", options: ["36", "42", "48"], answer: "42" },
+                { question: "18ರ ಅರ್ಧ ಎಷ್ಟು?", options: ["8", "9", "10"], answer: "9" },
+                { question: "ಒಂದು ನೋಟ್‌ಬುಕ್ ಬೆಲೆ ₹25. ನಾಲ್ಕು ನೋಟ್‌ಬುಕ್‌ಗಳ ಬೆಲೆ ಎಷ್ಟು?", options: ["₹75", "₹100", "₹125"], answer: "₹100" }
+            ],
+            [
+                { question: "3x = 21 ಆಗಿದ್ದರೆ x ಮೌಲ್ಯ ಎಷ್ಟು?", options: ["6", "7", "8"], answer: "7" },
+                { question: "80ರ 25% ಎಷ್ಟು?", options: ["15", "20", "25"], answer: "20" },
+                { question: "ಆಯತದ ಉದ್ದ 8 ಸೆಂ.ಮೀ ಮತ್ತು ಅಗಲ 5 ಸೆಂ.ಮೀ. ಅದರ ವಿಸ್ತೀರ್ಣ ಎಷ್ಟು?", options: ["13 ಚ.ಸೆಂ.ಮೀ", "26 ಚ.ಸೆಂ.ಮೀ", "40 ಚ.ಸೆಂ.ಮೀ"], answer: "40 ಚ.ಸೆಂ.ಮೀ" }
+            ]
+        ],
+        Science: [
+            [
+                { question: "ಮಣ್ಣಿನಿಂದ ನೀರನ್ನು ಹೀರಿಕೊಳ್ಳುವ ಸಸ್ಯದ ಭಾಗ ಯಾವುದು?", options: ["ಬೇರು", "ಹೂವು", "ಹಣ್ಣು"], answer: "ಬೇರು" },
+                { question: "ಇವುಗಳಲ್ಲಿ ಬೆಳಕಿನ ಮೂಲ ಯಾವುದು?", options: ["ಸೂರ್ಯ", "ಕಲ್ಲು", "ಪುಸ್ತಕ"], answer: "ಸೂರ್ಯ" },
+                { question: "ಕೇಳಲು ನಮಗೆ ಯಾವ ಇಂದ್ರಿಯ ಸಹಾಯ ಮಾಡುತ್ತದೆ?", options: ["ದೃಷ್ಟಿ", "ಶ್ರವಣ", "ರುಚಿ"], answer: "ಶ್ರವಣ" }
+            ],
+            [
+                { question: "ಆಹಾರ ತಯಾರಿಸಲು ಸಸ್ಯಗಳು ಯಾವ ಅನಿಲವನ್ನು ಹೀರಿಕೊಳ್ಳುತ್ತವೆ?", options: ["ಆಮ್ಲಜನಕ", "ಕಾರ್ಬನ್ ಡೈಆಕ್ಸೈಡ್", "ಹೈಡ್ರೋಜನ್"], answer: "ಕಾರ್ಬನ್ ಡೈಆಕ್ಸೈಡ್" },
+                { question: "ದ್ರವ ನೀರು ಹೆಪ್ಪುಗಟ್ಟಿದಾಗ ಏನಾಗುತ್ತದೆ?", options: ["ಘನ ಮಂಜುಗಡ್ಡೆಯಾಗುತ್ತದೆ", "ನೀರಾವಿಯಾಗುತ್ತದೆ", "ಕಣ್ಮರೆಯಾಗುತ್ತದೆ"], answer: "ಘನ ಮಂಜುಗಡ್ಡೆಯಾಗುತ್ತದೆ" },
+                { question: "ವಸ್ತುಗಳನ್ನು ಭೂಮಿಯ ಕಡೆಗೆ ಎಳೆಯುವ ಬಲ ಯಾವುದು?", options: ["ಗುರುತ್ವಾಕರ್ಷಣೆ", "ಕಾಂತೀಯ ಬಲ", "ಘರ್ಷಣೆ"], answer: "ಗುರುತ್ವಾಕರ್ಷಣೆ" }
+            ],
+            [
+                { question: "ಸ್ಥಳೀಯ ಜೀವಿಗಳ ವಾಸಸ್ಥಾನಗಳನ್ನು ರಕ್ಷಿಸಲು ಯಾವ ಕ್ರಮ ಸಹಾಯ ಮಾಡುತ್ತದೆ?", options: ["ಸ್ಥಳೀಯ ಮರಗಳನ್ನು ನೆಡುವುದು", "ಕಸ ಎಸೆಯುವುದು", "ನೀರನ್ನು ವ್ಯರ್ಥ ಮಾಡುವುದು"], answer: "ಸ್ಥಳೀಯ ಮರಗಳನ್ನು ನೆಡುವುದು" },
+                { question: "ಪರಿಸರ ವ್ಯವಸ್ಥೆಯಲ್ಲಿ ವಿಘಟಕಗಳ ಮುಖ್ಯ ಕೆಲಸ ಯಾವುದು?", options: ["ಪೋಷಕಾಂಶಗಳನ್ನು ಮರುಬಳಕೆ ಮಾಡುವುದು", "ಸಸ್ಯಗಳ ಬೆಳವಣಿಗೆಯನ್ನು ನಿಲ್ಲಿಸುವುದು", "ಸೂರ್ಯನ ಬೆಳಕನ್ನು ಉತ್ಪಾದಿಸುವುದು"], answer: "ಪೋಷಕಾಂಶಗಳನ್ನು ಮರುಬಳಕೆ ಮಾಡುವುದು" },
+                { question: "ನವೀಕರಿಸಬಹುದಾದ ಶಕ್ತಿಯ ಮೂಲ ಯಾವುದು?", options: ["ಸೂರ್ಯನ ಬೆಳಕು", "ಕಲ್ಲಿದ್ದಲು", "ಪೆಟ್ರೋಲ್"], answer: "ಸೂರ್ಯನ ಬೆಳಕು" }
+            ]
+        ],
+        "Social Science": [
+            [
+                { question: "ಸೂರ್ಯನು ಯಾವ ದಿಕ್ಕಿನಲ್ಲಿ ಉದಯಿಸುತ್ತಾನೆ?", options: ["ಪೂರ್ವ", "ಪಶ್ಚಿಮ", "ದಕ್ಷಿಣ"], answer: "ಪೂರ್ವ" },
+                { question: "ಅನಾರೋಗ್ಯದಿಂದ ಬಳಲುವವರಿಗೆ ಆರೈಕೆ ಮಾಡುವವರು ಯಾರು?", options: ["ವೈದ್ಯರು", "ರೈತರು", "ಬಡಗಿಗಳು"], answer: "ವೈದ್ಯರು" },
+                { question: "ನಕ್ಷೆಯು ಯಾವುದನ್ನು ಹುಡುಕಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ?", options: ["ಸ್ಥಳಗಳನ್ನು", "ಶಬ್ದಗಳನ್ನು", "ರುಚಿಗಳನ್ನು"], answer: "ಸ್ಥಳಗಳನ್ನು" }
+            ],
+            [
+                { question: "ಹಿಂದಿನ ಕಾಲದ ಬಗ್ಗೆ ತಿಳಿಯಲು ಇತಿಹಾಸಕಾರರಿಗೆ ಯಾವುದು ಸಹಾಯ ಮಾಡುತ್ತದೆ?", options: ["ಹಳೆಯ ನಾಣ್ಯಗಳು", "ಹವಾಮಾನ ವರದಿ", "ಹೊಸ ರಸ್ತೆ ಫಲಕ"], answer: "ಹಳೆಯ ನಾಣ್ಯಗಳು" },
+                { question: "ಕಾಲರೇಖೆಯು ಯಾವುದನ್ನು ತೋರಿಸುತ್ತದೆ?", options: ["ಘಟನೆಗಳ ಕ್ರಮವನ್ನು", "ನಕ್ಷೆಯ ದಿಕ್ಕುಗಳನ್ನು", "ಜನಸಂಖ್ಯೆಯ ಗಾತ್ರವನ್ನು"], answer: "ಘಟನೆಗಳ ಕ್ರಮವನ್ನು" },
+                { question: "ಇತಿಹಾಸಕಾರರು ಶಾಸನಗಳನ್ನು ಏಕೆ ಅಧ್ಯಯನ ಮಾಡುತ್ತಾರೆ?", options: ["ಹಿಂದಿನ ಕಾಲದ ಬಗ್ಗೆ ಸಾಕ್ಷ್ಯ ದೊರೆಯುತ್ತದೆ", "ನಾಳೆಯ ಹವಾಮಾನ ತಿಳಿಯುತ್ತದೆ", "ಇಂದಿನ ಸಂಚಾರ ತಿಳಿಯುತ್ತದೆ"], answer: "ಹಿಂದಿನ ಕಾಲದ ಬಗ್ಗೆ ಸಾಕ್ಷ್ಯ ದೊರೆಯುತ್ತದೆ" }
+            ],
+            [
+                { question: "ಭಾರತದ ಸಂವಿಧಾನವು ದೇಶದ ಯಾವ ಕಾನೂನು?", options: ["ಸರ್ವೋಚ್ಚ ಕಾನೂನು", "ಹವಾಮಾನ ವರದಿ", "ನಕ್ಷೆ ಪುಸ್ತಕ"], answer: "ಸರ್ವೋಚ್ಚ ಕಾನೂನು" },
+                { question: "ರಾಷ್ಟ್ರೀಯ ಮಟ್ಟದಲ್ಲಿ ಕಾನೂನುಗಳನ್ನು ರೂಪಿಸುವ ಸಂಸ್ಥೆ ಯಾವುದು?", options: ["ಸಂಸತ್ತು", "ಗ್ರಾಮ ಪಂಚಾಯಿತಿ", "ಪೊಲೀಸ್ ಠಾಣೆ"], answer: "ಸಂಸತ್ತು" },
+                { question: "ಜನಗಣತಿಯಲ್ಲಿ ಮುಖ್ಯವಾಗಿ ಯಾವುದನ್ನು ಎಣಿಸಲಾಗುತ್ತದೆ?", options: ["ಜನರನ್ನು", "ನದಿಗಳನ್ನು", "ಪರ್ವತಗಳನ್ನು"], answer: "ಜನರನ್ನು" }
+            ]
+        ]
+    };
+
+    function isKannadaSubject() {
+        return subjectSelect.value === "Kannada";
+    }
+
+    function updateLanguageControl() {
+        if (subjectSelect.value === "English") {
+            languageSelect.value = "English";
+            languageSelect.disabled = true;
+        } else if (isKannadaSubject()) {
+            languageSelect.value = "Kannada";
+            languageSelect.disabled = true;
+        } else {
+            languageSelect.disabled = false;
+        }
+
+        activeLanguage = languageSelect.value;
+    }
+
+    function uiText(english, kannada) {
+        return activeLanguage === "Kannada" ? kannada : english;
+    }
 
     function fillSelectors() {
         gradeKeys.forEach(function (grade) {
@@ -159,13 +251,24 @@
         const url = new URL(window.location.href);
         url.searchParams.set("grade", String(gradeSelect.value));
         url.searchParams.set("subject", subjectSelect.value);
+        url.searchParams.set("language", activeLanguage);
         window.history.replaceState({}, "", url);
+    }
+
+    function getQuestions(subject, topicIndex) {
+        if (activeLanguage === "Kannada" && kannadaQuestionBanks[subject]) {
+            return kannadaQuestionBanks[subject][topicIndex];
+        }
+
+        return questionBanks[subject][topicIndex];
     }
 
     function renderTopics() {
         topicSelectionVersion++;
         activeQuiz = null;
         assessmentSection.hidden = true;
+
+        updateLanguageControl();
 
         const grade = currentGrade();
         const subject = subjectSelect.value;
@@ -177,9 +280,19 @@
 
         document.getElementById("grade-summary").textContent =
             gradeInfo.band + " · Suggested age " + gradeInfo.age +
-            ". Explore a topic and try a short assessment.";
+            ". " + uiText(
+                "Explore a topic and try a short assessment.",
+                "ಒಂದು ವಿಷಯವನ್ನು ಆಯ್ಕೆ ಮಾಡಿ ಮತ್ತು ಸಣ್ಣ ಪರೀಕ್ಷೆಯನ್ನು ಪ್ರಯತ್ನಿಸಿ."
+            );
+
+        document.getElementById("topics-heading").textContent =
+            uiText("Pick one topic to practise", "ಅಭ್ಯಾಸ ಮಾಡಲು ಒಂದು ವಿಷಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ");
 
         topicList.textContent = "";
+
+        const notes = activeLanguage === "Kannada" && kannadaLessonNotes[subject]
+            ? kannadaLessonNotes[subject]
+            : lessonNotes[subject];
 
         topics.forEach(function (topic, index) {
             const card = document.createElement("article");
@@ -189,39 +302,40 @@
             heading.textContent = topic;
 
             const description = document.createElement("p");
-            description.textContent = lessonNotes[subject][index];
+            description.textContent = notes[index];
 
             const videoLinks = document.createElement("div");
             videoLinks.className = "video-links";
 
-            [
-                { label: "Find English videos", language: "English" },
-                { label: "Find Kannada videos", language: "Kannada" }
-            ].forEach(function (videoOption) {
-                const link = document.createElement("a");
-                const query = [
-                    "Karnataka state syllabus",
-                    "grade " + grade,
-                    subject,
-                    topic,
-                    "lesson",
-                    videoOption.language
-                ].join(" ");
+            const videoLanguage = activeLanguage;
+            const videoOption = {
+                label: uiText("Find videos in English", "ಕನ್ನಡದಲ್ಲಿ ವೀಡಿಯೊಗಳನ್ನು ಹುಡುಕಿ"),
+                language: videoLanguage
+            };
 
-                link.className = "video-link";
-                link.href =
-                    "https://www.youtube.com/results?search_query=" +
-                    encodeURIComponent(query);
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
-                link.textContent = videoOption.label;
-                videoLinks.appendChild(link);
-            });
+            const link = document.createElement("a");
+            const query = [
+                "Karnataka state syllabus",
+                "grade " + grade,
+                subject,
+                topic,
+                "lesson",
+                videoOption.language
+            ].join(" ");
+
+            link.className = "video-link";
+            link.href =
+                "https://www.youtube.com/results?search_query=" +
+                encodeURIComponent(query);
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = videoOption.label;
+            videoLinks.appendChild(link);
 
             const button = document.createElement("button");
             button.type = "button";
             button.className = "button";
-            button.textContent = "Start practice";
+            button.textContent = uiText("Start practice", "ಅಭ್ಯಾಸ ಪ್ರಾರಂಭಿಸಿ");
 
             button.addEventListener("click", function () {
                 beginQuiz(
@@ -243,7 +357,10 @@
     async function beginQuiz(subject, topic, topicIndex, grade, selectionVersion) {
         const status = document.getElementById("save-status");
         status.classList.remove("success");
-        status.textContent = "Checking your student account...";
+        status.textContent = uiText(
+            "Checking your student account...",
+            "ನಿಮ್ಮ ವಿದ್ಯಾರ್ಥಿ ಖಾತೆಯನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ..."
+        );
 
         try {
             const response = await fetch("/api/students/me", {
@@ -267,7 +384,7 @@
             }
 
             const student = await response.json();
-            const questions = questionBanks[subject][topicIndex];
+            const questions = getQuestions(subject, topicIndex);
 
             if (!questions || questions.length === 0) {
                 throw new Error("Practice questions are not available for this topic yet.");
@@ -287,7 +404,10 @@
 
             document.getElementById("restart-quiz").hidden = true;
             assessmentSection.hidden = false;
-            status.textContent = "Good luck, " + student.displayName + "!";
+            status.textContent = uiText(
+                "Good luck, " + student.displayName + "!",
+                "ಶುಭವಾಗಲಿ, " + student.displayName + "!"
+            );
 
             showQuestion();
             assessmentSection.scrollIntoView({
@@ -297,7 +417,8 @@
         } catch (error) {
             console.error(error);
             status.textContent =
-                "Unable to start practice. " + error.message;
+                uiText("Unable to start practice. ", "ಅಭ್ಯಾಸ ಪ್ರಾರಂಭಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ") +
+                error.message;
         }
     }
 
@@ -307,8 +428,10 @@
         const item = activeQuiz.questions[currentQuestion];
 
         document.getElementById("question-count").textContent =
-            "Question " + (currentQuestion + 1) +
-            " of " + activeQuiz.questions.length;
+            uiText("Question ", "ಪ್ರಶ್ನೆ ") +
+            (currentQuestion + 1) +
+            uiText(" of ", " / ") +
+            activeQuiz.questions.length;
 
         document.getElementById("question-text").textContent = item.question;
         document.getElementById("quiz-feedback").textContent = "";
@@ -346,8 +469,9 @@
         }
 
         feedback.textContent = correct
-            ? "That's right! Great work."
-            : "Good try. The answer is " + item.answer + ".";
+            ? uiText("That's right! Great work.", "ಸರಿಯಾಗಿದೆ! ಬಹಳ ಚೆನ್ನಾಗಿದೆ.")
+            : uiText("Good try. The answer is ", "ಚೆನ್ನಾಗಿ ಪ್ರಯತ್ನಿಸಿದ್ದೀರಿ. ಸರಿಯಾದ ಉತ್ತರ: ") +
+              item.answer + ".";
 
         feedback.style.color = correct
             ? "var(--leaf)"
@@ -361,8 +485,8 @@
 
         nextButton.textContent =
             currentQuestion === activeQuiz.questions.length - 1
-                ? "See my score"
-                : "Next question";
+                ? uiText("See my score", "ನನ್ನ ಅಂಕಗಳನ್ನು ನೋಡಿ")
+                : uiText("Next question", "ಮುಂದಿನ ಪ್ರಶ್ನೆ");
 
         nextButton.hidden = false;
     }
@@ -379,7 +503,7 @@
         };
 
         restartButton.disabled = true;
-        status.textContent = "Saving your result...";
+        status.textContent = uiText("Saving your result...", "ನಿಮ್ಮ ಫಲಿತಾಂಶವನ್ನು ಉಳಿಸಲಾಗುತ್ತಿದೆ...");
 
         try {
             const response = await fetch("/api/assessments", {
@@ -395,14 +519,22 @@
             }
 
             status.classList.add("success");
-            status.textContent =
-                "Your score is saved. Visit your dashboard to see your progress.";
+            status.textContent = uiText(
+                "Your score is saved. Visit your dashboard to see your progress.",
+                "ನಿಮ್ಮ ಅಂಕಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ. ನಿಮ್ಮ ಪ್ರಗತಿಯನ್ನು ನೋಡಲು ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಭೇಟಿ ನೀಡಿ."
+            );
         } catch (error) {
             console.error(error);
             status.textContent =
-                "Your score is " + result.score + "/" +
+                uiText(
+                    "Your score is ",
+                    "ನಿಮ್ಮ ಅಂಕಗಳು "
+                ) + result.score + "/" +
                 result.totalQuestions +
-                ", but it was not saved: " + error.message;
+                uiText(
+                    ", but it was not saved: ",
+                    ", ಆದರೆ ಉಳಿಸಲಾಗಲಿಲ್ಲ: "
+                ) + error.message;
         } finally {
             restartButton.disabled = false;
         }
@@ -417,18 +549,23 @@
         }
 
         document.getElementById("question-count").textContent =
-            "Assessment complete!";
+            uiText("Assessment complete!", "ಪರೀಕ್ಷೆ ಪೂರ್ಣಗೊಂಡಿದೆ!");
 
         document.getElementById("question-text").textContent =
-            "You scored " + score + " out of " +
+            uiText("You scored ", "ನಿಮ್ಮ ಅಂಕಗಳು ") +
+            score +
+            uiText(" out of ", " / ") +
             activeQuiz.questions.length + ".";
 
         document.getElementById("answer-options").textContent = "";
 
         document.getElementById("quiz-feedback").textContent =
             score === activeQuiz.questions.length
-                ? "Wonderful work. Keep learning!"
-                : "Every attempt helps you learn. Review the topic and try again.";
+                ? uiText("Wonderful work. Keep learning!", "ಅದ್ಭುತ! ಹೀಗೆಯೇ ಕಲಿಯುತ್ತಿರಿ.")
+                : uiText(
+                    "Every attempt helps you learn. Review the topic and try again.",
+                    "ಪ್ರತಿಯೊಂದು ಪ್ರಯತ್ನವೂ ಕಲಿಕೆಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ. ವಿಷಯವನ್ನು ಮತ್ತೊಮ್ಮೆ ಓದಿ ಪ್ರಯತ್ನಿಸಿ."
+                );
 
         document.getElementById("next-question").hidden = true;
         document.getElementById("restart-quiz").hidden = false;
@@ -444,6 +581,7 @@
 
     gradeSelect.addEventListener("change", renderTopics);
     subjectSelect.addEventListener("change", renderTopics);
+    languageSelect.addEventListener("change", renderTopics);
 
     fillSelectors();
 
@@ -456,6 +594,10 @@
     subjectSelect.value = subjectNames.includes(params.get("subject"))
         ? params.get("subject")
         : "Mathematics";
+
+    if (params.get("language") === "Kannada" || params.get("language") === "English") {
+        languageSelect.value = params.get("language");
+    }
 
     renderTopics();
 })();
