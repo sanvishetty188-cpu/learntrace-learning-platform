@@ -18,9 +18,55 @@
     const nextButton = document.getElementById("next-activity");
     const assessmentButton = document.getElementById("start-assessment");
 
+    // Rewards elements
+    const totalStarsElement = document.getElementById("total-stars");
+    const rewardMessage = document.getElementById("reward-message");
+
+    const STORAGE_KEY = "learntrace_total_stars";
+
+    let totalStars = Number(localStorage.getItem(STORAGE_KEY)) || 0;
     let selectedLesson = null;
     let activityIndex = 0;
     let activityAnswered = false;
+    let earnedActivities = new Set();
+
+    function updateRewards() {
+        if (totalStarsElement) {
+            totalStarsElement.textContent = totalStars;
+        }
+
+        if (rewardMessage) {
+            if (totalStars === 0) {
+                rewardMessage.textContent =
+                    "Your learning journey starts here! 🌱";
+            } else if (totalStars < 5) {
+                rewardMessage.textContent =
+                    "Great beginning! Keep learning! ⭐";
+            } else if (totalStars < 10) {
+                rewardMessage.textContent =
+                    "Wonderful effort! You are doing great! 🌟";
+            } else if (totalStars < 20) {
+                rewardMessage.textContent =
+                    "Amazing! You are becoming a learning star! 🏆";
+            } else {
+                rewardMessage.textContent =
+                    "Fantastic! You are a LearnTrace champion! 🎉";
+            }
+        }
+    }
+
+    function earnStar(activityKey) {
+        if (earnedActivities.has(activityKey)) return;
+
+        earnedActivities.add(activityKey);
+        totalStars++;
+
+        localStorage.setItem(STORAGE_KEY, totalStars);
+        updateRewards();
+    }
+
+    // Show saved rewards immediately
+    updateRewards();
 
     const lessons = {
         "Rational numbers": {
@@ -211,7 +257,9 @@
 
     function language() {
         const selected = document.getElementById("language-select").value;
-        return selected === "Kannada" ? "Kannada" : "English";
+        return selected === "kn" || selected === "Kannada"
+            ? "Kannada"
+            : "English";
     }
 
     function addExamples(examples) {
@@ -238,8 +286,10 @@
         selectedLesson = lesson[currentLanguage];
         activityIndex = 0;
         activityAnswered = false;
+        earnedActivities = new Set();
 
         title.textContent = topic;
+
         buddy.textContent = currentLanguage === "Kannada"
             ? "ಚೆನ್ನಾಗಿದೆ! ಹೊಸ ವಿಷಯವನ್ನು ಒಟ್ಟಿಗೆ ಕಲಿಯೋಣ."
             : "Great choice! Let's discover something new together.";
@@ -293,15 +343,21 @@
 
                 const correct = option === activity.answer;
 
-                activityFeedback.textContent = correct
-                    ? (language() === "Kannada"
-                        ? "🎉 ಸರಿಯಾಗಿದೆ! " + activity.explanation
-                        : "🎉 Correct! " + activity.explanation)
-                    : (language() === "Kannada"
-                        ? "ಚೆನ್ನಾಗಿ ಪ್ರಯತ್ನಿಸಿದ್ದೀರಿ! ಸರಿಯಾದ ಉತ್ತರ: " +
-                          activity.answer + ". " + activity.explanation
-                        : "Good try! The correct answer is " +
-                          activity.answer + ". " + activity.explanation);
+                if (correct) {
+                    earnStar(title.textContent + "-" + activityIndex);
+
+                    activityFeedback.textContent =
+                        (language() === "Kannada"
+                            ? "🎉 ಸರಿಯಾಗಿದೆ! ⭐ ನಿಮಗೆ ಒಂದು ನಕ್ಷತ್ರ ಸಿಕ್ಕಿದೆ! "
+                            : "🎉 Correct! ⭐ You earned one star! ") +
+                        activity.explanation;
+                } else {
+                    activityFeedback.textContent =
+                        (language() === "Kannada"
+                            ? "ಚೆನ್ನಾಗಿ ಪ್ರಯತ್ನಿಸಿದ್ದೀರಿ! ಸರಿಯಾದ ಉತ್ತರ: "
+                            : "Good try! The correct answer is ") +
+                        activity.answer + ". " + activity.explanation;
+                }
 
                 activityOptions.querySelectorAll("button").forEach(
                     function (choice) {
@@ -382,13 +438,12 @@
         const heading = card.querySelector("h3");
         if (!heading) return;
 
-        openLesson(heading.textContent);
+        openLesson(heading.textContent.trim());
     });
 
     document.getElementById("language-select").addEventListener("change", function () {
-        if (!lessonSection.hidden && selectedLesson) {
-            const topic = title.textContent;
-            openLesson(topic);
+        if (!lessonSection.hidden && title.textContent) {
+            openLesson(title.textContent);
         }
     });
 
@@ -398,4 +453,3 @@
         }
     });
 })();
-
