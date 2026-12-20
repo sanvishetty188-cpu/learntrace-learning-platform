@@ -1,3 +1,4 @@
+
 window.LEARNTRACE_CURRICULUM = {
     grades: {
         1: { age: "6-7", band: "Early learning" },
@@ -11,6 +12,7 @@ window.LEARNTRACE_CURRICULUM = {
         9: { age: "14-15", band: "Secondary" },
         10: { age: "15-16", band: "Secondary" }
     },
+
     subjects: {
         Mathematics: {
             icon: "🔢",
@@ -28,6 +30,7 @@ window.LEARNTRACE_CURRICULUM = {
                 ["Real numbers", "Quadratic equations", "Trigonometry and statistics"]
             ]
         },
+
         English: {
             icon: "📖",
             description: "Reading, vocabulary, grammar and clear communication.",
@@ -44,6 +47,7 @@ window.LEARNTRACE_CURRICULUM = {
                 ["Critical reading", "Grammar and editing", "Exam writing and composition"]
             ]
         },
+
         Science: {
             icon: "🌱",
             description: "Explore living things, materials, energy and the world around us.",
@@ -60,6 +64,7 @@ window.LEARNTRACE_CURRICULUM = {
                 ["Reproduction and heredity", "Chemical reactions and electricity", "Ecosystems and sustainability"]
             ]
         },
+
         "Social Science": {
             icon: "🌏",
             description: "Learn about people, places, history, citizenship and our shared world.",
@@ -74,6 +79,23 @@ window.LEARNTRACE_CURRICULUM = {
                 ["Resources and development", "Indian history", "The Constitution and public life"],
                 ["India: geography and resources", "Modern Indian history", "Democracy and the Constitution"],
                 ["Economic development", "India and the world", "Citizenship and governance"]
+            ]
+        },
+
+        Kannada: {
+            icon: "ಕ",
+            description: "ಕನ್ನಡ ಓದು, ಬರವಣಿಗೆ, ವ್ಯಾಕರಣ ಮತ್ತು ಸಾಹಿತ್ಯವನ್ನು ಕಲಿಯಿರಿ.",
+            topics: [
+                ["ಅಕ್ಷರಮಾಲೆ ಮತ್ತು ಸ್ವರಗಳು", "ವ್ಯಂಜನಗಳು ಮತ್ತು ಸರಳ ಪದಗಳು", "ಚಿತ್ರ ನೋಡಿ ಪದ ಗುರುತಿಸುವುದು"],
+                ["ಸರಳ ಪದಗಳು ಮತ್ತು ವಾಕ್ಯಗಳು", "ನಾಮಪದ ಮತ್ತು ಕ್ರಿಯಾಪದ", "ಚಿಕ್ಕ ಕಥೆಗಳು ಮತ್ತು ಕವನಗಳು"],
+                ["ಕಥೆ ಓದು ಮತ್ತು ಅರ್ಥಗ್ರಹಣ", "ಲಿಂಗ, ವಚನ ಮತ್ತು ಕಾಲಗಳು", "ಸರಳ ಪ್ಯಾರಾಗ್ರಾಫ್ ಬರವಣಿಗೆ"],
+                ["ಗದ್ಯ ಮತ್ತು ಪದ್ಯ ಓದು", "ನಾಮಪದ, ಸರ್ವನಾಮ ಮತ್ತು ವಿಶೇಷಣ", "ಪತ್ರ ಮತ್ತು ಕಥೆ ಬರವಣಿಗೆ"],
+                ["ಕಥೆ ಮತ್ತು ಕವನಗಳ ಅಧ್ಯಯನ", "ವ್ಯಾಕರಣ ಮತ್ತು ವಿರಾಮ ಚಿಹ್ನೆಗಳು", "ಪ್ರಬಂಧ ಬರವಣಿಗೆ"],
+                ["ಗದ್ಯ, ಪದ್ಯ ಮತ್ತು ಅರ್ಥಗ್ರಹಣ", "ಸಂಧಿ ಮತ್ತು ಸಮಾಸ ಪರಿಚಯ", "ಪತ್ರ ಮತ್ತು ವಿವರಣಾತ್ಮಕ ಬರವಣಿಗೆ"],
+                ["ಸಾಹಿತ್ಯ ಮತ್ತು ಪಠ್ಯಗ್ರಹಿಕೆ", "ಸಂಧಿ, ಸಮಾಸ ಮತ್ತು ವಿಭಕ್ತಿಗಳು", "ಸೃಜನಾತ್ಮಕ ಬರವಣಿಗೆ"],
+                ["ಕನ್ನಡ ಸಾಹಿತ್ಯದ ಪರಿಚಯ", "ಅಲಂಕಾರ ಮತ್ತು ವ್ಯಾಕರಣ", "ಪ್ರಬಂಧ ಮತ್ತು ವರದಿ ಬರವಣಿಗೆ"],
+                ["ಗದ್ಯ ಮತ್ತು ಪದ್ಯ ವಿಶ್ಲೇಷಣೆ", "ಭಾಷಾ ಬಳಕೆ ಮತ್ತು ವ್ಯಾಕರಣ", "ವಿಮರ್ಶಾತ್ಮಕ ಬರವಣಿಗೆ"],
+                ["ಸಾಹಿತ್ಯದ ಆಳವಾದ ಅಧ್ಯಯನ", "ವ್ಯಾಕರಣ ಮತ್ತು ಭಾಷಾ ಕೌಶಲ್ಯ", "ಪ್ರಬಂಧ, ಪತ್ರ ಮತ್ತು ಸೃಜನಾತ್ಮಕ ಬರವಣಿಗೆ"]
             ]
         }
     }
