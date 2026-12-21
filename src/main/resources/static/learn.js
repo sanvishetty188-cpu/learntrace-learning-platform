@@ -500,6 +500,7 @@
             }
 
             activeQuiz = {
+                grade: grade,
                 subject: subject,
                 topic: topic,
                 questions: questions
