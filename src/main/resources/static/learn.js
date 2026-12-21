@@ -267,12 +267,45 @@
     }
 
     function getQuestions(subject, topicIndex) {
-        const bank = activeLanguage === "Kannada" && kannadaQuestionBanks[subject]
+    const englishBank = questionBanks[subject] || [];
+    const kannadaBank =
+        activeLanguage === "kn" && kannadaQuestionBanks[subject]
             ? kannadaQuestionBanks[subject]
-            : questionBanks[subject];
+            : null;
 
-        return bank && bank[topicIndex] ? bank[topicIndex].slice() : [];
+    const selectedBank = kannadaBank || englishBank;
+
+    const difficulties = ["Easy", "Medium", "Hard"];
+
+    const easy = [];
+    const medium = [];
+    const hard = [];
+
+    selectedBank.forEach((group, index) => {
+        const difficulty = difficulties[index] || "Hard";
+
+        group.forEach(question => {
+            const item = {
+                ...question,
+                difficulty
+            };
+
+            if (difficulty === "Easy") easy.push(item);
+            else if (difficulty === "Medium") medium.push(item);
+            else hard.push(item);
+        });
+    });
+
+    function shuffleQuestions(questions) {
+        return [...questions].sort(() => Math.random() - 0.5);
     }
+
+    return [
+        ...shuffleQuestions(easy),
+        ...shuffleQuestions(medium),
+        ...shuffleQuestions(hard)
+    ];
+}
 
     function stopLessonAudio() {
         if ("speechSynthesis" in window) {
