@@ -266,75 +266,20 @@
         return result;
     }
 
-    function getQuestions(subject, topicIndex) {
-    const bank = activeLanguage === "Kannada" && kannadaQuestionBanks[subject]
-        ? kannadaQuestionBanks[subject]
-        : questionBanks[subject];
+    function getQuestions(grade, subject, topic) {
+    const questionBank = window.LearnTraceQuestionBank;
 
-    if (!bank) return [];
-
-    function shuffleQuestions(arr) {
-        return [...arr].sort(() => Math.random() - 0.5);
+    if (!questionBank) {
+        console.error("LearnTraceQuestionBank not loaded.");
+        return [];
     }
 
-    const easy = [];
-    const medium = [];
-    const hard = [];
-
-    bank.forEach((group, index) => {
-        group.forEach(question => {
-            const item = {
-                ...question,
-                difficulty: ["Easy", "Medium", "Hard"][index] || "Hard"
-            };
-
-            if (index === 0) easy.push(item);
-            else if (index === 1) medium.push(item);
-            else hard.push(item);
-        });
+    return questionBank.getSessionQuestions({
+        grade: grade,
+        subject: subject,
+        topic: topic,
+        lang: activeLanguage
     });
-
-    const extraQuestions = {
-        Mathematics: {
-            question: "Solve: 2x + 4 = 18",
-            options: ["5", "6", "7", "8"],
-            answer: "7",
-            explanation: "Subtract 4 from both sides: 2x = 14. Divide by 2: x = 7."
-        },
-        English: {
-            question: "Choose the correct sentence.",
-            options: ["She go to school.", "She goes to school.", "She going school.", "She gone school."],
-            answer: "She goes to school.",
-            explanation: "We use 'goes' with the third-person singular subject 'she'."
-        },
-        Science: {
-            question: "Which process helps green plants make food?",
-            options: ["Respiration", "Photosynthesis", "Digestion", "Evaporation"],
-            answer: "Photosynthesis",
-            explanation: "Plants use sunlight, water and carbon dioxide to make food."
-        },
-        "Social Science": {
-            question: "Why are rules important in a democracy?",
-            options: ["To protect people's rights", "To stop voting", "To remove equality", "To avoid laws"],
-            answer: "To protect people's rights",
-            explanation: "Rules and laws help protect citizens' rights and ensure fairness."
-        },
-        Kannada: {
-            question: "ಕೆಳಗಿನ ವಾಕ್ಯದಲ್ಲಿ ಕ್ರಿಯಾಪದ ಯಾವುದು? ರಾಮನು ಓಡುತ್ತಾನೆ.",
-            options: ["ರಾಮನು", "ಓಡುತ್ತಾನೆ", "ವಾಕ್ಯ", "ಯಾವುದು"],
-            answer: "ಓಡುತ್ತಾನೆ",
-            explanation: "ಓಡುತ್ತಾನೆ ಎಂಬುದು ಕ್ರಿಯೆಯನ್ನು ಸೂಚಿಸುವ ಕ್ರಿಯಾಪದ."
-        }
-    };
-
-    const extra = extraQuestions[subject];
-    if (extra) hard.push({ ...extra, difficulty: "Hard" });
-
-    return [
-        ...shuffleQuestions(easy),
-        ...shuffleQuestions(medium),
-        ...shuffleQuestions(hard)
-    ].slice(0, 10);
 }
 
     function stopLessonAudio() {
