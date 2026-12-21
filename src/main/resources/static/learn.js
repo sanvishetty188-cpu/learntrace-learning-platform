@@ -694,10 +694,10 @@ function checkAnswer(answer) {
     document.getElementById("restart-quiz").addEventListener("click", function () {
         if (!activeQuiz) return;
 
-        activeQuiz.questions = shuffle(
-            getQuestions(activeQuiz.subject,
-                curriculum.subjects[activeQuiz.subject].topics[currentGrade() - 1]
-                    .indexOf(activeQuiz.topic))
+        activeQuiz.questions = getQuestions(
+            activeQuiz.grade,
+            activeQuiz.subject,
+            activeQuiz.topic
         );
 
         currentQuestion = 0;
