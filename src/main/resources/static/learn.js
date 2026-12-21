@@ -494,8 +494,7 @@
             }
 
             const student = await response.json();
-            const questions = getQuestions(subject, topicIndex);
-
+            const questions = getQuestions(grade, subject, topic);
             if (!questions.length) {
                 throw new Error("Practice questions are not available for this topic yet.");
             }
