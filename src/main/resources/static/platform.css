@@ -1151,3 +1151,101 @@ a:focus-visible {
         padding: 20px;
     }
 }
+
+/* =====================================
+   LEARNTRACE ACHIEVEMENT BADGES
+===================================== */
+
+#achievement-section {
+    margin-top: 35px;
+}
+
+#achievement-section > h2 {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+}
+
+#achievement-section > p {
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+#achievement-section .card-grid {
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+}
+
+#achievement-section .subject-card {
+    position: relative;
+    min-height: 220px;
+    padding: 22px;
+    background: linear-gradient(145deg, #ffffff, #fffaf0);
+    border: 1px solid #eee3c8;
+    border-radius: 20px;
+    box-shadow: 0 6px 18px rgba(32, 49, 46, 0.05);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+#achievement-section .subject-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(32, 49, 46, 0.10);
+}
+
+#achievement-section .subject-icon {
+    width: 62px;
+    height: 62px;
+    font-size: 2rem;
+    background: #fff0cc;
+    border-radius: 18px;
+}
+
+#achievement-section .subject-card h3 {
+    margin-bottom: 9px;
+    font-size: 1.1rem;
+}
+
+#achievement-section .subject-card p {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+#achievement-section .subject-card small {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 7px 12px;
+    color: var(--forest);
+    background: #e7f4ec;
+    border: 1px solid #cfe6d6;
+    border-radius: 30px;
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+#achievement-section .subject-card[style*="opacity: 0.65"] {
+    background: #f5f6f3;
+    border-color: #e1e5df;
+}
+
+#achievement-section .subject-card[style*="opacity: 0.65"] .subject-icon {
+    background: #e9ede9;
+    filter: grayscale(0.6);
+}
+
+@media (max-width: 560px) {
+    #achievement-section .card-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    #achievement-section .subject-card {
+        min-height: 205px;
+        padding: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #achievement-section .subject-card {
+        transition: none;
+    }
+}
