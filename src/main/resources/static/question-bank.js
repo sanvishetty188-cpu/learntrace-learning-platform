@@ -2595,6 +2595,470 @@ const BANK = {
           kn: ["ಭೂಮಿಯ ಮೇಲೆ ಋತುಗಳು ಉಂಟಾಗಲು ಮುಖ್ಯ ಕಾರಣವೇನು?", ["ಸೂರ್ಯನ ಸುತ್ತ ಪರಿಭ್ರಮಿಸುವಾಗ ಭೂಮಿಯ ಅಕ್ಷದ ಓರೆ", "ಚಂದ್ರನಿಂದ ಭೂಮಿಯ ದೂರದಲ್ಲಾಗುವ ಬದಲಾವಣೆ", "ಭೂಮಿಯ ದೈನಂದಿನ ಭ್ರಮಣ"], 0, "ಭೂಮಿಯ ಅಕ್ಷದ ಓರೆಯಿಂದ ಪರಿಭ್ರಮಣದ ಸಮಯದಲ್ಲಿ ವಿವಿಧ ಪ್ರದೇಶಗಳಿಗೆ ಸೂರ್ಯನ ಬೆಳಕು ಬೇರೆ ಬೇರೆ ಕೋನ ಮತ್ತು ಅವಧಿಯಲ್ಲಿ ತಲುಪುತ್ತದೆ."] }
     ]
 },
+  "g7::social science::our places and maps": {
+    easy: [
+        { en: ["Which imaginary line divides Earth into the Northern and Southern Hemispheres?", ["Equator", "Prime Meridian", "Tropic of Cancer"], 0, "The Equator divides Earth into the Northern and Southern Hemispheres."],
+          kn: ["ಭೂಮಿಯನ್ನು ಉತ್ತರ ಮತ್ತು ದಕ್ಷಿಣ ಗೋಳಗಳಾಗಿ ವಿಭಜಿಸುವ ಕಾಲ್ಪನಿಕ ರೇಖೆ ಯಾವುದು?", ["ಭೂಮಧ್ಯ ರೇಖೆ", "ಪ್ರಧಾನ ರೇಖಾಂಶ", "ಕರ್ಕಾಟಕ ವೃತ್ತ"], 0, "ಭೂಮಧ್ಯ ರೇಖೆಯು ಭೂಮಿಯನ್ನು ಉತ್ತರ ಮತ್ತು ದಕ್ಷಿಣ ಗೋಳಗಳಾಗಿ ವಿಭಜಿಸುತ್ತದೆ."] },
+        { en: ["Which direction is opposite to east?", ["West", "North", "South"], 0, "West is opposite to east."],
+          kn: ["ಪೂರ್ವ ದಿಕ್ಕಿಗೆ ವಿರುದ್ಧವಾದ ದಿಕ್ಕು ಯಾವುದು?", ["ಪಶ್ಚಿಮ", "ಉತ್ತರ", "ದಕ್ಷಿಣ"], 0, "ಪಶ್ಚಿಮವು ಪೂರ್ವಕ್ಕೆ ವಿರುದ್ಧವಾದ ದಿಕ್ಕು."] },
+        { en: ["Which map symbol usually represents a railway line?", ["A line with cross marks", "A blue wave", "A green circle"], 0, "Railway lines are commonly shown with special line symbols on maps."],
+          kn: ["ನಕ್ಷೆಯಲ್ಲಿ ರೈಲು ಮಾರ್ಗವನ್ನು ಸಾಮಾನ್ಯವಾಗಿ ಯಾವ ಚಿಹ್ನೆಯಿಂದ ತೋರಿಸಲಾಗುತ್ತದೆ?", ["ಅಡ್ಡ ಗುರುತುಗಳಿರುವ ರೇಖೆ", "ನೀಲಿ ಅಲೆ", "ಹಸಿರು ವೃತ್ತ"], 0, "ನಕ್ಷೆಗಳಲ್ಲಿ ರೈಲು ಮಾರ್ಗಗಳನ್ನು ವಿಶೇಷ ರೇಖಾ ಚಿಹ್ನೆಗಳಿಂದ ತೋರಿಸಲಾಗುತ್ತದೆ."] }
+    ],
+    medium: [
+        { en: ["What is the purpose of a map scale?", ["To show the relationship between map distance and actual distance", "To show the weather", "To identify the map's colour"], 0, "A map scale helps calculate actual distances from map measurements."],
+          kn: ["ನಕ್ಷೆಯ ಪ್ರಮಾಣದ ಉದ್ದೇಶವೇನು?", ["ನಕ್ಷೆಯ ದೂರ ಮತ್ತು ನಿಜವಾದ ದೂರದ ನಡುವಿನ ಸಂಬಂಧ ತೋರಿಸುವುದು", "ಹವಾಮಾನ ತೋರಿಸುವುದು", "ನಕ್ಷೆಯ ಬಣ್ಣ ಗುರುತಿಸುವುದು"], 0, "ನಕ್ಷೆಯ ಅಳತೆಯಿಂದ ನಿಜವಾದ ದೂರವನ್ನು ಕಂಡುಹಿಡಿಯಲು ಪ್ರಮಾಣ ಸಹಾಯ ಮಾಡುತ್ತದೆ."] },
+        { en: ["Which latitude is known as the Tropic of Cancer?", ["23½° North", "23½° South", "66½° North"], 0, "The Tropic of Cancer lies at approximately 23½ degrees north latitude."],
+          kn: ["ಕರ್ಕಾಟಕ ವೃತ್ತವು ಯಾವ ಅಕ್ಷಾಂಶದಲ್ಲಿದೆ?", ["23½° ಉತ್ತರ", "23½° ದಕ್ಷಿಣ", "66½° ಉತ್ತರ"], 0, "ಕರ್ಕಾಟಕ ವೃತ್ತವು ಸುಮಾರು 23½ ಡಿಗ್ರಿ ಉತ್ತರ ಅಕ್ಷಾಂಶದಲ್ಲಿದೆ."] },
+        { en: ["Which instrument is used to find directions?", ["Compass", "Thermometer", "Barometer"], 0, "A compass helps identify directions using a magnetic needle."],
+          kn: ["ದಿಕ್ಕುಗಳನ್ನು ಕಂಡುಹಿಡಿಯಲು ಯಾವ ಉಪಕರಣ ಬಳಸಲಾಗುತ್ತದೆ?", ["ದಿಕ್ಸೂಚಿ", "ಉಷ್ಣಮಾಪಕ", "ವಾಯುಭಾರಮಾಪಕ"], 0, "ಕಾಂತೀಯ ಸೂಜಿಯ ಸಹಾಯದಿಂದ ದಿಕ್ಸೂಚಿ ದಿಕ್ಕುಗಳನ್ನು ತೋರಿಸುತ್ತದೆ."] }
+    ],
+    hard: [
+        { en: ["If 1 cm on a map represents 5 km on the ground, what distance does 4 cm represent?", ["20 km", "9 km", "25 km"], 0, "Actual distance = 4 × 5 = 20 km."],
+          kn: ["ನಕ್ಷೆಯಲ್ಲಿ 1 ಸೆಂ.ಮೀ ನಿಜವಾಗಿ 5 ಕಿ.ಮೀಗೆ ಸಮನಾದರೆ, 4 ಸೆಂ.ಮೀ ಎಷ್ಟು ದೂರವನ್ನು ಸೂಚಿಸುತ್ತದೆ?", ["20 ಕಿ.ಮೀ", "9 ಕಿ.ಮೀ", "25 ಕಿ.ಮೀ"], 0, "ನಿಜವಾದ ದೂರ = 4 × 5 = 20 ಕಿ.ಮೀ."] },
+        { en: ["What is the longitude of the Prime Meridian?", ["0°", "90°", "180°"], 0, "The Prime Meridian is located at 0 degrees longitude."],
+          kn: ["ಪ್ರಧಾನ ರೇಖಾಂಶದ ಅಳತೆ ಎಷ್ಟು?", ["0°", "90°", "180°"], 0, "ಪ್ರಧಾನ ರೇಖಾಂಶವು 0 ಡಿಗ್ರಿ ರೇಖಾಂಶದಲ್ಲಿದೆ."] },
+        { en: ["Why are longitudes important for calculating local time?", ["Earth rotates through different longitudes at different times.", "They measure rainfall.", "They show mountain heights."], 0, "Different longitudes face the Sun at different times, creating differences in local time."],
+          kn: ["ಸ್ಥಳೀಯ ಸಮಯವನ್ನು ಲೆಕ್ಕಹಾಕಲು ರೇಖಾಂಶಗಳು ಏಕೆ ಮುಖ್ಯ?", ["ಭೂಮಿಯ ವಿವಿಧ ರೇಖಾಂಶಗಳು ಬೇರೆ ಬೇರೆ ಸಮಯದಲ್ಲಿ ಸೂರ್ಯನ ಕಡೆಗೆ ತಿರುಗುತ್ತವೆ.", "ಅವು ಮಳೆಯ ಪ್ರಮಾಣ ಅಳೆಯುತ್ತವೆ.", "ಅವು ಪರ್ವತಗಳ ಎತ್ತರ ತೋರಿಸುತ್ತವೆ."], 0, "ವಿವಿಧ ರೇಖಾಂಶಗಳು ಬೇರೆ ಬೇರೆ ಸಮಯದಲ್ಲಿ ಸೂರ್ಯನ ಕಡೆಗೆ ತಿರುಗುವುದರಿಂದ ಸ್ಥಳೀಯ ಸಮಯದಲ್ಲಿ ವ್ಯತ್ಯಾಸ ಉಂಟಾಗುತ್ತದೆ."] },
+        { en: ["Which two coordinates are needed to locate a place accurately on Earth?", ["Latitude and longitude", "Rainfall and temperature", "Height and population"], 0, "Latitude and longitude together identify a location on Earth's surface."],
+          kn: ["ಭೂಮಿಯ ಮೇಲಿನ ಸ್ಥಳವನ್ನು ನಿಖರವಾಗಿ ಗುರುತಿಸಲು ಯಾವ ಎರಡು ನಿರ್ದೇಶಾಂಕಗಳು ಬೇಕು?", ["ಅಕ್ಷಾಂಶ ಮತ್ತು ರೇಖಾಂಶ", "ಮಳೆ ಮತ್ತು ಉಷ್ಣತೆ", "ಎತ್ತರ ಮತ್ತು ಜನಸಂಖ್ಯೆ"], 0, "ಅಕ್ಷಾಂಶ ಮತ್ತು ರೇಖಾಂಶಗಳು ಒಟ್ಟಾಗಿ ಭೂಮಿಯ ಮೇಲಿನ ಸ್ಥಳವನ್ನು ಗುರುತಿಸುತ್ತವೆ."] }
+    ]
+},
+
+"g7::social science::people and the past": {
+    easy: [
+        { en: ["Which material was commonly used to write ancient Indian manuscripts?", ["Palm leaves", "Plastic sheets", "Aluminium foil"], 0, "Palm leaves were commonly used for writing manuscripts in many parts of India."],
+          kn: ["ಪ್ರಾಚೀನ ಭಾರತದ ಹಸ್ತಪ್ರತಿಗಳನ್ನು ಬರೆಯಲು ಸಾಮಾನ್ಯವಾಗಿ ಯಾವ ವಸ್ತುವನ್ನು ಬಳಸಲಾಗುತ್ತಿತ್ತು?", ["ತಾಳೆಗರಿಗಳು", "ಪ್ಲಾಸ್ಟಿಕ್ ಹಾಳೆಗಳು", "ಅಲ್ಯೂಮಿನಿಯಂ ಹಾಳೆಗಳು"], 0, "ಭಾರತದ ಅನೇಕ ಭಾಗಗಳಲ್ಲಿ ಹಸ್ತಪ್ರತಿಗಳನ್ನು ಬರೆಯಲು ತಾಳೆಗರಿಗಳನ್ನು ಬಳಸಲಾಗುತ್ತಿತ್ತು."] },
+        { en: ["Who was the founder of the Maurya Empire?", ["Chandragupta Maurya", "Ashoka", "Harsha"], 0, "Chandragupta Maurya founded the Maurya Empire."],
+          kn: ["ಮೌರ್ಯ ಸಾಮ್ರಾಜ್ಯದ ಸ್ಥಾಪಕರು ಯಾರು?", ["ಚಂದ್ರಗುಪ್ತ ಮೌರ್ಯ", "ಅಶೋಕ", "ಹರ್ಷ"], 0, "ಚಂದ್ರಗುಪ್ತ ಮೌರ್ಯರು ಮೌರ್ಯ ಸಾಮ್ರಾಜ್ಯವನ್ನು ಸ್ಥಾಪಿಸಿದರು."] },
+        { en: ["What do historians study?", ["The human past", "Only future events", "Only weather patterns"], 0, "Historians study and interpret evidence about the human past."],
+          kn: ["ಇತಿಹಾಸಕಾರರು ಯಾವುದನ್ನು ಅಧ್ಯಯನ ಮಾಡುತ್ತಾರೆ?", ["ಮಾನವ ಇತಿಹಾಸ", "ಭವಿಷ್ಯದ ಘಟನೆಗಳು ಮಾತ್ರ", "ಹವಾಮಾನ ಮಾದರಿಗಳು ಮಾತ್ರ"], 0, "ಇತಿಹಾಸಕಾರರು ಮಾನವ ಇತಿಹಾಸದ ಸಾಕ್ಷ್ಯಗಳನ್ನು ಅಧ್ಯಯನ ಮಾಡಿ ಅರ್ಥೈಸುತ್ತಾರೆ."] }
+    ],
+    medium: [
+        { en: ["Which ruler is associated with the spread of Buddhism after the Kalinga War?", ["Ashoka", "Samudragupta", "Chandragupta I"], 0, "Ashoka supported the spread of Buddhism after the Kalinga War."],
+          kn: ["ಕಳಿಂಗ ಯುದ್ಧದ ನಂತರ ಬೌದ್ಧ ಧರ್ಮದ ಪ್ರಸಾರಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ರಾಜ ಯಾರು?", ["ಅಶೋಕ", "ಸಮುದ್ರಗುಪ್ತ", "ಚಂದ್ರಗುಪ್ತ ಪ್ರಥಮ"], 0, "ಕಳಿಂಗ ಯುದ್ಧದ ನಂತರ ಅಶೋಕನು ಬೌದ್ಧ ಧರ್ಮದ ಪ್ರಸಾರಕ್ಕೆ ಬೆಂಬಲ ನೀಡಿದನು."] },
+        { en: ["What was a major feature of the Bhakti movement?", ["Personal devotion to God", "Only military training", "Sea trade"], 0, "The Bhakti movement emphasised personal devotion to God."],
+          kn: ["ಭಕ್ತಿ ಚಳವಳಿಯ ಪ್ರಮುಖ ಲಕ್ಷಣ ಯಾವುದು?", ["ದೇವರ ಮೇಲಿನ ವೈಯಕ್ತಿಕ ಭಕ್ತಿ", "ಸೈನಿಕ ತರಬೇತಿ ಮಾತ್ರ", "ಸಮುದ್ರ ವ್ಯಾಪಾರ"], 0, "ಭಕ್ತಿ ಚಳವಳಿಯು ದೇವರ ಮೇಲಿನ ವೈಯಕ್ತಿಕ ಭಕ್ತಿಗೆ ಮಹತ್ವ ನೀಡಿತು."] },
+        { en: ["Which source gives information about a ruler's achievements through inscriptions?", ["Epigraphs", "Weather reports", "Modern advertisements"], 0, "Epigraphs are inscriptions that provide historical information."],
+          kn: ["ಶಾಸನಗಳ ಮೂಲಕ ರಾಜನ ಸಾಧನೆಗಳ ಬಗ್ಗೆ ಯಾವ ಮೂಲ ಮಾಹಿತಿ ನೀಡುತ್ತದೆ?", ["ಶಾಸನಗಳು", "ಹವಾಮಾನ ವರದಿಗಳು", "ಆಧುನಿಕ ಜಾಹೀರಾತುಗಳು"], 0, "ಶಾಸನಗಳು ಐತಿಹಾಸಿಕ ಮಾಹಿತಿಯನ್ನು ನೀಡುವ ಕೆತ್ತನೆಗಳಾಗಿವೆ."] }
+    ],
+    hard: [
+        { en: ["Why are coins useful sources for studying history?", ["They provide clues about rulers, trade and economy.", "They show only modern fashions.", "They contain no historical information."], 0, "Coins can reveal rulers' names, symbols, dates and economic activity."],
+          kn: ["ಇತಿಹಾಸ ಅಧ್ಯಯನಕ್ಕೆ ನಾಣ್ಯಗಳು ಏಕೆ ಉಪಯುಕ್ತ ಮೂಲಗಳಾಗಿವೆ?", ["ಅವು ರಾಜರು, ವ್ಯಾಪಾರ ಮತ್ತು ಆರ್ಥಿಕತೆಯ ಬಗ್ಗೆ ಸುಳಿವು ನೀಡುತ್ತವೆ.", "ಅವು ಆಧುನಿಕ ಫ್ಯಾಷನ್ ಮಾತ್ರ ತೋರಿಸುತ್ತವೆ.", "ಅವುಗಳಲ್ಲಿ ಐತಿಹಾಸಿಕ ಮಾಹಿತಿ ಇರುವುದಿಲ್ಲ."], 0, "ನಾಣ್ಯಗಳು ರಾಜರ ಹೆಸರು, ಚಿಹ್ನೆಗಳು, ಕಾಲ ಮತ್ತು ಆರ್ಥಿಕ ಚಟುವಟಿಕೆಗಳ ಬಗ್ಗೆ ಮಾಹಿತಿ ನೀಡಬಹುದು."] },
+        { en: ["What was the importance of the Silk Road in ancient times?", ["It connected regions through trade and cultural exchange.", "It was used only for farming.", "It separated all kingdoms."], 0, "The Silk Road connected regions and encouraged trade and cultural exchange."],
+          kn: ["ಪ್ರಾಚೀನ ಕಾಲದಲ್ಲಿ ರೇಷ್ಮೆ ಮಾರ್ಗದ ಮಹತ್ವವೇನು?", ["ವ್ಯಾಪಾರ ಮತ್ತು ಸಾಂಸ್ಕೃತಿಕ ವಿನಿಮಯದ ಮೂಲಕ ಪ್ರದೇಶಗಳನ್ನು ಸಂಪರ್ಕಿಸಿತು.", "ಕೃಷಿಗೆ ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತಿತ್ತು.", "ಎಲ್ಲಾ ರಾಜ್ಯಗಳನ್ನು ಪ್ರತ್ಯೇಕಿಸಿತು."], 0, "ರೇಷ್ಮೆ ಮಾರ್ಗವು ಪ್ರದೇಶಗಳನ್ನು ಸಂಪರ್ಕಿಸಿ ವ್ಯಾಪಾರ ಮತ್ತು ಸಾಂಸ್ಕೃತಿಕ ವಿನಿಮಯಕ್ಕೆ ಉತ್ತೇಜನ ನೀಡಿತು."] },
+        { en: ["Which feature helped the Cholas develop a strong naval presence?", ["Their powerful navy", "Their desert location", "Their lack of ports"], 0, "The Cholas maintained a powerful navy that supported overseas expeditions and trade."],
+          kn: ["ಚೋಳರು ಬಲವಾದ ನೌಕಾ ಪ್ರಭಾವವನ್ನು ಬೆಳೆಸಲು ಸಹಾಯ ಮಾಡಿದ ಲಕ್ಷಣ ಯಾವುದು?", ["ಅವರ ಬಲಿಷ್ಠ ನೌಕಾಪಡೆ", "ಅವರ ಮರುಭೂಮಿ ಪ್ರದೇಶ", "ಬಂದರುಗಳ ಕೊರತೆ"], 0, "ಚೋಳರು ಬಲಿಷ್ಠ ನೌಕಾಪಡೆಯನ್ನು ಹೊಂದಿದ್ದು ಸಾಗರೋತ್ತರ ದಂಡಯಾತ್ರೆ ಮತ್ತು ವ್ಯಾಪಾರಕ್ಕೆ ಬೆಂಬಲ ನೀಡಿದರು."] },
+        { en: ["Why do historians compare different historical sources?", ["To check evidence and understand events more accurately.", "To avoid studying the past.", "To make all sources identical."], 0, "Comparing sources helps historians identify different viewpoints and assess reliability."],
+          kn: ["ಇತಿಹಾಸಕಾರರು ವಿವಿಧ ಐತಿಹಾಸಿಕ ಮೂಲಗಳನ್ನು ಏಕೆ ಹೋಲಿಸುತ್ತಾರೆ?", ["ಸಾಕ್ಷ್ಯಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಘಟನೆಗಳನ್ನು ಹೆಚ್ಚು ನಿಖರವಾಗಿ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು.", "ಹಿಂದಿನ ಕಾಲವನ್ನು ಅಧ್ಯಯನ ಮಾಡದಿರಲು.", "ಎಲ್ಲಾ ಮೂಲಗಳನ್ನು ಒಂದೇ ರೀತಿಯಾಗಿ ಮಾಡಲು."], 0, "ಮೂಲಗಳನ್ನು ಹೋಲಿಸುವುದರಿಂದ ವಿಭಿನ್ನ ದೃಷ್ಟಿಕೋನಗಳನ್ನು ಗುರುತಿಸಿ ಅವುಗಳ ವಿಶ್ವಾಸಾರ್ಹತೆಯನ್ನು ಪರಿಶೀಲಿಸಬಹುದು."] }
+    ]
+},
+
+"g7::social science::community and citizenship": {
+    easy: [
+        { en: ["What is the main purpose of a Gram Panchayat?", ["To manage local village affairs", "To control the national army", "To print currency"], 0, "A Gram Panchayat looks after local administration and development in a village."],
+          kn: ["ಗ್ರಾಮ ಪಂಚಾಯಿತಿಯ ಮುಖ್ಯ ಉದ್ದೇಶವೇನು?", ["ಗ್ರಾಮದ ಸ್ಥಳೀಯ ವ್ಯವಹಾರಗಳನ್ನು ನಿರ್ವಹಿಸುವುದು", "ರಾಷ್ಟ್ರೀಯ ಸೇನೆಯನ್ನು ನಿಯಂತ್ರಿಸುವುದು", "ನಾಣ್ಯ ಮುದ್ರಿಸುವುದು"], 0, "ಗ್ರಾಮ ಪಂಚಾಯಿತಿಯು ಗ್ರಾಮದ ಸ್ಥಳೀಯ ಆಡಳಿತ ಮತ್ತು ಅಭಿವೃದ್ಧಿಯನ್ನು ನೋಡಿಕೊಳ್ಳುತ್ತದೆ."] },
+        { en: ["Which document contains the basic laws of India?", ["Constitution", "Newspaper", "School timetable"], 0, "The Constitution is the supreme law of India."],
+          kn: ["ಭಾರತದ ಮೂಲಭೂತ ಕಾನೂನುಗಳನ್ನು ಒಳಗೊಂಡಿರುವ ದಾಖಲೆ ಯಾವುದು?", ["ಸಂವಿಧಾನ", "ಪತ್ರಿಕೆ", "ಶಾಲೆಯ ವೇಳಾಪಟ್ಟಿ"], 0, "ಸಂವಿಧಾನವು ಭಾರತದ ಪರಮೋಚ್ಚ ಕಾನೂನಾಗಿದೆ."] },
+        { en: ["What is the right to education meant to support?", ["Access to education", "Access to luxury goods", "The right to avoid all laws"], 0, "The right to education supports children's access to schooling."],
+          kn: ["ಶಿಕ್ಷಣದ ಹಕ್ಕು ಯಾವುದಕ್ಕೆ ಬೆಂಬಲ ನೀಡುತ್ತದೆ?", ["ಶಿಕ್ಷಣ ಪಡೆಯುವ ಅವಕಾಶ", "ಐಷಾರಾಮಿ ವಸ್ತುಗಳ ಅವಕಾಶ", "ಎಲ್ಲಾ ಕಾನೂನುಗಳನ್ನು ನಿರ್ಲಕ್ಷಿಸುವ ಹಕ್ಕು"], 0, "ಶಿಕ್ಷಣದ ಹಕ್ಕು ಮಕ್ಕಳಿಗೆ ಶಾಲಾ ಶಿಕ್ಷಣ ಪಡೆಯುವ ಅವಕಾಶವನ್ನು ಬೆಂಬಲಿಸುತ್ತದೆ."] }
+    ],
+    medium: [
+        { en: ["What does equality before the law mean?", ["Everyone is treated equally by the law.", "Only wealthy people follow the law.", "Different laws apply to everyone without reason."], 0, "Equality before the law means the law applies equally to all people."],
+          kn: ["ಕಾನೂನಿನ ಮುಂದೆ ಸಮಾನತೆ ಎಂದರೆ ಏನು?", ["ಕಾನೂನು ಎಲ್ಲರನ್ನೂ ಸಮಾನವಾಗಿ ಪರಿಗಣಿಸುತ್ತದೆ.", "ಶ್ರೀಮಂತರು ಮಾತ್ರ ಕಾನೂನು ಪಾಲಿಸುತ್ತಾರೆ.", "ಕಾರಣವಿಲ್ಲದೆ ಎಲ್ಲರಿಗೂ ಬೇರೆ ಬೇರೆ ಕಾನೂನುಗಳು ಅನ್ವಯಿಸುತ್ತವೆ."], 0, "ಕಾನೂನಿನ ಮುಂದೆ ಸಮಾನತೆ ಎಂದರೆ ಕಾನೂನು ಎಲ್ಲರಿಗೂ ಸಮಾನವಾಗಿ ಅನ್ವಯಿಸುವುದು."] },
+        { en: ["Which institution makes laws for the country at the national level?", ["Parliament", "Gram Panchayat", "Municipal school"], 0, "The Indian Parliament makes laws at the national level."],
+          kn: ["ರಾಷ್ಟ್ರೀಯ ಮಟ್ಟದಲ್ಲಿ ದೇಶಕ್ಕೆ ಕಾನೂನುಗಳನ್ನು ರೂಪಿಸುವ ಸಂಸ್ಥೆ ಯಾವುದು?", ["ಸಂಸತ್ತು", "ಗ್ರಾಮ ಪಂಚಾಯಿತಿ", "ನಗರಸಭೆಯ ಶಾಲೆ"], 0, "ಭಾರತದ ಸಂಸತ್ತು ರಾಷ್ಟ್ರೀಯ ಮಟ್ಟದಲ್ಲಿ ಕಾನೂನುಗಳನ್ನು ರೂಪಿಸುತ್ತದೆ."] },
+        { en: ["Why do local governments collect taxes?", ["To provide public services and facilities", "To stop all public services", "To replace the Constitution"], 0, "Local taxes help fund services such as roads, sanitation and street lighting."],
+          kn: ["ಸ್ಥಳೀಯ ಸರ್ಕಾರಗಳು ತೆರಿಗೆಗಳನ್ನು ಏಕೆ ಸಂಗ್ರಹಿಸುತ್ತವೆ?", ["ಸಾರ್ವಜನಿಕ ಸೇವೆ ಮತ್ತು ಸೌಲಭ್ಯಗಳನ್ನು ಒದಗಿಸಲು", "ಎಲ್ಲಾ ಸಾರ್ವಜನಿಕ ಸೇವೆಗಳನ್ನು ನಿಲ್ಲಿಸಲು", "ಸಂವಿಧಾನವನ್ನು ಬದಲಾಯಿಸಲು"], 0, "ಸ್ಥಳೀಯ ತೆರಿಗೆಗಳು ರಸ್ತೆ, ಸ್ವಚ್ಛತೆ ಮತ್ತು ಬೀದಿ ದೀಪಗಳಂತಹ ಸೇವೆಗಳಿಗೆ ಹಣ ಒದಗಿಸುತ್ತವೆ."] }
+    ],
+    hard: [
+        { en: ["Why is decentralisation important in a democracy?", ["It allows local people to participate in decisions.", "It removes all local governments.", "It gives all power to one person."], 0, "Decentralisation brings decision-making closer to people and encourages participation."],
+          kn: ["ಪ್ರಜಾಪ್ರಭುತ್ವದಲ್ಲಿ ಅಧಿಕಾರ ವಿಕೇಂದ್ರೀಕರಣ ಏಕೆ ಮುಖ್ಯ?", ["ಸ್ಥಳೀಯ ಜನರು ನಿರ್ಧಾರಗಳಲ್ಲಿ ಭಾಗವಹಿಸಲು ಅವಕಾಶ ನೀಡುತ್ತದೆ.", "ಎಲ್ಲಾ ಸ್ಥಳೀಯ ಸರ್ಕಾರಗಳನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ.", "ಎಲ್ಲಾ ಅಧಿಕಾರವನ್ನು ಒಬ್ಬರಿಗೆ ನೀಡುತ್ತದೆ."], 0, "ಅಧಿಕಾರ ವಿಕೇಂದ್ರೀಕರಣವು ನಿರ್ಧಾರಗಳನ್ನು ಜನರಿಗೆ ಹತ್ತಿರ ತಂದು ಅವರ ಭಾಗವಹಿಸುವಿಕೆಯನ್ನು ಉತ್ತೇಜಿಸುತ್ತದೆ."] },
+        { en: ["Which principle ensures that no person is above the law?", ["Rule of law", "Rule by wealth", "Military rule"], 0, "The rule of law means everyone, including public officials, is subject to the law."],
+          kn: ["ಯಾರೂ ಕಾನೂನಿಗಿಂತ ಮೇಲಲ್ಲ ಎಂಬುದನ್ನು ಖಚಿತಪಡಿಸುವ ತತ್ವ ಯಾವುದು?", ["ಕಾನೂನಿನ ಆಳ್ವಿಕೆ", "ಹಣದ ಆಳ್ವಿಕೆ", "ಸೈನಿಕ ಆಡಳಿತ"], 0, "ಕಾನೂನಿನ ಆಳ್ವಿಕೆಯ ಪ್ರಕಾರ ಸಾರ್ವಜನಿಕ ಅಧಿಕಾರಿಗಳೂ ಸೇರಿದಂತೆ ಎಲ್ಲರೂ ಕಾನೂನಿಗೆ ಒಳಪಟ್ಟಿರುತ್ತಾರೆ."] },
+        { en: ["What is the role of an independent judiciary?", ["To interpret laws and protect rights without improper influence", "To conduct school examinations", "To collect all local taxes"], 0, "An independent judiciary interprets laws and protects rights fairly."],
+          kn: ["ಸ್ವತಂತ್ರ ನ್ಯಾಯಾಂಗದ ಪಾತ್ರವೇನು?", ["ಅನಗತ್ಯ ಪ್ರಭಾವವಿಲ್ಲದೆ ಕಾನೂನುಗಳನ್ನು ಅರ್ಥೈಸಿ ಹಕ್ಕುಗಳನ್ನು ರಕ್ಷಿಸುವುದು", "ಶಾಲಾ ಪರೀಕ್ಷೆಗಳನ್ನು ನಡೆಸುವುದು", "ಎಲ್ಲಾ ಸ್ಥಳೀಯ ತೆರಿಗೆಗಳನ್ನು ಸಂಗ್ರಹಿಸುವುದು"], 0, "ಸ್ವತಂತ್ರ ನ್ಯಾಯಾಂಗವು ಕಾನೂನುಗಳನ್ನು ನ್ಯಾಯಯುತವಾಗಿ ಅರ್ಥೈಸಿ ಹಕ್ಕುಗಳನ್ನು ರಕ್ಷಿಸುತ್ತದೆ."] },
+        { en: ["Why is public participation important in local government?", ["It helps decisions reflect community needs.", "It prevents people from sharing concerns.", "It removes accountability."], 0, "Public participation helps local authorities understand community needs and remain accountable."],
+          kn: ["ಸ್ಥಳೀಯ ಆಡಳಿತದಲ್ಲಿ ಸಾರ್ವಜನಿಕರ ಭಾಗವಹಿಸುವಿಕೆ ಏಕೆ ಮುಖ್ಯ?", ["ನಿರ್ಧಾರಗಳು ಸಮುದಾಯದ ಅಗತ್ಯಗಳನ್ನು ಪ್ರತಿಬಿಂಬಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.", "ಜನರು ತಮ್ಮ ಸಮಸ್ಯೆಗಳನ್ನು ಹೇಳುವುದನ್ನು ತಡೆಯುತ್ತದೆ.", "ಜವಾಬ್ದಾರಿತನವನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ."], 0, "ಸಾರ್ವಜನಿಕರ ಭಾಗವಹಿಸುವಿಕೆಯು ಸ್ಥಳೀಯ ಅಧಿಕಾರಿಗಳಿಗೆ ಸಮುದಾಯದ ಅಗತ್ಯಗಳನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಮತ್ತು ಜವಾಬ್ದಾರಿಯುತವಾಗಿರಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ."] }
+    ]
+},
+    "g7::kannada::ಅಕ್ಷರಮಾಲೆ ಮತ್ತು ಸ್ವರಗಳು": {
+    easy: [
+        { en: ["Which Kannada vowel comes after ಅ?", ["ಆ", "ಇ", "ಉ"], 0, "ಆ comes immediately after ಅ."],
+          kn: ["ಅ ನಂತರ ಬರುವ ಸ್ವರ ಯಾವುದು?", ["ಆ", "ಇ", "ಉ"], 0, "ಅ ನಂತರ ಆ ಸ್ವರ ಬರುತ್ತದೆ."] },
+        { en: ["Which is the long vowel?", ["ಈ", "ಇ", "ಎ"], 0, "ಈ is a long vowel."],
+          kn: ["ಇವುಗಳಲ್ಲಿ ದೀರ್ಘ ಸ್ವರ ಯಾವುದು?", ["ಈ", "ಇ", "ಎ"], 0, "ಈ ಒಂದು ದೀರ್ಘ ಸ್ವರವಾಗಿದೆ."] },
+        { en: ["Which vowel is used in the word ಮನೆ?", ["ಅ", "ಊ", "ಔ"], 0, "The word ಮನೆ contains the vowel ಅ."],
+          kn: ["ಮನೆ ಪದದಲ್ಲಿ ಯಾವ ಸ್ವರ ಅಡಗಿದೆ?", ["ಅ", "ಊ", "ಔ"], 0, "ಮನೆ ಪದದಲ್ಲಿ ಅ ಸ್ವರ ಇದೆ."] }
+    ],
+    medium: [
+        { en: ["Which pair contains only long vowels?", ["ಆ, ಈ", "ಅ, ಇ", "ಎ, ಒ"], 0, "ಆ and ಈ are long vowels."],
+          kn: ["ದೀರ್ಘ ಸ್ವರಗಳನ್ನು ಮಾತ್ರ ಹೊಂದಿರುವ ಜೋಡಿ ಯಾವುದು?", ["ಆ, ಈ", "ಅ, ಇ", "ಎ, ಒ"], 0, "ಆ ಮತ್ತು ಈ ದೀರ್ಘ ಸ್ವರಗಳಾಗಿವೆ."] },
+        { en: ["Which vowel is found in the word ಊಟ?", ["ಊ", "ಏ", "ಐ"], 0, "The word ಊಟ begins with the vowel ಊ."],
+          kn: ["ಊಟ ಪದವು ಯಾವ ಸ್ವರದಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ?", ["ಊ", "ಏ", "ಐ"], 0, "ಊಟ ಪದವು ಊ ಸ್ವರದಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ."] },
+        { en: ["Which of these is a diphthong in Kannada?", ["ಐ", "ಅ", "ಉ"], 0, "ಐ is traditionally classified as a diphthong."],
+          kn: ["ಇವುಗಳಲ್ಲಿ ಸಂಯುಕ್ತ ಸ್ವರ ಯಾವುದು?", ["ಐ", "ಅ", "ಉ"], 0, "ಐ ಅನ್ನು ಸಂಯುಕ್ತ ಸ್ವರವೆಂದು ಪರಿಗಣಿಸಲಾಗುತ್ತದೆ."] }
+    ],
+    hard: [
+        { en: ["Which group contains the Kannada short vowels?", ["ಅ, ಇ, ಉ, ಋ, ಎ, ಒ", "ಆ, ಈ, ಊ, ಏ, ಓ", "ಐ, ಔ, ಆ, ಈ"], 0, "The traditional short-vowel group includes ಅ, ಇ, ಉ, ಋ, ಎ and ಒ."],
+          kn: ["ಕನ್ನಡದ ಹ್ರಸ್ವ ಸ್ವರಗಳನ್ನು ಹೊಂದಿರುವ ಗುಂಪು ಯಾವುದು?", ["ಅ, ಇ, ಉ, ಋ, ಎ, ಒ", "ಆ, ಈ, ಊ, ಏ, ಓ", "ಐ, ಔ, ಆ, ಈ"], 0, "ಸಾಂಪ್ರದಾಯಿಕವಾಗಿ ಅ, ಇ, ಉ, ಋ, ಎ ಮತ್ತು ಒ ಹ್ರಸ್ವ ಸ್ವರಗಳಾಗಿವೆ."] },
+        { en: ["Which word contains the vowel ಔ?", ["ಔಷಧ", "ಇಲಿ", "ಉಡುಪು"], 0, "ಔಷಧ begins with the vowel ಔ."],
+          kn: ["ಔ ಸ್ವರವನ್ನು ಹೊಂದಿರುವ ಪದ ಯಾವುದು?", ["ಔಷಧ", "ಇಲಿ", "ಉಡುಪು"], 0, "ಔಷಧ ಪದವು ಔ ಸ್ವರದಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ."] },
+        { en: ["Which statement about Kannada vowels is correct?", ["Vowels can be pronounced independently.", "Every vowel must have a consonant before it.", "Vowels are punctuation marks."], 0, "Vowels can be pronounced independently without joining a consonant."],
+          kn: ["ಕನ್ನಡ ಸ್ವರಗಳ ಬಗ್ಗೆ ಸರಿಯಾದ ಹೇಳಿಕೆ ಯಾವುದು?", ["ಸ್ವರಗಳನ್ನು ಸ್ವತಂತ್ರವಾಗಿ ಉಚ್ಚರಿಸಬಹುದು.", "ಪ್ರತಿ ಸ್ವರಕ್ಕೂ ಮೊದಲು ವ್ಯಂಜನ ಇರಬೇಕು.", "ಸ್ವರಗಳು ವಿರಾಮ ಚಿಹ್ನೆಗಳಾಗಿವೆ."], 0, "ಸ್ವರಗಳನ್ನು ವ್ಯಂಜನದ ಸಹಾಯವಿಲ್ಲದೆ ಸ್ವತಂತ್ರವಾಗಿ ಉಚ್ಚರಿಸಬಹುದು."] },
+        { en: ["Which word contains a long vowel sound?", ["ಹೂವು", "ಅಡಿ", "ಇಲಿ"], 0, "ಹೂವು contains the long vowel ಊ."],
+          kn: ["ದೀರ್ಘ ಸ್ವರದ ಧ್ವನಿಯನ್ನು ಹೊಂದಿರುವ ಪದ ಯಾವುದು?", ["ಹೂವು", "ಅಡಿ", "ಇಲಿ"], 0, "ಹೂವು ಪದದಲ್ಲಿ ದೀರ್ಘ ಸ್ವರವಾದ ಊ ಇದೆ."] }
+    ]
+},
+
+"g7::kannada::ವ್ಯಂಜನಗಳು ಮತ್ತು ಸರಳ ಪದಗಳು": {
+    easy: [
+        { en: ["Which is a Kannada consonant?", ["ಕ", "ಆ", "ಈ"], 0, "ಕ is a consonant."],
+          kn: ["ಇವುಗಳಲ್ಲಿ ವ್ಯಂಜನ ಯಾವುದು?", ["ಕ", "ಆ", "ಈ"], 0, "ಕ ಒಂದು ವ್ಯಂಜನವಾಗಿದೆ."] },
+        { en: ["Which consonant begins the word ಕಮಲ?", ["ಕ", "ಮ", "ಲ"], 0, "ಕಮಲ begins with the consonant ಕ."],
+          kn: ["ಕಮಲ ಪದವು ಯಾವ ವ್ಯಂಜನದಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ?", ["ಕ", "ಮ", "ಲ"], 0, "ಕಮಲ ಪದವು ಕ ವ್ಯಂಜನದಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ."] },
+        { en: ["Which word means 'tree' in Kannada?", ["ಮರ", "ಮನೆ", "ನದಿ"], 0, "ಮರ means tree."],
+          kn: ["'Tree' ಎಂಬ ಇಂಗ್ಲಿಷ್ ಪದದ ಕನ್ನಡ ಅರ್ಥ ಯಾವುದು?", ["ಮರ", "ಮನೆ", "ನದಿ"], 0, "ಮರ ಎಂದರೆ Tree."] }
+    ],
+    medium: [
+        { en: ["Which group contains only Kannada consonants?", ["ಕ, ಗ, ಚ", "ಅ, ಆ, ಇ", "ಉ, ಊ, ಎ"], 0, "ಕ, ಗ and ಚ are all consonants."],
+          kn: ["ಕನ್ನಡ ವ್ಯಂಜನಗಳನ್ನು ಮಾತ್ರ ಹೊಂದಿರುವ ಗುಂಪು ಯಾವುದು?", ["ಕ, ಗ, ಚ", "ಅ, ಆ, ಇ", "ಉ, ಊ, ಎ"], 0, "ಕ, ಗ ಮತ್ತು ಚ ಎಲ್ಲವೂ ವ್ಯಂಜನಗಳಾಗಿವೆ."] },
+        { en: ["What is the plural form of ಮಗು?", ["ಮಕ್ಕಳು", "ಮಗುವು", "ಮಗನ"], 0, "ಮಕ್ಕಳು is the plural form of ಮಗು."],
+          kn: ["ಮಗು ಪದದ ಬಹುವಚನ ರೂಪ ಯಾವುದು?", ["ಮಕ್ಕಳು", "ಮಗುವು", "ಮಗನ"], 0, "ಮಗು ಪದದ ಬಹುವಚನ ರೂಪ ಮಕ್ಕಳು."] },
+        { en: ["Which word is a verb?", ["ಓಡು", "ಸುಂದರ", "ಮನೆ"], 0, "ಓಡು expresses an action, so it is a verb."],
+          kn: ["ಇವುಗಳಲ್ಲಿ ಕ್ರಿಯಾಪದ ಯಾವುದು?", ["ಓಡು", "ಸುಂದರ", "ಮನೆ"], 0, "ಓಡು ಒಂದು ಕ್ರಿಯೆಯನ್ನು ಸೂಚಿಸುವುದರಿಂದ ಅದು ಕ್ರಿಯಾಪದವಾಗಿದೆ."] }
+    ],
+    hard: [
+        { en: ["Which word is formed by joining a consonant with a vowel sign?", ["ಕಿ", "ಕ", "ಇ"], 0, "ಕಿ is formed by combining ಕ with the vowel sign ಿ."],
+          kn: ["ವ್ಯಂಜನಕ್ಕೆ ಸ್ವರಚಿಹ್ನೆ ಸೇರಿಸಿ ರಚಿಸಿರುವ ಅಕ್ಷರ ಯಾವುದು?", ["ಕಿ", "ಕ", "ಇ"], 0, "ಕ ವ್ಯಂಜನಕ್ಕೆ ಿ ಸ್ವರಚಿಹ್ನೆ ಸೇರಿಸಿದಾಗ ಕಿ ಆಗುತ್ತದೆ."] },
+        { en: ["Identify the adjective in: 'ಸುಂದರ ಹೂವು ಅರಳಿತು.'", ["ಸುಂದರ", "ಹೂವು", "ಅರಳಿತು"], 0, "ಸುಂದರ describes the flower and is an adjective."],
+          kn: ["'ಸುಂದರ ಹೂವು ಅರಳಿತು.' ವಾಕ್ಯದಲ್ಲಿನ ವಿಶೇಷಣವನ್ನು ಗುರುತಿಸಿ.", ["ಸುಂದರ", "ಹೂವು", "ಅರಳಿತು"], 0, "ಸುಂದರ ಎಂಬ ಪದವು ಹೂವಿನ ಗುಣವನ್ನು ವಿವರಿಸುತ್ತದೆ."] },
+        { en: ["Which is the correct opposite of ಬೆಳಕು?", ["ಕತ್ತಲೆ", "ಹಗಲು", "ದೀಪ"], 0, "ಕತ್ತಲೆ is the opposite of ಬೆಳಕು."],
+          kn: ["ಬೆಳಕು ಪದದ ಸರಿಯಾದ ವಿರುದ್ಧಾರ್ಥಕ ಪದ ಯಾವುದು?", ["ಕತ್ತಲೆ", "ಹಗಲು", "ದೀಪ"], 0, "ಕತ್ತಲೆ ಎಂಬುದು ಬೆಳಕು ಪದದ ವಿರುದ್ಧಾರ್ಥಕ ಪದ."] },
+        { en: ["Which sentence is grammatically correct?", ["ಅವಳು ಶಾಲೆಗೆ ಹೋಗುತ್ತಾಳೆ.", "ಅವಳು ಶಾಲೆಗೆ ಹೋಗುತ್ತಾನೆ.", "ಅವಳು ಶಾಲೆಗೆ ಹೋಗುತ್ತೇವೆ."], 0, "ಹೋಗುತ್ತಾಳೆ agrees correctly with the subject ಅವಳು."],
+          kn: ["ವ್ಯಾಕರಣದ ದೃಷ್ಟಿಯಿಂದ ಸರಿಯಾದ ವಾಕ್ಯ ಯಾವುದು?", ["ಅವಳು ಶಾಲೆಗೆ ಹೋಗುತ್ತಾಳೆ.", "ಅವಳು ಶಾಲೆಗೆ ಹೋಗುತ್ತಾನೆ.", "ಅವಳು ಶಾಲೆಗೆ ಹೋಗುತ್ತೇವೆ."], 0, "ಅವಳು ಎಂಬ ಕರ್ತೃಕ್ಕೆ ಹೋಗುತ್ತಾಳೆ ಎಂಬ ಕ್ರಿಯಾಪದ ಸರಿಯಾಗಿ ಹೊಂದಿಕೊಳ್ಳುತ್ತದೆ."] }
+    ]
+},
+
+"g7::kannada::ಚಿತ್ರ ನೋಡಿ ಪದ ಗುರುತಿಸುವುದು": {
+    easy: [
+        { en: ["Which Kannada word means 'sun'?", ["ಸೂರ್ಯ", "ಚಂದ್ರ", "ನಕ್ಷತ್ರ"], 0, "ಸೂರ್ಯ means sun."],
+          kn: ["Sun ಎಂಬುದಕ್ಕೆ ಸರಿಯಾದ ಕನ್ನಡ ಪದ ಯಾವುದು?", ["ಸೂರ್ಯ", "ಚಂದ್ರ", "ನಕ್ಷತ್ರ"], 0, "ಸೂರ್ಯ ಎಂದರೆ Sun."] },
+        { en: ["Which word represents a bird?", ["ಹಕ್ಕಿ", "ಮೀನು", "ಮರ"], 0, "ಹಕ್ಕಿ means bird."],
+          kn: ["ಪಕ್ಷಿಯನ್ನು ಸೂಚಿಸುವ ಪದ ಯಾವುದು?", ["ಹಕ್ಕಿ", "ಮೀನು", "ಮರ"], 0, "ಹಕ್ಕಿ ಎಂದರೆ ಪಕ್ಷಿ."] },
+        { en: ["Which word means 'flower'?", ["ಹೂವು", "ಹಣ್ಣು", "ಎಲೆ"], 0, "ಹೂವು means flower."],
+          kn: ["Flower ಎಂಬುದಕ್ಕೆ ಸರಿಯಾದ ಕನ್ನಡ ಪದ ಯಾವುದು?", ["ಹೂವು", "ಹಣ್ಣು", "ಎಲೆ"], 0, "ಹೂವು ಎಂದರೆ Flower."] }
+    ],
+    medium: [
+        { en: ["Which word describes a person who teaches?", ["ಶಿಕ್ಷಕ", "ವೈದ್ಯ", "ರೈತ"], 0, "ಶಿಕ್ಷಕ means teacher."],
+          kn: ["ಪಾಠ ಕಲಿಸುವ ವ್ಯಕ್ತಿಯನ್ನು ಸೂಚಿಸುವ ಪದ ಯಾವುದು?", ["ಶಿಕ್ಷಕ", "ವೈದ್ಯ", "ರೈತ"], 0, "ಶಿಕ್ಷಕ ಎಂದರೆ ಪಾಠ ಕಲಿಸುವ ವ್ಯಕ್ತಿ."] },
+        { en: ["Which word means 'mountain'?", ["ಪರ್ವತ", "ಸಮುದ್ರ", "ಮೈದಾನ"], 0, "ಪರ್ವತ means mountain."],
+          kn: ["Mountain ಎಂಬುದಕ್ಕೆ ಸರಿಯಾದ ಕನ್ನಡ ಪದ ಯಾವುದು?", ["ಪರ್ವತ", "ಸಮುದ್ರ", "ಮೈದಾನ"], 0, "ಪರ್ವತ ಎಂದರೆ Mountain."] },
+        { en: ["Which word represents a water body?", ["ಕೆರೆ", "ಪುಸ್ತಕ", "ಕುರ್ಚಿ"], 0, "ಕೆರೆ means pond."],
+          kn: ["ಜಲಮೂಲವನ್ನು ಸೂಚಿಸುವ ಪದ ಯಾವುದು?", ["ಕೆರೆ", "ಪುಸ್ತಕ", "ಕುರ್ಚಿ"], 0, "ಕೆರೆ ಒಂದು ಜಲಮೂಲವಾಗಿದೆ."] }
+    ],
+    hard: [
+        { en: ["Which word best describes a place where books are kept for reading?", ["ಗ್ರಂಥಾಲಯ", "ಆಸ್ಪತ್ರೆ", "ಮಾರುಕಟ್ಟೆ"], 0, "ಗ್ರಂಥಾಲಯ means library."],
+          kn: ["ಪುಸ್ತಕಗಳನ್ನು ಓದಲು ಇಡುವ ಸ್ಥಳವನ್ನು ಸೂಚಿಸುವ ಸರಿಯಾದ ಪದ ಯಾವುದು?", ["ಗ್ರಂಥಾಲಯ", "ಆಸ್ಪತ್ರೆ", "ಮಾರುಕಟ್ಟೆ"], 0, "ಗ್ರಂಥಾಲಯ ಎಂದರೆ ಪುಸ್ತಕಗಳನ್ನು ಓದಲು ಮತ್ತು ಪಡೆಯಲು ಇರುವ ಸ್ಥಳ."] },
+        { en: ["Which word means a person who grows crops?", ["ರೈತ", "ವ್ಯಾಪಾರಿ", "ಸೈನಿಕ"], 0, "ರೈತ means farmer."],
+          kn: ["ಬೆಳೆಗಳನ್ನು ಬೆಳೆಯುವ ವ್ಯಕ್ತಿಯನ್ನು ಸೂಚಿಸುವ ಪದ ಯಾವುದು?", ["ರೈತ", "ವ್ಯಾಪಾರಿ", "ಸೈನಿಕ"], 0, "ರೈತ ಎಂದರೆ ಬೆಳೆಗಳನ್ನು ಬೆಳೆಯುವ ವ್ಯಕ್ತಿ."] },
+        { en: ["Which word describes a place where planes land and take off?", ["ವಿಮಾನ ನಿಲ್ದಾಣ", "ರೈಲು ನಿಲ್ದಾಣ", "ಬಸ್ ನಿಲ್ದಾಣ"], 0, "ವಿಮಾನ ನಿಲ್ದಾಣ means airport."],
+          kn: ["ವಿಮಾನಗಳು ಇಳಿಯುವ ಮತ್ತು ಹಾರುವ ಸ್ಥಳವನ್ನು ಸೂಚಿಸುವ ಪದ ಯಾವುದು?", ["ವಿಮಾನ ನಿಲ್ದಾಣ", "ರೈಲು ನಿಲ್ದಾಣ", "ಬಸ್ ನಿಲ್ದಾಣ"], 0, "ವಿಮಾನ ನಿಲ್ದಾಣವು ವಿಮಾನಗಳ ಇಳಿಯುವಿಕೆ ಮತ್ತು ಹಾರಾಟಕ್ಕೆ ಬಳಸುವ ಸ್ಥಳ."] },
+        { en: ["Which word means a person who treats sick people?", ["ವೈದ್ಯ", "ಶಿಕ್ಷಕ", "ಕಲಾವಿದ"], 0, "ವೈದ್ಯ means doctor."],
+          kn: ["ಅನಾರೋಗ್ಯದಿಂದ ಬಳಲುವವರಿಗೆ ಚಿಕಿತ್ಸೆ ನೀಡುವ ವ್ಯಕ್ತಿಯನ್ನು ಸೂಚಿಸುವ ಪದ ಯಾವುದು?", ["ವೈದ್ಯ", "ಶಿಕ್ಷಕ", "ಕಲಾವಿದ"], 0, "ವೈದ್ಯ ಎಂದರೆ ರೋಗಿಗಳಿಗೆ ಚಿಕಿತ್ಸೆ ನೀಡುವ ವ್ಯಕ್ತಿ."] }
+    ]
+},
+    "g8::mathematics::numbers and counting": {
+    easy: [
+        {
+            en: ["What is the place value of 7 in 5,72,416?", ["7,000", "70,000", "700"], 1, "7 is in the ten-thousands place, so its value is 70,000."],
+            kn: ["5,72,416 ರಲ್ಲಿ 7ರ ಸ್ಥಾನಬೆಲೆ ಎಷ್ಟು?", ["7,000", "70,000", "700"], 1, "7 ಹತ್ತು ಸಾವಿರದ ಸ್ಥಾನದಲ್ಲಿದೆ. ಆದ್ದರಿಂದ ಅದರ ಸ್ಥಾನಬೆಲೆ 70,000."]
+        },
+        {
+            en: ["Which is the smallest prime number?", ["1", "2", "3"], 1, "2 is the smallest prime number because it has exactly two factors."],
+            kn: ["ಅತ್ಯಂತ ಚಿಕ್ಕ ಅವಿಭಾಜ್ಯ ಸಂಖ್ಯೆ ಯಾವುದು?", ["1", "2", "3"], 1, "2 ಅತ್ಯಂತ ಚಿಕ್ಕ ಅವಿಭಾಜ್ಯ ಸಂಖ್ಯೆ. ಇದಕ್ಕೆ ಎರಡು ಅಪವರ್ತನಗಳಿವೆ."]
+        },
+        {
+            en: ["What is the successor of 99,999?", ["99,998", "1,00,000", "99,000"], 1, "Adding 1 gives 1,00,000."],
+            kn: ["99,999 ರ ಮುಂದಿನ ಸಂಖ್ಯೆ ಯಾವುದು?", ["99,998", "1,00,000", "99,000"], 1, "1 ಅನ್ನು ಸೇರಿಸಿದಾಗ 1,00,000 ಬರುತ್ತದೆ."]
+        }
+    ],
+    medium: [
+        {
+            en: ["What is the HCF of 24 and 36?", ["6", "12", "18"], 1, "12 is the greatest number that divides both 24 and 36."],
+            kn: ["24 ಮತ್ತು 36ರ ಮಹತ್ತರ ಸಾಮಾನ್ಯ ಅಪವರ್ತನ (HCF) ಯಾವುದು?", ["6", "12", "18"], 1, "24 ಮತ್ತು 36 ಎರಡನ್ನೂ ಭಾಗಿಸುವ ಅತಿ ದೊಡ್ಡ ಸಂಖ್ಯೆ 12."]
+        },
+        {
+            en: ["What is the LCM of 8 and 12?", ["16", "24", "48"], 1, "24 is the smallest common multiple of 8 and 12."],
+            kn: ["8 ಮತ್ತು 12ರ ಕನಿಷ್ಠ ಸಾಮಾನ್ಯ ಗುಣಾಕಾರ (LCM) ಯಾವುದು?", ["16", "24", "48"], 1, "8 ಮತ್ತು 12ರ ಕನಿಷ್ಠ ಸಾಮಾನ್ಯ ಗುಣಾಕಾರ 24."]
+        },
+        {
+            en: ["Which fraction is equivalent to 3/4?", ["6/8", "5/8", "4/6"], 0, "Multiplying the numerator and denominator of 3/4 by 2 gives 6/8."],
+            kn: ["3/4 ಗೆ ಸಮಾನವಾದ ಭಿನ್ನರಾಶಿ ಯಾವುದು?", ["6/8", "5/8", "4/6"], 0, "3/4 ರ ಅಂಶ ಮತ್ತು ಛೇದವನ್ನು 2ರಿಂದ ಗುಣಿಸಿದಾಗ 6/8 ಸಿಗುತ್ತದೆ."]
+        }
+    ],
+    hard: [
+        {
+            en: ["What is the value of (-8) + 15 - 6?", ["1", "7", "-1"], 0, "First, -8 + 15 = 7. Then 7 - 6 = 1."],
+            kn: ["(-8) + 15 - 6 ರ ಮೌಲ್ಯ ಎಷ್ಟು?", ["1", "7", "-1"], 0, "ಮೊದಲು -8 + 15 = 7. ನಂತರ 7 - 6 = 1."]
+        },
+        {
+            en: ["A number is divisible by both 3 and 5. Which number could it be?", ["125", "135", "142"], 1, "135 is divisible by 3 because its digit sum is 9, and by 5 because it ends in 5."],
+            kn: ["ಒಂದು ಸಂಖ್ಯೆ 3 ಮತ್ತು 5 ಎರಡರಿಂದಲೂ ಭಾಗವಾಗುತ್ತದೆ. ಯಾವುದು ಆ ಸಂಖ್ಯೆ ಆಗಿರಬಹುದು?", ["125", "135", "142"], 1, "135ರ ಅಂಕಿಗಳ ಮೊತ್ತ 9 ಆಗಿದೆ ಮತ್ತು ಅದು 5ರಿಂದ ಅಂತ್ಯಗೊಳ್ಳುತ್ತದೆ. ಆದ್ದರಿಂದ ಅದು ಎರಡರಿಂದಲೂ ಭಾಗವಾಗುತ್ತದೆ."]
+        },
+        {
+            en: ["What is 2/3 + 3/5?", ["5/8", "19/15", "6/15"], 1, "Using denominator 15: 10/15 + 9/15 = 19/15."],
+            kn: ["2/3 + 3/5 ಎಷ್ಟು?", ["5/8", "19/15", "6/15"], 1, "ಛೇದ 15 ಮಾಡಿದಾಗ 10/15 + 9/15 = 19/15."]
+        },
+        {
+            en: ["The temperature was -4°C and increased by 11°C. What is the new temperature?", ["7°C", "15°C", "-15°C"], 0, "Adding 11 to -4 gives 7°C."],
+            kn: ["ತಾಪಮಾನ -4°C ಇತ್ತು. ಅದು 11°C ಹೆಚ್ಚಾದರೆ ಹೊಸ ತಾಪಮಾನ ಎಷ್ಟು?", ["7°C", "15°C", "-15°C"], 0, "-4ಕ್ಕೆ 11 ಸೇರಿಸಿದರೆ 7°C ಸಿಗುತ್ತದೆ."]
+        }
+    ]
+},
+
+"g8::mathematics::addition and subtraction": {
+    easy: [
+        {
+            en: ["What is 3.75 + 2.25?", ["5.00", "6.00", "6.25"], 1, "3.75 + 2.25 = 6.00."],
+            kn: ["3.75 + 2.25 ಎಷ್ಟು?", ["5.00", "6.00", "6.25"], 1, "3.75 + 2.25 = 6.00."]
+        },
+        {
+            en: ["Subtract 4.8 from 10.", ["5.2", "6.2", "4.2"], 0, "10.0 - 4.8 = 5.2."],
+            kn: ["10 ರಿಂದ 4.8 ಅನ್ನು ಕಳೆಯಿರಿ.", ["5.2", "6.2", "4.2"], 0, "10.0 - 4.8 = 5.2."]
+        },
+        {
+            en: ["What is (-6) + 9?", ["-15", "3", "-3"], 1, "Adding 9 to -6 gives 3."],
+            kn: ["(-6) + 9 ಎಷ್ಟು?", ["-15", "3", "-3"], 1, "-6ಕ್ಕೆ 9 ಸೇರಿಸಿದರೆ 3 ಸಿಗುತ್ತದೆ."]
+        }
+    ],
+    medium: [
+        {
+            en: ["Simplify: 5/6 - 1/3.", ["1/2", "2/3", "4/3"], 0, "Convert 1/3 to 2/6. Then 5/6 - 2/6 = 3/6 = 1/2."],
+            kn: ["ಸರಳೀಕರಿಸಿ: 5/6 - 1/3.", ["1/2", "2/3", "4/3"], 0, "1/3 ಅನ್ನು 2/6 ಎಂದು ಬರೆಯಿರಿ. ನಂತರ 5/6 - 2/6 = 3/6 = 1/2."]
+        },
+        {
+            en: ["A shopkeeper had ₹850 and spent ₹275. How much remains?", ["₹575", "₹625", "₹675"], 0, "850 - 275 = ₹575."],
+            kn: ["ಒಬ್ಬ ಅಂಗಡಿಯವನ ಬಳಿ ₹850 ಇತ್ತು. ಅವನು ₹275 ಖರ್ಚು ಮಾಡಿದರೆ ಎಷ್ಟು ಉಳಿಯುತ್ತದೆ?", ["₹575", "₹625", "₹675"], 0, "850 - 275 = ₹575."]
+        },
+        {
+            en: ["Find the sum of -12, 7 and 18.", ["13", "23", "37"], 0, "-12 + 7 + 18 = -5 + 18 = 13."],
+            kn: ["-12, 7 ಮತ್ತು 18ರ ಮೊತ್ತ ಕಂಡುಹಿಡಿಯಿರಿ.", ["13", "23", "37"], 0, "-12 + 7 + 18 = -5 + 18 = 13."]
+        }
+    ],
+    hard: [
+        {
+            en: ["A tank contains 125.5 litres of water. If 48.75 litres are used, how much remains?", ["76.75 L", "86.75 L", "77.25 L"], 0, "125.50 - 48.75 = 76.75 litres."],
+            kn: ["ಒಂದು ಟ್ಯಾಂಕ್‌ನಲ್ಲಿ 125.5 ಲೀಟರ್ ನೀರಿದೆ. 48.75 ಲೀಟರ್ ಬಳಸಿದರೆ ಎಷ್ಟು ಉಳಿಯುತ್ತದೆ?", ["76.75 L", "86.75 L", "77.25 L"], 0, "125.50 - 48.75 = 76.75 ಲೀಟರ್."]
+        },
+        {
+            en: ["Simplify: 3/4 + 5/8 - 1/2.", ["7/8", "5/8", "9/8"], 0, "Convert to eighths: 6/8 + 5/8 - 4/8 = 7/8."],
+            kn: ["ಸರಳೀಕರಿಸಿ: 3/4 + 5/8 - 1/2.", ["7/8", "5/8", "9/8"], 0, "ಎಲ್ಲವನ್ನೂ ಎಂಟನೇ ಭಾಗಗಳಾಗಿ ಬರೆದರೆ 6/8 + 5/8 - 4/8 = 7/8."]
+        },
+        {
+            en: ["The sum of two numbers is 85. One number is 37. What is the other?", ["48", "52", "58"], 0, "85 - 37 = 48."],
+            kn: ["ಎರಡು ಸಂಖ್ಯೆಗಳ ಮೊತ್ತ 85. ಒಂದು ಸಂಖ್ಯೆ 37 ಆಗಿದ್ದರೆ ಇನ್ನೊಂದು ಸಂಖ್ಯೆ ಯಾವುದು?", ["48", "52", "58"], 0, "85 - 37 = 48."]
+        },
+        {
+            en: ["Evaluate: -15 - (-8) + 6.", ["-1", "-29", "29"], 0, "-15 + 8 + 6 = -1."],
+            kn: ["ಲೆಕ್ಕ ಹಾಕಿ: -15 - (-8) + 6.", ["-1", "-29", "29"], 0, "-15 + 8 + 6 = -1."]
+        }
+    ]
+},
+
+"g8::mathematics::shapes and measurement": {
+    easy: [
+        {
+            en: ["How many sides does a hexagon have?", ["5", "6", "8"], 1, "A hexagon has six sides."],
+            kn: ["ಷಡ್ಭುಜಕ್ಕೆ ಎಷ್ಟು ಬದಿಗಳಿವೆ?", ["5", "6", "8"], 1, "ಷಡ್ಭುಜಕ್ಕೆ ಆರು ಬದಿಗಳಿವೆ."]
+        },
+        {
+            en: ["What is the sum of the angles in a triangle?", ["90°", "180°", "360°"], 1, "The interior angles of every triangle add up to 180°."],
+            kn: ["ತ್ರಿಭುಜದ ಒಳಕೋನಗಳ ಮೊತ್ತ ಎಷ್ಟು?", ["90°", "180°", "360°"], 1, "ಪ್ರತಿ ತ್ರಿಭುಜದ ಒಳಕೋನಗಳ ಮೊತ್ತ 180°."]
+        },
+        {
+            en: ["How many faces does a cube have?", ["4", "6", "8"], 1, "A cube has six square faces."],
+            kn: ["ಘನಕ್ಕೆ ಎಷ್ಟು ಮುಖಗಳಿವೆ?", ["4", "6", "8"], 1, "ಘನಕ್ಕೆ ಆರು ಚೌಕಾಕಾರದ ಮುಖಗಳಿವೆ."]
+        }
+    ],
+    medium: [
+        {
+            en: ["Find the area of a rectangle with length 12 cm and breadth 5 cm.", ["60 cm²", "34 cm²", "17 cm²"], 0, "Area = length × breadth = 12 × 5 = 60 cm²."],
+            kn: ["ಉದ್ದ 12 ಸೆಂ.ಮೀ ಮತ್ತು ಅಗಲ 5 ಸೆಂ.ಮೀ ಇರುವ ಆಯತದ ವಿಸ್ತೀರ್ಣ ಎಷ್ಟು?", ["60 cm²", "34 cm²", "17 cm²"], 0, "ವಿಸ್ತೀರ್ಣ = ಉದ್ದ × ಅಗಲ = 12 × 5 = 60 cm²."]
+        },
+        {
+            en: ["What is the perimeter of a square with side 9 cm?", ["18 cm", "36 cm", "81 cm"], 1, "Perimeter = 4 × side = 4 × 9 = 36 cm."],
+            kn: ["9 ಸೆಂ.ಮೀ ಬದಿಯಿರುವ ಚೌಕದ ಸುತ್ತಳತೆ ಎಷ್ಟು?", ["18 cm", "36 cm", "81 cm"], 1, "ಸುತ್ತಳತೆ = 4 × ಬದಿ = 4 × 9 = 36 ಸೆಂ.ಮೀ."]
+        },
+        {
+            en: ["What is the volume of a cube with side 3 cm?", ["9 cm³", "18 cm³", "27 cm³"], 2, "Volume = side × side × side = 3 × 3 × 3 = 27 cm³."],
+            kn: ["3 ಸೆಂ.ಮೀ ಬದಿಯಿರುವ ಘನದ ಘನಫಲ ಎಷ್ಟು?", ["9 cm³", "18 cm³", "27 cm³"], 2, "ಘನಫಲ = ಬದಿ × ಬದಿ × ಬದಿ = 3 × 3 × 3 = 27 cm³."]
+        }
+    ],
+    hard: [
+        {
+            en: ["Find the area of a triangle with base 14 cm and height 8 cm.", ["56 cm²", "112 cm²", "22 cm²"], 0, "Area = 1/2 × base × height = 1/2 × 14 × 8 = 56 cm²."],
+            kn: ["ಅಡಿಭಾಗ 14 ಸೆಂ.ಮೀ ಮತ್ತು ಎತ್ತರ 8 ಸೆಂ.ಮೀ ಇರುವ ತ್ರಿಭುಜದ ವಿಸ್ತೀರ್ಣ ಎಷ್ಟು?", ["56 cm²", "112 cm²", "22 cm²"], 0, "ವಿಸ್ತೀರ್ಣ = 1/2 × ಅಡಿಭಾಗ × ಎತ್ತರ = 1/2 × 14 × 8 = 56 cm²."]
+        },
+        {
+            en: ["A circle has radius 7 cm. Find its circumference using π = 22/7.", ["22 cm", "44 cm", "154 cm"], 1, "Circumference = 2πr = 2 × 22/7 × 7 = 44 cm."],
+            kn: ["7 ಸೆಂ.ಮೀ ತ್ರಿಜ್ಯವಿರುವ ವೃತ್ತದ ಸುತ್ತಳತೆ ಎಷ್ಟು? π = 22/7 ಬಳಸಿ.", ["22 cm", "44 cm", "154 cm"], 1, "ಸುತ್ತಳತೆ = 2πr = 2 × 22/7 × 7 = 44 ಸೆಂ.ಮೀ."]
+        },
+        {
+            en: ["Find the volume of a cuboid measuring 5 cm × 4 cm × 3 cm.", ["12 cm³", "60 cm³", "47 cm³"], 1, "Volume = length × breadth × height = 5 × 4 × 3 = 60 cm³."],
+            kn: ["5 ಸೆಂ.ಮೀ × 4 ಸೆಂ.ಮೀ × 3 ಸೆಂ.ಮೀ ಅಳತೆಯ ಆಯತಘನದ ಘನಫಲ ಎಷ್ಟು?", ["12 cm³", "60 cm³", "47 cm³"], 1, "ಘನಫಲ = ಉದ್ದ × ಅಗಲ × ಎತ್ತರ = 5 × 4 × 3 = 60 cm³."]
+        },
+        {
+            en: ["Each interior angle of a regular octagon is what measure?", ["120°", "135°", "150°"], 1, "Interior angle = (8 - 2) × 180° / 8 = 135°."],
+            kn: ["ಸಮ ಅಷ್ಟಭುಜದ ಪ್ರತಿಯೊಂದು ಒಳಕೋನದ ಅಳತೆ ಎಷ್ಟು?", ["120°", "135°", "150°"], 1, "ಒಳಕೋನ = (8 - 2) × 180° / 8 = 135°."]
+        }
+    ]
+},
+    "g8::english::letters, words and reading": {
+    easy: [
+        {
+            en: ["Which word is a synonym of 'brave'?", ["Courageous", "Careless", "Weak"], 0, "Courageous means brave."],
+            kn: ["'Brave' ಪದದ ಸಮಾನಾರ್ಥಕ ಪದ ಯಾವುದು?", ["Courageous", "Careless", "Weak"], 0, "Courageous ಎಂದರೆ ಧೈರ್ಯಶಾಲಿ."]
+        },
+        {
+            en: ["Choose the antonym of 'ancient'.", ["Old", "Modern", "Historic"], 1, "Modern is the opposite of ancient."],
+            kn: ["'Ancient' ಪದದ ವಿರುದ್ಧಾರ್ಥಕ ಪದ ಯಾವುದು?", ["Old", "Modern", "Historic"], 1, "Modern ಎಂಬುದು Ancient ಪದದ ವಿರುದ್ಧಾರ್ಥಕ ಪದ."]
+        },
+        {
+            en: ["What does the word 'generous' mean?", ["Willing to give and share", "Always angry", "Very lazy"], 0, "A generous person is willing to give and share."],
+            kn: ["'Generous' ಪದದ ಅರ್ಥವೇನು?", ["ಇತರರಿಗೆ ನೀಡಲು ಮತ್ತು ಹಂಚಿಕೊಳ್ಳಲು ಸಿದ್ಧನಿರುವ", "ಯಾವಾಗಲೂ ಕೋಪಗೊಳ್ಳುವ", "ತುಂಬಾ ಸೋಮಾರಿಯಾದ"], 0, "Generous ವ್ಯಕ್ತಿ ಇತರರಿಗೆ ನೀಡಲು ಮತ್ತು ಹಂಚಿಕೊಳ್ಳಲು ಸಿದ್ಧನಿರುತ್ತಾನೆ."]
+        }
+    ],
+    medium: [
+        {
+            en: ["Choose the correctly spelt word.", ["Enviroment", "Environment", "Envirnoment"], 1, "Environment is the correct spelling."],
+            kn: ["ಸರಿಯಾದ ಕಾಗುಣಿತ ಹೊಂದಿರುವ ಪದವನ್ನು ಆರಿಸಿ.", ["Enviroment", "Environment", "Envirnoment"], 1, "Environment ಎಂಬುದು ಸರಿಯಾದ ಕಾಗುಣಿತ."]
+        },
+        {
+            en: ["What is the meaning of 'reluctant'?", ["Unwilling", "Excited", "Certain"], 0, "Reluctant means unwilling or hesitant."],
+            kn: ["'Reluctant' ಪದದ ಅರ್ಥವೇನು?", ["ಇಷ್ಟವಿಲ್ಲದ ಅಥವಾ ಹಿಂಜರಿಯುವ", "ಉತ್ಸುಕನಾದ", "ಖಚಿತವಾದ"], 0, "Reluctant ಎಂದರೆ ಇಷ್ಟವಿಲ್ಲದ ಅಥವಾ ಹಿಂಜರಿಯುವ."]
+        },
+        {
+            en: ["Which word best completes the sentence: 'The scientist made an important ____.'", ["Discovery", "Discover", "Discovering"], 0, "Discovery is the correct noun in this sentence."],
+            kn: ["'The scientist made an important ____.' ವಾಕ್ಯವನ್ನು ಪೂರ್ಣಗೊಳಿಸುವ ಸರಿಯಾದ ಪದ ಯಾವುದು?", ["Discovery", "Discover", "Discovering"], 0, "ಈ ವಾಕ್ಯದಲ್ಲಿ Discovery ಸರಿಯಾದ ನಾಮಪದ."]
+        }
+    ],
+    hard: [
+        {
+            en: ["Choose the closest meaning of 'meticulous'.", ["Careless", "Very careful and detailed", "Quick and noisy"], 1, "Meticulous describes someone who pays great attention to details."],
+            kn: ["'Meticulous' ಪದದ ಹತ್ತಿರದ ಅರ್ಥವನ್ನು ಆರಿಸಿ.", ["ಅಜಾಗರೂಕ", "ತುಂಬಾ ಎಚ್ಚರಿಕೆಯಿಂದ ವಿವರಗಳಿಗೆ ಗಮನ ಕೊಡುವ", "ವೇಗವಾಗಿ ಮತ್ತು ಗದ್ದಲದಿಂದ ಮಾಡುವ"], 1, "Meticulous ಎಂದರೆ ಪ್ರತಿಯೊಂದು ವಿವರಕ್ಕೂ ಹೆಚ್ಚಿನ ಗಮನ ನೀಡುವ."]
+        },
+        {
+            en: ["Which word is an antonym of 'expand'?", ["Increase", "Enlarge", "Contract"], 2, "Contract means to become smaller, the opposite of expand."],
+            kn: ["'Expand' ಪದದ ವಿರುದ್ಧಾರ್ಥಕ ಪದ ಯಾವುದು?", ["Increase", "Enlarge", "Contract"], 2, "Contract ಎಂದರೆ ಕುಗ್ಗುವುದು. ಇದು Expand ಪದದ ವಿರುದ್ಧಾರ್ಥಕ."]
+        },
+        {
+            en: ["Choose the correct word: 'The instructions were so ____ that everyone understood them.'", ["Ambiguous", "Clear", "Confusing"], 1, "Clear means easy to understand."],
+            kn: ["'The instructions were so ____ that everyone understood them.' ಸರಿಯಾದ ಪದವನ್ನು ಆರಿಸಿ.", ["Ambiguous", "Clear", "Confusing"], 1, "Clear ಎಂದರೆ ಸುಲಭವಾಗಿ ಅರ್ಥವಾಗುವ."]
+        },
+        {
+            en: ["What does the phrase 'break the ice' mean?", ["Start a friendly conversation", "Break something", "End a friendship"], 0, "Break the ice means to make people feel comfortable and begin talking."],
+            kn: ["'Break the ice' ಎಂಬ ನುಡಿಗಟ್ಟಿನ ಅರ್ಥವೇನು?", ["ಸ್ನೇಹಪರ ಮಾತುಕತೆಯನ್ನು ಪ್ರಾರಂಭಿಸುವುದು", "ಯಾವುದನ್ನಾದರೂ ಒಡೆಯುವುದು", "ಸ್ನೇಹವನ್ನು ಕೊನೆಗೊಳಿಸುವುದು"], 0, "Break the ice ಎಂದರೆ ಜನರು ಆರಾಮವಾಗಿ ಮಾತನಾಡಲು ಮಾತುಕತೆಯನ್ನು ಪ್ರಾರಂಭಿಸುವುದು."]
+        }
+    ]
+},
+
+"g8::english::grammar and sentence building": {
+    easy: [
+        {
+            en: ["Identify the adjective: 'The clever student solved the problem.'", ["Student", "Clever", "Problem"], 1, "Clever describes the noun student."],
+            kn: ["'The clever student solved the problem.' ವಾಕ್ಯದಲ್ಲಿನ ವಿಶೇಷಣ ಯಾವುದು?", ["Student", "Clever", "Problem"], 1, "Clever ಎಂಬುದು Student ಎಂಬ ನಾಮಪದವನ್ನು ವಿವರಿಸುತ್ತದೆ."]
+        },
+        {
+            en: ["Choose the correct verb: 'She ____ to school every day.'", ["Go", "Goes", "Going"], 1, "With 'she' in the simple present tense, we use 'goes'."],
+            kn: ["ಸರಿಯಾದ ಕ್ರಿಯಾಪದವನ್ನು ಆರಿಸಿ: 'She ____ to school every day.'", ["Go", "Goes", "Going"], 1, "Simple present tense ನಲ್ಲಿ She ಜೊತೆ Goes ಬಳಸಬೇಕು."]
+        },
+        {
+            en: ["Which sentence is in the past tense?", ["I play cricket.", "I played cricket.", "I will play cricket."], 1, "'Played' indicates an action completed in the past."],
+            kn: ["ಭೂತಕಾಲದಲ್ಲಿರುವ ವಾಕ್ಯ ಯಾವುದು?", ["I play cricket.", "I played cricket.", "I will play cricket."], 1, "'Played' ಹಿಂದೆ ನಡೆದ ಕ್ರಿಯೆಯನ್ನು ಸೂಚಿಸುತ್ತದೆ."]
+        }
+    ],
+    medium: [
+        {
+            en: ["Choose the correct article: 'He is ____ honest man.'", ["A", "An", "The"], 1, "We use 'an' before the vowel sound in honest."],
+            kn: ["ಸರಿಯಾದ Article ಆರಿಸಿ: 'He is ____ honest man.'", ["A", "An", "The"], 1, "Honest ಪದದ ಆರಂಭದ ಸ್ವರಧ್ವನಿಯಿಂದಾಗಿ An ಬಳಸಲಾಗುತ್ತದೆ."]
+        },
+        {
+            en: ["Identify the adverb: 'She completed the work quickly.'", ["She", "Work", "Quickly"], 2, "Quickly describes how she completed the work."],
+            kn: ["'She completed the work quickly.' ವಾಕ್ಯದಲ್ಲಿನ ಕ್ರಿಯಾವಿಶೇಷಣ ಯಾವುದು?", ["She", "Work", "Quickly"], 2, "Quickly ಎಂಬುದು ಕೆಲಸವನ್ನು ಹೇಗೆ ಪೂರ್ಣಗೊಳಿಸಿದಳು ಎಂಬುದನ್ನು ತಿಳಿಸುತ್ತದೆ."]
+        },
+        {
+            en: ["Choose the correct conjunction: 'I was tired, ____ I finished my homework.'", ["But", "Because", "Or"], 0, "But connects two contrasting ideas."],
+            kn: ["ಸರಿಯಾದ Conjunction ಆರಿಸಿ: 'I was tired, ____ I finished my homework.'", ["But", "Because", "Or"], 0, "But ಎರಡು ವಿರುದ್ಧವಾದ ವಿಚಾರಗಳನ್ನು ಸಂಪರ್ಕಿಸುತ್ತದೆ."]
+        }
+    ],
+    hard: [
+        {
+            en: ["Choose the correct passive voice: 'The teacher praised the student.'", ["The student praised the teacher.", "The student was praised by the teacher.", "The teacher was praised by the student."], 1, "In passive voice, the object becomes the subject and the verb changes to 'was praised'."],
+            kn: ["'The teacher praised the student.' ವಾಕ್ಯದ ಸರಿಯಾದ Passive Voice ಯಾವುದು?", ["The student praised the teacher.", "The student was praised by the teacher.", "The teacher was praised by the student."], 1, "Passive Voice ನಲ್ಲಿ ಕರ್ಮವು ಕರ್ತೃ ಸ್ಥಾನಕ್ಕೆ ಬರುತ್ತದೆ ಮತ್ತು ಕ್ರಿಯಾಪದ ಬದಲಾಗುತ್ತದೆ."]
+        },
+        {
+            en: ["Choose the correct reported speech: He said, 'I am busy.'", ["He said that I am busy.", "He said that he was busy.", "He says that he is busy."], 1, "In reported speech, 'I am' changes to 'he was' in this context."],
+            kn: ["He said, 'I am busy.' ಇದರ ಸರಿಯಾದ Reported Speech ಯಾವುದು?", ["He said that I am busy.", "He said that he was busy.", "He says that he is busy."], 1, "ಈ ಸಂದರ್ಭದಲ್ಲಿ Reported Speech ನಲ್ಲಿ 'I am' ಎಂಬುದು 'he was' ಆಗುತ್ತದೆ."]
+        },
+        {
+            en: ["Identify the type of clause in: 'I know that she is honest.'", ["Noun clause", "Adjective clause", "Adverb clause"], 0, "'That she is honest' acts as the object of the verb know, so it is a noun clause."],
+            kn: ["'I know that she is honest.' ವಾಕ್ಯದಲ್ಲಿನ ಉಪವಾಕ್ಯದ ಪ್ರಕಾರ ಯಾವುದು?", ["Noun clause", "Adjective clause", "Adverb clause"], 0, "'That she is honest' ಎಂಬ ಭಾಗವು Know ಕ್ರಿಯಾಪದದ ಕರ್ಮವಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ. ಆದ್ದರಿಂದ ಅದು Noun clause."]
+        },
+        {
+            en: ["Choose the grammatically correct sentence.", ["Neither of the boys are ready.", "Neither of the boys is ready.", "Neither boys is ready."], 1, "'Neither' is treated as singular in standard formal English, so 'is' is correct."],
+            kn: ["ವ್ಯಾಕರಣದ ದೃಷ್ಟಿಯಿಂದ ಸರಿಯಾದ ವಾಕ್ಯವನ್ನು ಆರಿಸಿ.", ["Neither of the boys are ready.", "Neither of the boys is ready.", "Neither boys is ready."], 1, "Formal English ನಲ್ಲಿ Neither ಅನ್ನು ಏಕವಚನವಾಗಿ ಪರಿಗಣಿಸುವುದರಿಂದ Is ಸರಿಯಾಗಿದೆ."]
+        }
+    ]
+},
+
+"g8::english::simple writing": {
+    easy: [
+        {
+            en: ["Which is the best opening for a formal letter to a principal?", ["Hey Principal!", "Respected Principal,", "Hi there,"], 1, "'Respected Principal' is a polite formal salutation."],
+            kn: ["ಪ್ರಾಂಶುಪಾಲರಿಗೆ ಔಪಚಾರಿಕ ಪತ್ರ ಬರೆಯುವಾಗ ಸೂಕ್ತ ಆರಂಭ ಯಾವುದು?", ["Hey Principal!", "Respected Principal,", "Hi there,"], 1, "'Respected Principal' ಗೌರವಪೂರ್ಣ ಔಪಚಾರಿಕ ಸಂಬೋಧನೆ."]
+        },
+        {
+            en: ["Which sentence is suitable for a school notice?", ["The school will remain closed on Monday.", "Hey, no school!", "Maybe school is closed."], 0, "A notice should communicate information clearly and formally."],
+            kn: ["ಶಾಲೆಯ ಸೂಚನೆಗೆ ಸೂಕ್ತವಾದ ವಾಕ್ಯ ಯಾವುದು?", ["The school will remain closed on Monday.", "Hey, no school!", "Maybe school is closed."], 0, "ಸೂಚನೆಯು ಮಾಹಿತಿಯನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಮತ್ತು ಔಪಚಾರಿಕವಾಗಿ ತಿಳಿಸಬೇಕು."]
+        },
+        {
+            en: ["What should a good paragraph mainly contain?", ["Unrelated ideas", "One main idea with supporting details", "Only questions"], 1, "A paragraph develops one main idea with supporting details."],
+            kn: ["ಉತ್ತಮ ಪ್ಯಾರಾಗ್ರಾಫ್‌ನಲ್ಲಿ ಮುಖ್ಯವಾಗಿ ಏನಿರಬೇಕು?", ["ಸಂಬಂಧವಿಲ್ಲದ ವಿಚಾರಗಳು", "ಒಂದು ಮುಖ್ಯ ವಿಚಾರ ಮತ್ತು ಅದಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ವಿವರಗಳು", "ಪ್ರಶ್ನೆಗಳು ಮಾತ್ರ"], 1, "ಒಂದು ಪ್ಯಾರಾಗ್ರಾಫ್‌ನಲ್ಲಿ ಒಂದು ಮುಖ್ಯ ವಿಚಾರ ಮತ್ತು ಅದಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ವಿವರಗಳಿರಬೇಕು."]
+        }
+    ],
+    medium: [
+        {
+            en: ["Which detail is essential in a formal invitation?", ["Date and venue", "Favourite colour", "A funny nickname"], 0, "An invitation should clearly mention the date and venue."],
+            kn: ["ಔಪಚಾರಿಕ ಆಹ್ವಾನದಲ್ಲಿ ಯಾವ ವಿವರ ಮುಖ್ಯವಾಗಿದೆ?", ["ದಿನಾಂಕ ಮತ್ತು ಸ್ಥಳ", "ನೆಚ್ಚಿನ ಬಣ್ಣ", "ತಮಾಷೆಯ ಅಡ್ಡಹೆಸರು"], 0, "ಆಹ್ವಾನದಲ್ಲಿ ದಿನಾಂಕ ಮತ್ತು ಸ್ಥಳವನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ತಿಳಿಸಬೇಕು."]
+        },
+        {
+            en: ["Which sentence is best for a report?", ["The event was conducted on 15 August in the school auditorium.", "It was super fun!", "You should have come!"], 0, "A report uses clear, factual and formal language."],
+            kn: ["ವರದಿಗೆ ಸೂಕ್ತವಾದ ವಾಕ್ಯ ಯಾವುದು?", ["The event was conducted on 15 August in the school auditorium.", "It was super fun!", "You should have come!"], 0, "ವರದಿಯಲ್ಲಿ ಸ್ಪಷ್ಟವಾದ, ವಾಸ್ತವಿಕ ಮತ್ತು ಔಪಚಾರಿಕ ಭಾಷೆಯನ್ನು ಬಳಸಬೇಕು."]
+        },
+        {
+            en: ["Which linking word shows a result?", ["However", "Therefore", "Although"], 1, "Therefore introduces a result or conclusion."],
+            kn: ["ಫಲಿತಾಂಶವನ್ನು ಸೂಚಿಸುವ ಸಂಪರ್ಕ ಪದ ಯಾವುದು?", ["However", "Therefore", "Although"], 1, "Therefore ಒಂದು ಫಲಿತಾಂಶ ಅಥವಾ ತೀರ್ಮಾನವನ್ನು ಸೂಚಿಸುತ್ತದೆ."]
+        }
+    ],
+    hard: [
+        {
+            en: ["Which is the strongest thesis statement for an essay about reading?", ["Books are objects.", "Reading regularly improves vocabulary, knowledge and critical thinking.", "I have a book."], 1, "A strong thesis presents a clear, focused and arguable main idea."],
+            kn: ["ಓದುವಿಕೆಯ ಕುರಿತು ಪ್ರಬಂಧಕ್ಕೆ ಅತ್ಯುತ್ತಮ ಮುಖ್ಯ ವಾದದ ವಾಕ್ಯ ಯಾವುದು?", ["Books are objects.", "Reading regularly improves vocabulary, knowledge and critical thinking.", "I have a book."], 1, "ಉತ್ತಮ ಮುಖ್ಯ ವಾದದ ವಾಕ್ಯವು ಸ್ಪಷ್ಟವಾದ ಮತ್ತು ಕೇಂದ್ರೀಕೃತ ಮುಖ್ಯ ವಿಚಾರವನ್ನು ನೀಡುತ್ತದೆ."]
+        },
+        {
+            en: ["Which sentence best maintains a formal tone in an application?", ["I wanna join the programme.", "I would like to apply for the programme.", "Let me get into the programme."], 1, "The second sentence is polite and appropriately formal."],
+            kn: ["ಅರ್ಜಿಯಲ್ಲಿ ಔಪಚಾರಿಕ ಶೈಲಿಯನ್ನು ಕಾಪಾಡುವ ವಾಕ್ಯ ಯಾವುದು?", ["I wanna join the programme.", "I would like to apply for the programme.", "Let me get into the programme."], 1, "ಎರಡನೇ ವಾಕ್ಯವು ವಿನಯಪೂರ್ವಕ ಮತ್ತು ಔಪಚಾರಿಕವಾಗಿದೆ."]
+        },
+        {
+            en: ["What is the main purpose of a concluding paragraph?", ["Introduce an unrelated topic", "Summarise the main points and provide closure", "Repeat every sentence"], 1, "A conclusion brings the discussion together and gives the writing a clear ending."],
+            kn: ["ಮುಕ್ತಾಯದ ಪ್ಯಾರಾಗ್ರಾಫ್‌ನ ಮುಖ್ಯ ಉದ್ದೇಶವೇನು?", ["ಸಂಬಂಧವಿಲ್ಲದ ವಿಷಯವನ್ನು ಪರಿಚಯಿಸುವುದು", "ಮುಖ್ಯ ಅಂಶಗಳನ್ನು ಸಂಕ್ಷಿಪ್ತಗೊಳಿಸಿ ಬರವಣಿಗೆಗೆ ಮುಕ್ತಾಯ ನೀಡುವುದು", "ಪ್ರತಿಯೊಂದು ವಾಕ್ಯವನ್ನೂ ಪುನರಾವರ್ತಿಸುವುದು"], 1, "ಮುಕ್ತಾಯವು ಮುಖ್ಯ ಅಂಶಗಳನ್ನು ಒಟ್ಟುಗೂಡಿಸಿ ಬರವಣಿಗೆಗೆ ಸ್ಪಷ್ಟ ಅಂತ್ಯ ನೀಡುತ್ತದೆ."]
+        },
+        {
+            en: ["Which sentence uses a suitable transition to show contrast?", ["Furthermore, it was raining.", "However, the match continued despite the rain.", "For example, the match continued."], 1, "However introduces a contrasting idea."],
+            kn: ["ವಿರುದ್ಧವಾದ ವಿಚಾರವನ್ನು ಸೂಚಿಸುವ ಸೂಕ್ತ ಸಂಪರ್ಕ ವಾಕ್ಯ ಯಾವುದು?", ["Furthermore, it was raining.", "However, the match continued despite the rain.", "For example, the match continued."], 1, "However ವಿರುದ್ಧವಾದ ವಿಚಾರವನ್ನು ಪರಿಚಯಿಸುತ್ತದೆ."]
+        }
+    ]
+},
     
     
     
