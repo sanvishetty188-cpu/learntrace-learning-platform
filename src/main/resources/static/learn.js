@@ -622,37 +622,48 @@
         });
     }
 
-    function checkAnswer(answer) {
-        if (answered) return;
+    
+function checkAnswer(answer) {
+    if (answered) return;
 
-        answered = true;
+    answered = true;
 
-        const item = activeQuiz.questions[currentQuestion];
-        const feedback = document.getElementById("quiz-feedback");
-        const correct = answer === item.answer;
+    const item = activeQuiz.questions[currentQuestion];
+    const feedback = document.getElementById("quiz-feedback");
+    const correct = answer === item.answer;
 
-        if (correct) score++;
+    if (correct) score++;
 
-        feedback.textContent = correct
-            ? uiText("That's right! Great work.", "ಸರಿಯಾಗಿದೆ! ಬಹಳ ಚೆನ್ನಾಗಿದೆ.")
-            : uiText("Good try. The answer is ", "ಚೆನ್ನಾಗಿ ಪ್ರಯತ್ನಿಸಿದ್ದೀರಿ. ಸರಿಯಾದ ಉತ್ತರ: ") +
-              item.answer + ".";
+    const explanation = item.explanation || "";
 
-        feedback.style.color = correct ? "var(--leaf)" : "var(--danger)";
+    feedback.textContent = correct
+        ? uiText("That's right! Great work. ", "ಸರಿಯಾಗಿದೆ! ಬಹಳ ಚೆನ್ನಾಗಿದೆ. ") +
+          explanation
+        : uiText("Good try. The correct answer is ", "ಚೆನ್ನಾಗಿ ಪ್ರಯತ್ನಿಸಿದ್ದೀರಿ. ಸರಿಯಾದ ಉತ್ತರ: ") +
+          item.answer + ". " + explanation;
 
-        document.querySelectorAll("#answer-options button").forEach(function (button) {
-            button.disabled = true;
-        });
-
-        const nextButton = document.getElementById("next-question");
-
-        nextButton.textContent =
-            currentQuestion === activeQuiz.questions.length - 1
-                ? uiText("See my score", "ನನ್ನ ಅಂಕಗಳನ್ನು ನೋಡಿ")
-                : uiText("Next question", "ಮುಂದಿನ ಪ್ರಶ್ನೆ");
-
-        nextButton.hidden = false;
+    if (!explanation) {
+        feedback.textContent += uiText(
+            " Review the correct answer carefully before moving on.",
+            " ಮುಂದುವರಿಯುವ ಮೊದಲು ಸರಿಯಾದ ಉತ್ತರವನ್ನು ಗಮನಿಸಿ."
+        );
     }
+
+    feedback.style.color = correct ? "var(--leaf)" : "var(--danger)";
+
+    document.querySelectorAll("#answer-options button").forEach(function (button) {
+        button.disabled = true;
+    });
+
+    const nextButton = document.getElementById("next-question");
+
+    nextButton.textContent =
+        currentQuestion === activeQuiz.questions.length - 1
+            ? uiText("See my score", "ನನ್ನ ಅಂಕಗಳನ್ನು ನೋಡಿ")
+            : uiText("Next question", "ಮುಂದಿನ ಪ್ರಶ್ನೆ");
+
+    nextButton.hidden = false;
+}
 
     async function saveResult() {
         const status = document.getElementById("save-status");
