@@ -267,7 +267,7 @@
     }
 
     function getQuestions(subject, topicIndex) {
-    const bank = activeLanguage === "kn" && kannadaQuestionBanks[subject]
+    const bank = activeLanguage === "Kannada" && kannadaQuestionBanks[subject]
         ? kannadaQuestionBanks[subject]
         : questionBanks[subject];
 
