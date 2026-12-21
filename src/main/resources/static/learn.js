@@ -558,7 +558,7 @@
             activeQuiz = {
                 subject: subject,
                 topic: topic,
-                questions: shuffle(questions)
+                questions: questions
             };
 
             currentQuestion = 0;
