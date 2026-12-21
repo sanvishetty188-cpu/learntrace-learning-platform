@@ -1,4 +1,3 @@
-
 (function () {
     const curriculum = window.LEARNTRACE_CURRICULUM;
     const gradeSelect = document.getElementById("grade-select");
@@ -275,7 +274,62 @@
         return bank && bank[topicIndex] ? bank[topicIndex].slice() : [];
     }
 
+    function stopLessonAudio() {
+        if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+        }
+    }
+
+    function speakLesson(text, statusElement) {
+        if (!("speechSynthesis" in window) ||
+            typeof SpeechSynthesisUtterance === "undefined") {
+            if (statusElement) {
+                statusElement.textContent = uiText(
+                    "Audio reading is not supported in this browser.",
+                    "ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ಓದುವಿಕೆ ಲಭ್ಯವಿಲ್ಲ."
+                );
+            }
+            return;
+        }
+
+        stopLessonAudio();
+
+        const speech = new SpeechSynthesisUtterance(text);
+        speech.lang = activeLanguage === "Kannada" ? "kn-IN" : "en-IN";
+        speech.rate = 0.85;
+
+        speech.onstart = function () {
+            if (statusElement) {
+                statusElement.textContent = uiText(
+                    "Reading lesson aloud...",
+                    "ಪಾಠವನ್ನು ಧ್ವನಿಯಾಗಿ ಓದಲಾಗುತ್ತಿದೆ..."
+                );
+            }
+        };
+
+        speech.onend = function () {
+            if (statusElement) {
+                statusElement.textContent = uiText(
+                    "Finished reading the lesson.",
+                    "ಪಾಠದ ಓದು ಪೂರ್ಣಗೊಂಡಿದೆ."
+                );
+            }
+        };
+
+        speech.onerror = function () {
+            if (statusElement) {
+                statusElement.textContent = uiText(
+                    "Audio could not be played. Please try again.",
+                    "ಧ್ವನಿಯನ್ನು ಪ್ಲೇ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+                );
+            }
+        };
+
+        window.speechSynthesis.speak(speech);
+    }
+
     function renderTopics() {
+        stopLessonAudio();
         topicSelectionVersion++;
         activeQuiz = null;
         assessmentSection.hidden = true;
@@ -316,6 +370,46 @@
             const description = document.createElement("p");
             description.textContent = notes[index];
 
+            const voiceToolbar = document.createElement("div");
+            voiceToolbar.className = "lesson-toolbar";
+
+            const listenButton = document.createElement("button");
+            listenButton.type = "button";
+            listenButton.className = "button";
+            listenButton.textContent = uiText(
+                "🔊 Listen to lesson",
+                "🔊 ಪಾಠವನ್ನು ಕೇಳಿ"
+            );
+
+            const stopButton = document.createElement("button");
+            stopButton.type = "button";
+            stopButton.className = "secondary";
+            stopButton.textContent = uiText(
+                "Stop audio",
+                "ಧ್ವನಿಯನ್ನು ನಿಲ್ಲಿಸಿ"
+            );
+
+            const voiceStatus = document.createElement("p");
+            voiceStatus.className = "voice-status";
+            voiceStatus.setAttribute("aria-live", "polite");
+
+            listenButton.addEventListener("click", function () {
+                const lessonText = [heading.textContent, description.textContent]
+                    .filter(Boolean)
+                    .join(". ");
+                speakLesson(lessonText, voiceStatus);
+            });
+
+            stopButton.addEventListener("click", function () {
+                stopLessonAudio();
+                voiceStatus.textContent = uiText(
+                    "Audio stopped.",
+                    "ಧ್ವನಿಯನ್ನು ನಿಲ್ಲಿಸಲಾಗಿದೆ."
+                );
+            });
+
+            voiceToolbar.append(listenButton, stopButton);
+
             const videoLinks = document.createElement("div");
             videoLinks.className = "video-links";
 
@@ -350,7 +444,14 @@
                 beginQuiz(subject, topic, index, grade, topicSelectionVersion);
             });
 
-            card.append(heading, description, videoLinks, button);
+            card.append(
+                heading,
+                description,
+                voiceToolbar,
+                voiceStatus,
+                videoLinks,
+                button
+            );
             topicList.appendChild(card);
         });
 
